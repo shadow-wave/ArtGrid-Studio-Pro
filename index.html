@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>ArtGrid Studio Pro | Precision Drawing & Proportion Engine</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#050508">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ArtGrid Pro">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS & Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-base: #050508;
+            --panel-bg: rgba(13, 16, 26, 0.9);
+            --panel-border: rgba(255, 255, 255, 0.08);
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.4);
+            --sat: env(safe-area-inset-top, 0px);
+            --sab: env(safe-area-inset-bottom, 0px);
+            --sal: env(safe-area-inset-left, 0px);
+            --sar: env(safe-area-inset-right, 0px);
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: #f1f5f9;
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .glass-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--panel-border);
+        }
+
+        .canvas-bg {
+            background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 1.5px, transparent 2px);
+            background-size: 28px 28px;
+        }
+
+        /* Tool Action Buttons */
+        .tool-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            flex-shrink: 0;
+        }
+        .tool-btn:active { transform: scale(0.92); }
+        .tool-btn.active {
+            background: rgba(99, 102, 241, 0.25);
+            border-color: rgba(99, 102, 241, 0.6);
+            color: #818cf8;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 10px; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="flex flex-col">
+
+    <!-- HEADER BAR -->
+    <header class="h-16 pt-[var(--sat)] px-4 sm:px-6 flex items-center justify-between shrink-0 z-40 bg-[#070913]/95 border-b border-white/5">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white text-sm shadow-lg shadow-indigo-600/25">
+                <i class="fa-solid fa-border-all"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-xs sm:text-sm text-white leading-tight">ArtGrid Studio <span class="text-indigo-400 font-mono text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/20">PRO</span></h1>
+                <div class="flex items-center gap-2 mt-0.5">
+                    <span id="scale-badge" class="text-[9px] font-mono text-gray-400">Zoom: 100%</span>
+                    <span id="canvas-dim-badge" class="text-[9px] font-mono text-indigo-400 hidden sm:inline">• A4 (21.0 × 29.7 cm)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button onclick="resetViewport()" class="h-9 w-9 rounded-xl glass-panel flex items-center justify-center text-gray-300 hover:text-white active:scale-95 transition" title="Center View">
+                <i class="fa-solid fa-expand text-xs"></i>
+            </button>
+            <button onclick="exportGridOnly()" class="hidden sm:flex h-9 px-3.5 rounded-xl glass-panel items-center gap-1.5 text-gray-300 hover:text-white text-xs font-semibold active:scale-95 transition">
+                <i class="fa-solid fa-layer-group text-xs text-indigo-400"></i>
+                <span>Grid Layer</span>
+            </button>
+            <button onclick="exportFullHD()" class="h-9 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-indigo-600/20 active:scale-95 transition">
+                <i class="fa-solid fa-download text-xs"></i>
+                <span>Export HD</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="flex-1 overflow-hidden relative flex" id="workspace">
+
+        <!-- FLOATING QUICK TOOLS (RIGHT DOCK) -->
+        <div id="quick-toolbar" class="absolute top-4 right-4 z-30 flex flex-col gap-2 p-2 rounded-2xl glass-panel shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+            <button class="tool-btn" id="qa-bw" onclick="toggleGrayscale()" title="Black & White Tone (B)">
+                <i class="fa-solid fa-circle-half-stroke text-sm"></i>
+            </button>
+            <button class="tool-btn" id="qa-mirror" onclick="toggleMirror()" title="Mirror Horizontal (M)">
+                <i class="fa-solid fa-arrows-left-right text-sm"></i>
+            </button>
+            <button class="tool-btn" id="qa-rotate" onclick="rotateCanvas()" title="Rotate 90° (R)">
+                <i class="fa-solid fa-rotate-right text-sm"></i>
+            </button>
+            <div class="h-[1px] bg-white/10 my-1"></div>
+            <button class="tool-btn" id="qa-draw" onclick="toggleTool('draw')" title="Redline Drawing Pen (P)">
+                <i class="fa-solid fa-pen-nib text-sm"></i>
+            </button>
+            <button class="tool-btn" id="qa-measure" onclick="toggleTool('measure')" title="Proportion Caliper (D)">
+                <i class="fa-solid fa-ruler-combined text-sm"></i>
+            </button>
+            <button class="tool-btn" id="qa-picker" onclick="toggleTool('picker')" title="Color & Zone Pin (C)">
+                <i class="fa-solid fa-eye-dropper text-sm"></i>
+            </button>
+            <button class="tool-btn text-rose-400 hover:bg-rose-500/10" onclick="clearDrawingsAndPins()" title="Clear Annotations">
+                <i class="fa-solid fa-trash-can text-sm"></i>
+            </button>
+        </div>
+
+        <!-- CANVAS PAN/ZOOM CONTAINER -->
+        <div class="flex-1 h-full w-full relative overflow-hidden canvas-bg flex items-center justify-center cursor-grab active:cursor-grabbing" id="pan-container">
+            
+            <!-- Empty State Upload Zone -->
+            <div id="empty-state" class="flex flex-col items-center justify-center p-8 max-w-sm text-center z-10">
+                <label class="w-20 h-20 rounded-3xl bg-indigo-600/10 border-2 border-dashed border-indigo-500/40 hover:border-indigo-500 flex items-center justify-center text-indigo-400 text-3xl cursor-pointer hover:scale-105 transition-all shadow-xl shadow-indigo-600/10">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <input type="file" id="file-input-main" accept="image/*" class="hidden">
+                </label>
+                <h2 class="text-white font-bold text-lg mt-5 tracking-tight">Upload Reference Artwork</h2>
+                <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">
+                    Import portrait, caricature, or sketch reference image. Tap to browse or paste via clipboard.
+                </p>
+            </div>
+
+            <!-- Virtual Scaled Artboard -->
+            <div id="artboard" class="absolute transform-gpu origin-top-left hidden shadow-2xl overflow-hidden">
+                <img id="ref-image" class="block w-full h-full pointer-events-none object-contain" src="" alt="Reference">
+                <canvas id="grid-canvas" class="absolute inset-0 pointer-events-none z-10"></canvas>
+                <canvas id="draw-canvas" class="absolute inset-0 pointer-events-none z-20"></canvas>
+            </div>
+        </div>
+
+        <!-- SIDEBAR CONTROLS (DESKTOP & MOBILE DRAWER) -->
+        <aside id="controls-drawer" class="absolute lg:relative bottom-0 lg:bottom-auto left-0 w-full lg:w-96 h-[55vh] lg:h-full z-40 glass-panel rounded-t-[28px] lg:rounded-none flex flex-col translate-y-full lg:translate-y-0 transition-transform duration-300 border-r border-white/5">
+            
+            <!-- Tabs -->
+            <div class="flex items-center justify-around border-b border-white/5 px-2 py-1.5 shrink-0 bg-white/5">
+                <button onclick="switchTab('grid')" class="tab-btn active px-4 py-2 text-xs font-bold text-indigo-400 border-b-2 border-indigo-500 transition" data-tab="grid">
+                    <i class="fa-solid fa-border-all mr-1.5"></i> Grid Setup
+                </button>
+                <button onclick="switchTab('canvas')" class="tab-btn px-4 py-2 text-xs font-bold text-gray-400 hover:text-white transition" data-tab="canvas">
+                    <i class="fa-solid fa-file-lines mr-1.5"></i> Canvas & Sizing
+                </button>
+                <button onclick="switchTab('tone')" class="tab-btn px-4 py-2 text-xs font-bold text-gray-400 hover:text-white transition" data-tab="tone">
+                    <i class="fa-solid fa-sliders mr-1.5"></i> Tone & Values
+                </button>
+            </div>
+
+            <!-- Tab 1: Grid Settings -->
+            <div id="tab-grid" class="tab-view flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
+                
+                <!-- Physical Ruler Readout -->
+                <div class="p-3.5 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-ruler"></i>
+                    </div>
+                    <div>
+                        <div class="text-[9px] font-bold uppercase tracking-wider text-indigo-300">Ruler Calibration</div>
+                        <div id="ruler-step-text" class="text-sm font-bold font-mono text-white">Mark Every: 2.50 cm</div>
+                    </div>
+                </div>
+
+                <!-- Grid Columns & Math -->
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-3">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-gray-300">Grid Columns</span>
+                        <span id="cols-badge" class="font-mono text-indigo-400 font-bold">8</span>
+                    </div>
+                    <input type="range" id="grid-cols" min="2" max="30" value="8" class="w-full accent-indigo-500">
+
+                    <div class="flex items-center justify-between pt-2">
+                        <label class="flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+                            <input type="checkbox" id="perfect-square-toggle" checked class="rounded accent-indigo-500">
+                            <span>Force Perfect 1:1 Squares</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Auxiliary Guides -->
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-2.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 block mb-1">Structural Guides</span>
+                    <label class="flex items-center justify-between text-xs text-gray-300 cursor-pointer">
+                        <span>Show Alphanumeric Labels (A1, B2)</span>
+                        <input type="checkbox" id="show-labels" checked class="accent-indigo-500">
+                    </label>
+                    <label class="flex items-center justify-between text-xs text-gray-300 cursor-pointer">
+                        <span>Rule of Thirds (Golden Composition)</span>
+                        <input type="checkbox" id="show-thirds" class="accent-indigo-500">
+                    </label>
+                    <label class="flex items-center justify-between text-xs text-gray-300 cursor-pointer">
+                        <span>Diagonal Cell Crosses (X-Marks)</span>
+                        <input type="checkbox" id="show-diagonals" class="accent-indigo-500">
+                    </label>
+                </div>
+
+                <!-- Line Visuals -->
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-3">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-bold text-gray-300">Grid Line Color</span>
+                        <input type="color" id="grid-color-picker" value="#38bdf8" class="w-8 h-8 rounded-lg bg-transparent cursor-pointer border border-white/20">
+                    </div>
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-gray-300">Line Thickness</span>
+                        <span id="thick-badge" class="font-mono text-indigo-400">1.5px</span>
+                    </div>
+                    <input type="range" id="grid-thickness" min="0.5" max="5" step="0.5" value="1.5" class="w-full accent-indigo-500">
+                </div>
+            </div>
+
+            <!-- Tab 2: Canvas & Paper Setup -->
+            <div id="tab-canvas" class="tab-view hidden flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-3">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 block mb-1">Standard Paper Size</span>
+                    <select id="paper-preset-select" class="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
+                        <option value="A4">A4 (21.0 × 29.7 cm)</option>
+                        <option value="A3">A3 (29.7 × 42.0 cm)</option>
+                        <option value="A2">A2 (42.0 × 59.4 cm)</option>
+                        <option value="8x10">8" × 10" (Portrait)</option>
+                        <option value="9x12">9" × 12" (Sketchbook)</option>
+                    </select>
+
+                    <button onclick="matchReferenceAspectRatio()" class="w-full py-2.5 bg-white/5 hover:bg-white/10 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-2 border border-white/10 transition">
+                        <i class="fa-solid fa-crop-simple text-indigo-400"></i>
+                        <span>Match Photo Native Ratio</span>
+                    </button>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-3">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-gray-300">Reference Opacity</span>
+                        <span id="opac-badge" class="font-mono text-indigo-400">100%</span>
+                    </div>
+                    <input type="range" id="img-opacity" min="10" max="100" value="100" class="w-full accent-indigo-500">
+                </div>
+            </div>
+
+            <!-- Tab 3: Value Analysis & Tone -->
+            <div id="tab-tone" class="tab-view hidden flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-3">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 block mb-1">Ansel Adams 10-Zone Posterize</span>
+                    <select id="posterize-select" class="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
+                        <option value="0">Continuous Tone (Standard)</option>
+                        <option value="2">Notan (Pure 2-Value Shadow/Light)</option>
+                        <option value="3">3 Values (Shadow, Mid, Highlight)</option>
+                        <option value="5">5 Values (Block-in Massing)</option>
+                        <option value="10">10 Zones (Fine Portrait Scale)</option>
+                    </select>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-3">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-gray-300">Squint Mode (Blur Values)</span>
+                        <span id="blur-badge" class="font-mono text-indigo-400">0px</span>
+                    </div>
+                    <input type="range" id="blur-slider" min="0" max="25" value="0" class="w-full accent-indigo-500">
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-3">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-gray-300">High Contrast</span>
+                        <span id="contrast-badge" class="font-mono text-indigo-400">100%</span>
+                    </div>
+                    <input type="range" id="contrast-slider" min="50" max="200" value="100" class="w-full accent-indigo-500">
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="h-16 lg:hidden shrink-0 z-40 bg-[#070913]/95 border-t border-white/5 flex items-center justify-around px-4">
+        <button onclick="toggleMobileDrawer('grid')" class="flex flex-col items-center gap-1 text-indigo-400">
+            <i class="fa-solid fa-border-all text-base"></i>
+            <span class="text-[9px] font-bold">Grid</span>
+        </button>
+        <button onclick="toggleMobileDrawer('canvas')" class="flex flex-col items-center gap-1 text-slate-400">
+            <i class="fa-solid fa-file-lines text-base"></i>
+            <span class="text-[9px] font-bold">Canvas</span>
+        </button>
+        <button onclick="toggleMobileDrawer('tone')" class="flex flex-col items-center gap-1 text-slate-400">
+            <i class="fa-solid fa-sliders text-base"></i>
+            <span class="text-[9px] font-bold">Tone</span>
+        </button>
+        <button onclick="toggleGrayscale()" class="flex flex-col items-center gap-1 text-slate-400">
+            <i class="fa-solid fa-circle-half-stroke text-base"></i>
+            <span class="text-[9px] font-bold">B&W</span>
+        </button>
+    </nav>
+
+    <!-- JAVASCRIPT ENGINE -->
+    <script>
+        const state = {
+            hasImage: false,
+            img: new Image(),
+            width: 0,
+            height: 0,
+            scale: 1,
+            panX: 0,
+            panY: 0,
+            cols: 8,
+            perfectSquares: true,
+            showLabels: true,
+            showThirds: false,
+            showDiagonals: false,
+            gridColor: '#38bdf8',
+            thickness: 1.5,
+            opacity: 100,
+            grayscale: false,
+            rotation: 0,
+            mirrorH: false,
+            posterizeLevels: 0,
+            blurVal: 0,
+            contrastVal: 100,
+            activeTool: null,
+            drawings: [],
+            currentStroke: null,
+            calipers: [],
+            currentCaliper: null
+        };
+
+        const PRESETS = {
+            'A4': { w: 21.0, h: 29.7, unit: 'cm' },
+            'A3': { w: 29.7, h: 42.0, unit: 'cm' },
+            'A2': { w: 42.0, h: 59.4, unit: 'cm' },
+            '8x10': { w: 8.0, h: 10.0, unit: 'in' },
+            '9x12': { w: 9.0, h: 12.0, unit: 'in' }
+        };
+        let currentPaper = PRESETS['A4'];
+
+        const refImage = document.getElementById('ref-image');
+        const artboard = document.getElementById('artboard');
+        const gridCanvas = document.getElementById('grid-canvas');
+        const drawCanvas = document.getElementById('draw-canvas');
+        const gridCtx = gridCanvas.getContext('2d');
+        const drawCtx = drawCanvas.getContext('2d');
+        const panContainer = document.getElementById('pan-container');
+
+        // File Ingestion
+        document.getElementById('file-input-main').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            state.img.onload = () => {
+                state.hasImage = true;
+                state.width = state.img.naturalWidth;
+                state.height = state.img.naturalHeight;
+                refImage.src = url;
+                document.getElementById('empty-state').style.display = 'none';
+                artboard.style.display = 'block';
+                document.getElementById('quick-toolbar').classList.remove('opacity-0', 'pointer-events-none');
+                rebuildCanvasGeometry();
+                resetViewport();
+            };
+            state.img.src = url;
+        });
+
+        function rebuildCanvasGeometry() {
+            if (!state.hasImage) return;
+            artboard.style.width = state.width + 'px';
+            artboard.style.height = state.height + 'px';
+            gridCanvas.width = state.width;
+            gridCanvas.height = state.height;
+            drawCanvas.width = state.width;
+            drawCanvas.height = state.height;
+            renderGrid();
+            renderDrawings();
+            applyImageFilters();
+        }
+
+        // Pro Grid Math Engine
+        function renderGrid() {
+            gridCtx.clearRect(0, 0, state.width, state.height);
+            if (!state.hasImage) return;
+
+            const cols = state.cols;
+            const cellW = state.width / cols;
+            const cellH = state.perfectSquares ? cellW : (state.height / cols);
+            const rows = Math.ceil(state.height / cellH);
+
+            // Update Physical Ruler Readout
+            const cmPerPx = currentPaper.w / state.width;
+            const physicalStep = (cellW * cmPerPx).toFixed(2);
+            document.getElementById('ruler-step-text').innerText = `Mark Every: ${physicalStep} ${currentPaper.unit}`;
+
+            gridCtx.save();
+            gridCtx.strokeStyle = state.gridColor;
+            gridCtx.lineWidth = state.thickness;
+
+            // Draw Grid Lines
+            for (let i = 0; i <= cols; i++) {
+                const x = i * cellW;
+                gridCtx.beginPath();
+                gridCtx.moveTo(x, 0);
+                gridCtx.lineTo(x, state.height);
+                gridCtx.stroke();
+            }
+
+            for (let j = 0; j <= rows; j++) {
+                const y = j * cellH;
+                gridCtx.beginPath();
+                gridCtx.moveTo(0, y);
+                gridCtx.lineTo(state.width, y);
+                gridCtx.stroke();
+            }
+
+            // Cell Diagonal Crosses
+            if (state.showDiagonals) {
+                gridCtx.lineWidth = state.thickness * 0.5;
+                gridCtx.globalAlpha = 0.4;
+                for (let i = 0; i < cols; i++) {
+                    for (let j = 0; j < rows; j++) {
+                        gridCtx.beginPath();
+                        gridCtx.moveTo(i * cellW, j * cellH);
+                        gridCtx.lineTo((i + 1) * cellW, (j + 1) * cellH);
+                        gridCtx.moveTo((i + 1) * cellW, j * cellH);
+                        gridCtx.lineTo(i * cellW, (j + 1) * cellH);
+                        gridCtx.stroke();
+                    }
+                }
+                gridCtx.globalAlpha = 1.0;
+            }
+
+            // Rule of Thirds
+            if (state.showThirds) {
+                gridCtx.strokeStyle = '#facc15';
+                gridCtx.lineWidth = state.thickness * 1.5;
+                [state.width / 3, (state.width / 3) * 2].forEach(x => {
+                    gridCtx.beginPath(); gridCtx.moveTo(x, 0); gridCtx.lineTo(x, state.height); gridCtx.stroke();
+                });
+                [state.height / 3, (state.height / 3) * 2].forEach(y => {
+                    gridCtx.beginPath(); gridCtx.moveTo(0, y); gridCtx.lineTo(state.width, y); gridCtx.stroke();
+                });
+            }
+
+            // Alphanumeric Labels
+            if (state.showLabels && cellW > 30) {
+                const fSize = Math.max(12, cellW * 0.22);
+                gridCtx.font = `bold ${fSize}px 'JetBrains Mono'`;
+                gridCtx.fillStyle = state.gridColor;
+                gridCtx.textAlign = 'center';
+                gridCtx.textBaseline = 'middle';
+
+                for (let i = 0; i < cols; i++) {
+                    gridCtx.fillText((i + 1).toString(), i * cellW + cellW / 2, fSize * 1.2);
+                }
+                for (let j = 0; j < rows; j++) {
+                    const letter = String.fromCharCode(65 + j);
+                    gridCtx.fillText(letter, fSize * 1.2, j * cellH + cellH / 2);
+                }
+            }
+            gridCtx.restore();
+        }
+
+        // Filters and Tone Adjustments
+        function applyImageFilters() {
+            let filterStr = `contrast(${state.contrastVal}%) `;
+            if (state.grayscale) filterStr += 'grayscale(100%) ';
+            if (state.blurVal > 0) filterStr += `blur(${state.blurVal}px) `;
+            refImage.style.filter = filterStr;
+            refImage.style.opacity = state.opacity / 100;
+            refImage.style.transform = `rotate(${state.rotation}deg) scaleX(${state.mirrorH ? -1 : 1})`;
+        }
+
+        function toggleGrayscale() {
+            state.grayscale = !state.grayscale;
+            document.getElementById('qa-bw').classList.toggle('active', state.grayscale);
+            applyImageFilters();
+        }
+
+        function toggleMirror() {
+            state.mirrorH = !state.mirrorH;
+            document.getElementById('qa-mirror').classList.toggle('active', state.mirrorH);
+            applyImageFilters();
+        }
+
+        function rotateCanvas() {
+            state.rotation = (state.rotation + 90) % 360;
+            applyImageFilters();
+        }
+
+        // Viewport Pan/Zoom
+        function resetViewport() {
+            if (!state.hasImage) return;
+            const containerW = panContainer.clientWidth - 40;
+            const containerH = panContainer.clientHeight - 40;
+            const scaleW = containerW / state.width;
+            const scaleH = containerH / state.height;
+            state.scale = Math.min(scaleW, scaleH, 1.2);
+            state.panX = (panContainer.clientWidth - state.width * state.scale) / 2;
+            state.panY = (panContainer.clientHeight - state.height * state.scale) / 2;
+            updateTransform();
+        }
+
+        function updateTransform() {
+            artboard.style.transform = `translate3d(${state.panX}px, ${state.panY}px, 0) scale(${state.scale})`;
+            document.getElementById('scale-badge').innerText = `Zoom: ${Math.round(state.scale * 100)}%`;
+        }
+
+        let isPanning = false, startX = 0, startY = 0;
+        panContainer.addEventListener('pointerdown', (e) => {
+            if (!state.hasImage || e.target.closest('#controls-drawer') || e.target.closest('#quick-toolbar')) return;
+            if (state.activeTool === 'draw') {
+                const pt = getCanvasCoords(e);
+                state.currentStroke = [pt];
+                return;
+            }
+            isPanning = true;
+            startX = e.clientX - state.panX;
+            startY = e.clientY - state.panY;
+            panContainer.setPointerCapture(e.pointerId);
+        });
+
+        panContainer.addEventListener('pointermove', (e) => {
+            if (state.activeTool === 'draw' && state.currentStroke) {
+                const pt = getCanvasCoords(e);
+                state.currentStroke.push(pt);
+                renderDrawings();
+                return;
+            }
+            if (!isPanning) return;
+            state.panX = e.clientX - startX;
+            state.panY = e.clientY - startY;
+            updateTransform();
+        });
+
+        panContainer.addEventListener('pointerup', () => {
+            isPanning = false;
+            if (state.currentStroke) {
+                state.drawings.push(state.currentStroke);
+                state.currentStroke = null;
+            }
+        });
+
+        function getCanvasCoords(e) {
+            const rect = artboard.getBoundingClientRect();
+            return {
+                x: (e.clientX - rect.left) / state.scale,
+                y: (e.clientY - rect.top) / state.scale
+            };
+        }
+
+        function renderDrawings() {
+            drawCtx.clearRect(0, 0, state.width, state.height);
+            drawCtx.strokeStyle = 'rgba(239, 68, 68, 0.9)';
+            drawCtx.lineWidth = 3 / state.scale;
+            drawCtx.lineCap = 'round';
+
+            state.drawings.forEach(stroke => {
+                if (stroke.length < 2) return;
+                drawCtx.beginPath();
+                drawCtx.moveTo(stroke[0].x, stroke[0].y);
+                for (let i = 1; i < stroke.length; i++) drawCtx.lineTo(stroke[i].x, stroke[i].y);
+                drawCtx.stroke();
+            });
+
+            if (state.currentStroke && state.currentStroke.length > 1) {
+                drawCtx.beginPath();
+                drawCtx.moveTo(state.currentStroke[0].x, state.currentStroke[0].y);
+                for (let i = 1; i < state.currentStroke.length; i++) drawCtx.lineTo(state.currentStroke[i].x, state.currentStroke[i].y);
+                drawCtx.stroke();
+            }
+        }
+
+        function clearDrawingsAndPins() {
+            state.drawings = [];
+            state.currentStroke = null;
+            renderDrawings();
+        }
+
+        function toggleTool(tool) {
+            state.activeTool = state.activeTool === tool ? null : tool;
+            ['draw', 'measure', 'picker'].forEach(t => {
+                const btn = document.getElementById(`qa-${t}`);
+                if (btn) btn.classList.toggle('active', state.activeTool === t);
+            });
+        }
+
+        // Export Engine
+        function exportGridOnly() {
+            if (!state.hasImage) return;
+            const exp = document.createElement('canvas');
+            exp.width = state.width;
+            exp.height = state.height;
+            const ctx = exp.getContext('2d');
+            ctx.drawImage(gridCanvas, 0, 0);
+            downloadCanvasBlob(exp, 'Grid_Overlay_Transparent.png');
+        }
+
+        function exportFullHD() {
+            if (!state.hasImage) return;
+            const exp = document.createElement('canvas');
+            exp.width = state.width;
+            exp.height = state.height;
+            const ctx = exp.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, exp.width, exp.height);
+            ctx.filter = refImage.style.filter;
+            ctx.drawImage(refImage, 0, 0, state.width, state.height);
+            ctx.filter = 'none';
+            ctx.drawImage(gridCanvas, 0, 0);
+            ctx.drawImage(drawCanvas, 0, 0);
+            downloadCanvasBlob(exp, `ArtGrid_Studio_Export_${Date.now()}.jpg`, 'image/jpeg');
+        }
+
+        function downloadCanvasBlob(canvas, filename, type = 'image/png') {
+            canvas.toBlob(blob => {
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = filename;
+                a.click();
+            }, type, 0.95);
+        }
+
+        // UI Event Listeners
+        document.getElementById('grid-cols').addEventListener('input', (e) => {
+            state.cols = parseInt(e.target.value);
+            document.getElementById('cols-badge').innerText = state.cols;
+            renderGrid();
+        });
+        document.getElementById('perfect-square-toggle').addEventListener('change', (e) => {
+            state.perfectSquares = e.target.checked;
+            renderGrid();
+        });
+        document.getElementById('show-labels').addEventListener('change', (e) => {
+            state.showLabels = e.target.checked;
+            renderGrid();
+        });
+        document.getElementById('show-thirds').addEventListener('change', (e) => {
+            state.showThirds = e.target.checked;
+            renderGrid();
+        });
+        document.getElementById('show-diagonals').addEventListener('change', (e) => {
+            state.showDiagonals = e.target.checked;
+            renderGrid();
+        });
+        document.getElementById('grid-color-picker').addEventListener('input', (e) => {
+            state.gridColor = e.target.value;
+            renderGrid();
+        });
+        document.getElementById('grid-thickness').addEventListener('input', (e) => {
+            state.thickness = parseFloat(e.target.value);
+            document.getElementById('thick-badge').innerText = `${state.thickness}px`;
+            renderGrid();
+        });
+        document.getElementById('img-opacity').addEventListener('input', (e) => {
+            state.opacity = parseInt(e.target.value);
+            document.getElementById('opac-badge').innerText = `${state.opacity}%`;
+            applyImageFilters();
+        });
+        document.getElementById('blur-slider').addEventListener('input', (e) => {
+            state.blurVal = parseInt(e.target.value);
+            document.getElementById('blur-badge').innerText = `${state.blurVal}px`;
+            applyImageFilters();
+        });
+        document.getElementById('contrast-slider').addEventListener('input', (e) => {
+            state.contrastVal = parseInt(e.target.value);
+            document.getElementById('contrast-badge').innerText = `${state.contrastVal}%`;
+            applyImageFilters();
+        });
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                const isActive = b.dataset.tab === tabId;
+                b.classList.toggle('active', isActive);
+                b.classList.toggle('text-indigo-400', isActive);
+                b.classList.toggle('border-b-2', isActive);
+                b.classList.toggle('border-indigo-500', isActive);
+                b.classList.toggle('text-gray-400', !isActive);
+            });
+            document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+        }
+
+        function toggleMobileDrawer(tabId) {
+            const drawer = document.getElementById('controls-drawer');
+            const isHidden = drawer.classList.contains('translate-y-full');
+            if (isHidden) {
+                drawer.classList.remove('translate-y-full');
+                switchTab(tabId);
+            } else {
+                switchTab(tabId);
+            }
+        }
+    </script>
+</body>
+</html>
