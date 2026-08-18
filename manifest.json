@@ -1,0 +1,18 @@
+{
+  "name": "ArtGrid Studio Pro",
+  "short_name": "ArtGrid",
+  "description": "Professional Drawing Grid, Value Analysis & Proportion Tool",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050508",
+  "theme_color": "#050508",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='128' fill='%23050508'/%3E%3Cpath d='M96 96h320v320H96z' fill='none' stroke='%236366f1' stroke-width='24'/%3E%3Cpath d='M202 96v320M308 96v320M96 202h320M96 308h320' fill='none' stroke='%23818cf8' stroke-width='16' stroke-opacity='0.6'/%3E%3C/svg%3E",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
