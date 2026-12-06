@@ -1,732 +1,643 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>ArtGrid Studio Pro | Precision Drawing & Proportion Engine</title>
-    
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#050508">
-    <meta name="apple-mobile-web-app-capable" content="yes">
+```html
+<!-- ... existing code ... -->
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="ArtGrid Pro">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS & Icons -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bespoke Liquid Glass App Icon (Zero External Dependencies) -->
+    <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='28%25' cy='14%25' r='92%25'%3E%3Cstop offset='0%25' stop-color='%231d2536'/%3E%3Cstop offset='46%25' stop-color='%23090c12'/%3E%3Cstop offset='100%25' stop-color='%23000000'/%3E%3C/radialGradient%3E%3ClinearGradient id='rim' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.88'/%3E%3Cstop offset='26%25' stop-color='%237dd3fc' stop-opacity='0.52'/%3E%3Cstop offset='55%25' stop-color='%23ffffff' stop-opacity='0.08'/%3E%3Cstop offset='82%25' stop-color='%23818cf8' stop-opacity='0.42'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0.68'/%3E%3C/linearGradient%3E%3ClinearGradient id='sheen' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.28'/%3E%3Cstop offset='48%25' stop-color='%23ffffff' stop-opacity='0.03'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='diag' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='55%25' stop-color='%23bae6fd'/%3E%3Cstop offset='100%25' stop-color='%23ffffff'/%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%237dd3fc' stop-opacity='0.55'/%3E%3Cstop offset='100%25' stop-color='%237dd3fc' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='url(%23bg)'/%3E%3Cpath d='M18 3h28a15 15 0 0 1 15 15v9c-14 6-38 6-58 0v-9A15 15 0 0 1 18 3Z' fill='url(%23sheen)'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='15.5' fill='none' stroke='url(%23rim)' stroke-width='1.8'/%3E%3Ccircle cx='39' cy='25' r='16' fill='url(%23glow)'/%3E%3Crect x='14' y='14' width='36' height='36' rx='6' fill='rgba(255,255,255,0.03)' stroke='rgba(255,255,255,0.34)' stroke-width='1.5'/%3E%3Cpath d='M26 14v36M38 14v36M14 26h36M14 38h36' stroke='rgba(255,255,255,0.22)' stroke-width='1.2'/%3E%3Cpath d='M14 50L50 14' stroke='url(%23diag)' stroke-width='2.1' stroke-linecap='round'/%3E%3Cpath d='M11 19v-5a3 3 0 0 1 3-3h5M45 11h5a3 3 0 0 1 3 3v5M53 45v5a3 3 0 0 1-3 3h-5M19 53h-5a3 3 0 0 1-3-3v-5' stroke='rgba(186,230,253,0.72)' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='38' cy='26' r='5.4' fill='%23050811' stroke='%237dd3fc' stroke-width='2'/%3E%3Ccircle cx='38' cy='26' r='2.1' fill='%23ffffff'/%3E%3C/svg%3E">
 
     <style>
+        /* ==========================================================================
+           1. TRUE AMOLED (#000000) LIQUID GLASS DESIGN SYSTEM
+           ========================================================================== */
         :root {
-            --bg-base: #050508;
-            --panel-bg: rgba(13, 16, 26, 0.9);
-            --panel-border: rgba(255, 255, 255, 0.08);
-            --accent: #6366f1;
-            --accent-glow: rgba(99, 102, 241, 0.4);
-            --sat: env(safe-area-inset-top, 0px);
-            --sab: env(safe-area-inset-bottom, 0px);
-            --sal: env(safe-area-inset-left, 0px);
-            --sar: env(safe-area-inset-right, 0px);
+            /* Pure 0-Nit AMOLED Pitch Black */
+            --bg-app: #000000;
+            --bg-mat: #000000;
+
+            /* Optical Sculpted Liquid Glass Materials (Multi-Layer Refraction + Meniscus Sheen) */
+            --glass-surface:
+                radial-gradient(125% 75% at 50% -28%, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.03) 46%, transparent 70%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.008) 42%, rgba(125, 211, 252, 0.035) 100%),
+                rgba(8, 10, 14, 0.46);
+
+            --glass-surface-dense:
+                radial-gradient(115% 48% at 50% -18%, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.018) 44%, transparent 72%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 36%, rgba(125, 211, 252, 0.024) 100%),
+                rgba(5, 6, 9, 0.76);
+
+            --glass-lens-active:
+                radial-gradient(105% 95% at 50% -8%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 58%, rgba(125, 211, 252, 0.16) 100%),
+                rgba(255, 255, 255, 0.10);
+
+            --glass-card:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.042) 0%, rgba(255, 255, 255, 0.016) 100%);
+            --glass-input: rgba(0, 0, 0, 0.68);
+
+            /* Prismatic Dual-Edge Specular Rim Gradients */
+            --rim-refract: linear-gradient(
+                136deg,
+                rgba(255, 255, 255, 0.56) 0%,
+                rgba(186, 230, 253, 0.24) 16%,
+                rgba(255, 255, 255, 0.04) 46%,
+                rgba(165, 180, 252, 0.16) 76%,
+                rgba(255, 255, 255, 0.36) 100%
+            );
+            --rim-refract-soft: linear-gradient(
+                140deg,
+                rgba(255, 255, 255, 0.38) 0%,
+                rgba(186, 230, 253, 0.14) 22%,
+                rgba(255, 255, 255, 0.028) 52%,
+                rgba(165, 180, 252, 0.11) 80%,
+                rgba(255, 255, 255, 0.26) 100%
+            );
+
+            --rim-border: rgba(255, 255, 255, 0.13);
+            --rim-hairline: rgba(255, 255, 255, 0.075);
+            --rim-strong: rgba(255, 255, 255, 0.28);
+
+            /* Sculpted Optical Inner Bevel & Deep AMOLED Float Shadow */
+            --glass-inner-glow:
+                inset 0 1px 0.75px rgba(255, 255, 255, 0.34),
+                inset 0 -1px 1.25px rgba(125, 211, 252, 0.08),
+                inset 0 0 14px rgba(255, 255, 255, 0.022);
+            --glass-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.92),
+                0 6px 20px rgba(0, 0, 0, 0.74);
+            --glass-shadow-sm:
+                0 14px 36px rgba(0, 0, 0, 0.86),
+                0 3px 12px rgba(0, 0, 0, 0.64);
+/* ... existing code ... -->
+        .brand-island {
+            justify-self: start;
+            height: 44px;
+            padding: 4px 15px 4px 5px;
+            gap: 10px;
+            max-width: 100%;
+            min-width: 0;
         }
 
-        * {
-            box-sizing: border-box;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-            touch-action: manipulation;
-        }
-
-        body {
-            background-color: var(--bg-base);
-            color: #f1f5f9;
-            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-            height: 100dvh;
-            width: 100vw;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .glass-panel {
-            background: var(--panel-bg);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid var(--panel-border);
-        }
-
-        .canvas-bg {
-            background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 1.5px, transparent 2px);
-            background-size: 28px 28px;
-        }
-
-        /* Tool Action Buttons */
-        .tool-btn {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
+        .brand-logo {
+            position: relative;
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background:
+                radial-gradient(95% 85% at 28% 12%, rgba(255, 255, 255, 0.26) 0%, rgba(125, 211, 252, 0.08) 46%, rgba(4, 6, 11, 0.94) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.52),
+                inset 0 -1px 2px rgba(125, 211, 252, 0.18),
+                0 6px 16px rgba(0, 0, 0, 0.72),
+                0 0 14px rgba(125, 211, 252, 0.14);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #94a3b8;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
             flex-shrink: 0;
+            transition: transform 0.28s var(--ease-bounce), box-shadow 0.26s ease;
         }
-        .tool-btn:active { transform: scale(0.92); }
-        .tool-btn.active {
-            background: rgba(99, 102, 241, 0.25);
-            border-color: rgba(99, 102, 241, 0.6);
-            color: #818cf8;
-            box-shadow: 0 0 15px var(--accent-glow);
+        .brand-island:hover .brand-logo {
+            transform: scale(1.04);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.62),
+                inset 0 -1px 2px rgba(125, 211, 252, 0.26),
+                0 8px 20px rgba(0, 0, 0, 0.78),
+                0 0 18px rgba(125, 211, 252, 0.26);
         }
-
-        /* Custom Scrollbars */
-        ::-webkit-scrollbar { width: 4px; height: 4px; }
-        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 10px; }
-
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    </style>
-</head>
-<body class="flex flex-col">
-
-    <!-- HEADER BAR -->
-    <header class="h-16 pt-[var(--sat)] px-4 sm:px-6 flex items-center justify-between shrink-0 z-40 bg-[#070913]/95 border-b border-white/5">
-        <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white text-sm shadow-lg shadow-indigo-600/25">
-                <i class="fa-solid fa-border-all"></i>
-            </div>
-            <div>
-                <h1 class="font-bold text-xs sm:text-sm text-white leading-tight">ArtGrid Studio <span class="text-indigo-400 font-mono text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/20">PRO</span></h1>
-                <div class="flex items-center gap-2 mt-0.5">
-                    <span id="scale-badge" class="text-[9px] font-mono text-gray-400">Zoom: 100%</span>
-                    <span id="canvas-dim-badge" class="text-[9px] font-mono text-indigo-400 hidden sm:inline">• A4 (21.0 × 29.7 cm)</span>
+        .brand-logo svg {
+            width: 28px;
+            height: 28px;
+            display: block;
+        }
+/* ... existing code ... -->
+        .viewport {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            touch-action: none;
+            background-color: #000000;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.042) 1px, transparent 1px);
+            background-size: 28px 28px;
+            cursor: grab;
+        }
+/* ... existing code ... -->
+        .upload-drop {
+            position: relative;
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 18px;
+            border-radius: 23px;
+            background:
+                radial-gradient(100% 85% at 28% 10%, rgba(255, 255, 255, 0.24) 0%, rgba(125, 211, 252, 0.08) 52%, rgba(4, 6, 11, 0.88) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow:
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.50),
+                inset 0 -1px 3px rgba(125, 211, 252, 0.16),
+                0 16px 36px rgba(0, 0, 0, 0.78),
+                0 0 28px rgba(125, 211, 252, 0.12);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.28s var(--ease-bounce), border-color 0.22s ease, box-shadow 0.26s ease;
+        }
+        .upload-drop:hover {
+            transform: translateY(-3px) scale(1.05);
+            border-color: rgba(186, 230, 253, 0.56);
+            box-shadow:
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
+                inset 0 -1px 3px rgba(125, 211, 252, 0.28),
+                0 20px 42px rgba(0, 0, 0, 0.84),
+                0 0 36px rgba(125, 211, 252, 0.24);
+        }
+/* ... existing code ... -->
+        .dock-btn.active {
+            background: var(--glass-lens-active);
+            border-color: rgba(255, 255, 255, 0.36);
+            color: #ffffff;
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.50),
+                inset 0 -1px 1.5px rgba(125, 211, 252, 0.18),
+                0 4px 16px rgba(0, 0, 0, 0.48),
+                0 0 12px rgba(125, 211, 252, 0.14);
+        }
+        .dock-btn.active svg {
+            color: #e0f2fe;
+            filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.42));
+        }
+        .dock-btn.active svg .duotone {
+            fill-opacity: 0.34;
+        }
+/* ... existing code ... -->
+        .spec-box {
+            position: relative;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(0, 0, 0, 0.58) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 8.5px 10.5px;
+        }
+/* ... existing code ... -->
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 99px;
+            background: linear-gradient(
+                to right,
+                rgba(186, 230, 253, 0.92) 0%,
+                rgba(255, 255, 255, 0.96) var(--pct, 50%),
+                rgba(255, 255, 255, 0.11) var(--pct, 50%),
+                rgba(255, 255, 255, 0.11) 100%
+            );
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
+            outline: none;
+            cursor: pointer;
+            margin: 4px 0;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 24%, #ffffff 0%, #eaf2fc 68%, #cbd8ea 100%);
+            border: 1px solid rgba(255, 255, 255, 0.96);
+            box-shadow:
+                inset 0 1px 1px #ffffff,
+                0 3px 10px rgba(0, 0, 0, 0.72),
+                0 0 0 1px rgba(125, 211, 252, 0.22);
+            cursor: pointer;
+            transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.18);
+            box-shadow:
+                inset 0 1px 1px #ffffff,
+                0 0 0 6px rgba(125, 211, 252, 0.16),
+                0 3px 12px rgba(0, 0, 0, 0.76);
+        }
+/* ... existing code ... -->
+            .brand-logo,
+            .btn-icon {
+                width: 32px;
+                height: 32px;
+            }
+            .brand-logo {
+                border-radius: 10px;
+            }
+            .brand-logo svg {
+                width: 25px;
+                height: 25px;
+            }
+/* ... existing code ... -->
+        <header class="app-header">
+            <div class="glass-island brand-island">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <defs>
+                            <linearGradient id="brand-diag" x1="6" y1="34" x2="34" y2="6" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#38bdf8"/>
+                                <stop offset="55%" stop-color="#bae6fd"/>
+                                <stop offset="100%" stop-color="#ffffff"/>
+                            </linearGradient>
+                            <radialGradient id="brand-glow" cx="25" cy="15" r="11" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.55"/>
+                                <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="25" cy="15" r="11" fill="url(#brand-glow)"/>
+                        <rect x="7.5" y="7.5" width="25" height="25" rx="4.5" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.36)" stroke-width="1.35"/>
+                        <path d="M15.8 7.5v25M24.2 7.5v25M7.5 15.8h25M7.5 24.2h25" stroke="rgba(255,255,255,0.22)" stroke-width="1.05"/>
+                        <path d="M7.5 32.5L32.5 7.5" stroke="url(#brand-diag)" stroke-width="1.9" stroke-linecap="round"/>
+                        <path d="M4.5 11.5V8a3.5 3.5 0 0 1 3.5-3.5h3.5M28.5 4.5H32A3.5 3.5 0 0 1 35.5 8v3.5M35.5 28.5V32a3.5 3.5 0 0 1-3.5 3.5h-3.5M11.5 35.5H8A3.5 3.5 0 0 1 4.5 32v-3.5" stroke="rgba(186,230,253,0.75)" stroke-width="1.35" stroke-linecap="round"/>
+                        <circle cx="24.2" cy="15.8" r="3.9" fill="#050811" stroke="#7dd3fc" stroke-width="1.65"/>
+                        <circle cx="24.2" cy="15.8" r="1.5" fill="#ffffff"/>
+                    </svg>
                 </div>
-            </div>
-        </div>
-
-        <div class="flex items-center gap-2">
-            <button onclick="resetViewport()" class="h-9 w-9 rounded-xl glass-panel flex items-center justify-center text-gray-300 hover:text-white active:scale-95 transition" title="Center View">
-                <i class="fa-solid fa-expand text-xs"></i>
-            </button>
-            <button onclick="exportGridOnly()" class="hidden sm:flex h-9 px-3.5 rounded-xl glass-panel items-center gap-1.5 text-gray-300 hover:text-white text-xs font-semibold active:scale-95 transition">
-                <i class="fa-solid fa-layer-group text-xs text-indigo-400"></i>
-                <span>Grid Layer</span>
-            </button>
-            <button onclick="exportFullHD()" class="h-9 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-indigo-600/20 active:scale-95 transition">
-                <i class="fa-solid fa-download text-xs"></i>
-                <span>Export HD</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- MAIN WORKSPACE -->
-    <main class="flex-1 overflow-hidden relative flex" id="workspace">
-
-        <!-- FLOATING QUICK TOOLS (RIGHT DOCK) -->
-        <div id="quick-toolbar" class="absolute top-4 right-4 z-30 flex flex-col gap-2 p-2 rounded-2xl glass-panel shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
-            <button class="tool-btn" id="qa-bw" onclick="toggleGrayscale()" title="Black & White Tone (B)">
-                <i class="fa-solid fa-circle-half-stroke text-sm"></i>
-            </button>
-            <button class="tool-btn" id="qa-mirror" onclick="toggleMirror()" title="Mirror Horizontal (M)">
-                <i class="fa-solid fa-arrows-left-right text-sm"></i>
-            </button>
-            <button class="tool-btn" id="qa-rotate" onclick="rotateCanvas()" title="Rotate 90° (R)">
-                <i class="fa-solid fa-rotate-right text-sm"></i>
-            </button>
-            <div class="h-[1px] bg-white/10 my-1"></div>
-            <button class="tool-btn" id="qa-draw" onclick="toggleTool('draw')" title="Redline Drawing Pen (P)">
-                <i class="fa-solid fa-pen-nib text-sm"></i>
-            </button>
-            <button class="tool-btn" id="qa-measure" onclick="toggleTool('measure')" title="Proportion Caliper (D)">
-                <i class="fa-solid fa-ruler-combined text-sm"></i>
-            </button>
-            <button class="tool-btn" id="qa-picker" onclick="toggleTool('picker')" title="Color & Zone Pin (C)">
-                <i class="fa-solid fa-eye-dropper text-sm"></i>
-            </button>
-            <button class="tool-btn text-rose-400 hover:bg-rose-500/10" onclick="clearDrawingsAndPins()" title="Clear Annotations">
-                <i class="fa-solid fa-trash-can text-sm"></i>
-            </button>
-        </div>
-
-        <!-- CANVAS PAN/ZOOM CONTAINER -->
-        <div class="flex-1 h-full w-full relative overflow-hidden canvas-bg flex items-center justify-center cursor-grab active:cursor-grabbing" id="pan-container">
-            
-            <!-- Empty State Upload Zone -->
-            <div id="empty-state" class="flex flex-col items-center justify-center p-8 max-w-sm text-center z-10">
-                <label class="w-20 h-20 rounded-3xl bg-indigo-600/10 border-2 border-dashed border-indigo-500/40 hover:border-indigo-500 flex items-center justify-center text-indigo-400 text-3xl cursor-pointer hover:scale-105 transition-all shadow-xl shadow-indigo-600/10">
-                    <i class="fa-solid fa-cloud-arrow-up"></i>
-                    <input type="file" id="file-input-main" accept="image/*" class="hidden">
-                </label>
-                <h2 class="text-white font-bold text-lg mt-5 tracking-tight">Upload Reference Artwork</h2>
-                <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">
-                    Import portrait, caricature, or sketch reference image. Tap to browse or paste via clipboard.
-                </p>
-            </div>
-
-            <!-- Virtual Scaled Artboard -->
-            <div id="artboard" class="absolute transform-gpu origin-top-left hidden shadow-2xl overflow-hidden">
-                <img id="ref-image" class="block w-full h-full pointer-events-none object-contain" src="" alt="Reference">
-                <canvas id="grid-canvas" class="absolute inset-0 pointer-events-none z-10"></canvas>
-                <canvas id="draw-canvas" class="absolute inset-0 pointer-events-none z-20"></canvas>
-            </div>
-        </div>
-
-        <!-- SIDEBAR CONTROLS (DESKTOP & MOBILE DRAWER) -->
-        <aside id="controls-drawer" class="absolute lg:relative bottom-0 lg:bottom-auto left-0 w-full lg:w-96 h-[55vh] lg:h-full z-40 glass-panel rounded-t-[28px] lg:rounded-none flex flex-col translate-y-full lg:translate-y-0 transition-transform duration-300 border-r border-white/5">
-            
-            <!-- Tabs -->
-            <div class="flex items-center justify-around border-b border-white/5 px-2 py-1.5 shrink-0 bg-white/5">
-                <button onclick="switchTab('grid')" class="tab-btn active px-4 py-2 text-xs font-bold text-indigo-400 border-b-2 border-indigo-500 transition" data-tab="grid">
-                    <i class="fa-solid fa-border-all mr-1.5"></i> Grid Setup
-                </button>
-                <button onclick="switchTab('canvas')" class="tab-btn px-4 py-2 text-xs font-bold text-gray-400 hover:text-white transition" data-tab="canvas">
-                    <i class="fa-solid fa-file-lines mr-1.5"></i> Canvas & Sizing
-                </button>
-                <button onclick="switchTab('tone')" class="tab-btn px-4 py-2 text-xs font-bold text-gray-400 hover:text-white transition" data-tab="tone">
-                    <i class="fa-solid fa-sliders mr-1.5"></i> Tone & Values
-                </button>
-            </div>
-
-            <!-- Tab 1: Grid Settings -->
-            <div id="tab-grid" class="tab-view flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
-                
-                <!-- Physical Ruler Readout -->
-                <div class="p-3.5 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center text-lg shrink-0">
-                        <i class="fa-solid fa-ruler"></i>
-                    </div>
-                    <div>
-                        <div class="text-[9px] font-bold uppercase tracking-wider text-indigo-300">Ruler Calibration</div>
-                        <div id="ruler-step-text" class="text-sm font-bold font-mono text-white">Mark Every: 2.50 cm</div>
-                    </div>
-                </div>
-
-                <!-- Grid Columns & Math -->
-                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-3">
-                    <div class="flex justify-between items-center text-xs">
-                        <span class="font-bold text-gray-300">Grid Columns</span>
-                        <span id="cols-badge" class="font-mono text-indigo-400 font-bold">8</span>
-                    </div>
-                    <input type="range" id="grid-cols" min="2" max="30" value="8" class="w-full accent-indigo-500">
-
-                    <div class="flex items-center justify-between pt-2">
-                        <label class="flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
-                            <input type="checkbox" id="perfect-square-toggle" checked class="rounded accent-indigo-500">
-                            <span>Force Perfect 1:1 Squares</span>
+                <div class="brand-text">
+<!-- ... existing code ... -->
+                <!-- Empty Upload Glass Card -->
+                <div id="empty-state">
+                    <div class="upload-card">
+                        <label class="upload-drop" for="file-input-main" title="Select Reference Image">
+                            <svg style="width:42px;height:42px" viewBox="0 0 48 48" fill="none">
+                                <defs>
+                                    <linearGradient id="up-accent" x1="8" y1="40" x2="40" y2="8" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#38bdf8"/>
+                                        <stop offset="60%" stop-color="#bae6fd"/>
+                                        <stop offset="100%" stop-color="#ffffff"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="8" y="10" width="32" height="28" rx="6" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.52)" stroke-width="1.8"/>
+                                <path d="M18.5 10v28M29.5 10v28M8 20h32M8 29h32" stroke="rgba(255,255,255,0.16)" stroke-width="1.15"/>
+                                <circle cx="17" cy="18.5" r="2.6" fill="#bae6fd"/>
+                                <path d="M11.5 34.5 21 25a2.2 2.2 0 0 1 3.1 0l3.7 3.7 3.2-3.2a2.2 2.2 0 0 1 3.1 0l3.8 3.8" stroke="url(#up-accent)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M4.5 14v-3.5A4.5 4.5 0 0 1 9 6h3.5M35.5 6H39a4.5 4.5 0 0 1 4.5 4.5V14M43.5 34v3.5A4.5 4.5 0 0 1 39 42h-3.5M12.5 42H9a4.5 4.5 0 0 1-4.5-4.5V34" stroke="rgba(186,230,253,0.72)" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
                         </label>
-                    </div>
-                </div>
+                        <input type="file" id="file-input-main" accept="image/*" class="hidden">
+<!-- ... existing code ... -->
+                // 1. Margin Ruler Ticks (Major, Half-Unit & Fine Millimeter Ticks)
+                if (state.showMarginVisual && state.showRulerTicks && (g.mT >= 3 || g.mL >= 3)) {
+                    ctx.save();
+                    const majorColor = state.paperTheme === 'light' ? 'rgba(15, 23, 42, 0.50)' : 'rgba(226, 232, 240, 0.44)';
+                    const minorColor = state.paperTheme === 'light' ? 'rgba(15, 23, 42, 0.28)' : 'rgba(226, 232, 240, 0.24)';
+                    const majorStepMm = state.unit === 'in' ? 25.4 : 10;
+                    const subDivs = state.unit === 'in' ? 4 : 5;
+                    const stepMm = majorStepMm / subDivs;
 
-                <!-- Auxiliary Guides -->
-                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-2.5">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 block mb-1">Structural Guides</span>
-                    <label class="flex items-center justify-between text-xs text-gray-300 cursor-pointer">
-                        <span>Show Alphanumeric Labels (A1, B2)</span>
-                        <input type="checkbox" id="show-labels" checked class="accent-indigo-500">
-                    </label>
-                    <label class="flex items-center justify-between text-xs text-gray-300 cursor-pointer">
-                        <span>Rule of Thirds (Golden Composition)</span>
-                        <input type="checkbox" id="show-thirds" class="accent-indigo-500">
-                    </label>
-                    <label class="flex items-center justify-between text-xs text-gray-300 cursor-pointer">
-                        <span>Diagonal Cell Crosses (X-Marks)</span>
-                        <input type="checkbox" id="show-diagonals" class="accent-indigo-500">
-                    </label>
-                </div>
+                    const drawTicks = (lengthMm, horizontal) => {
+                        const marginMm = horizontal ? g.mT : g.mL;
+                        if (marginMm < 3) return;
+                        const steps = Math.floor((lengthMm + 0.05) / stepMm);
+                        for (let i = 0; i <= steps; i++) {
+                            const mm = i * stepMm;
+                            const isMajor = i % subDivs === 0;
+                            const isHalf = !isMajor && subDivs === 4 && i % 2 === 0;
+                            const lenMm = isMajor ? Math.min(marginMm * 0.34, 3.1)
+                                        : isHalf  ? Math.min(marginMm * 0.24, 2.0)
+                                                  : Math.min(marginMm * 0.16, 1.25);
+                            const len = lenMm * scalePxPerMm;
+                            ctx.strokeStyle = isMajor ? majorColor : minorColor;
+                            ctx.lineWidth = Math.max(0.65, (isMajor ? 0.19 : 0.12) * scalePxPerMm);
+                            ctx.beginPath();
+                            if (horizontal) {
+                                const x = dx + mm * scalePxPerMm;
+                                ctx.moveTo(x, dy);
+                                ctx.lineTo(x, dy - len);
+                            } else {
+                                const y = dy + mm * scalePxPerMm;
+                                ctx.moveTo(dx, y);
+                                ctx.lineTo(dx - len, y);
+                            }
+                            ctx.stroke();
+                        }
+                    };
 
-                <!-- Line Visuals -->
-                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-3">
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="font-bold text-gray-300">Grid Line Color</span>
-                        <input type="color" id="grid-color-picker" value="#38bdf8" class="w-8 h-8 rounded-lg bg-transparent cursor-pointer border border-white/20">
-                    </div>
-                    <div class="flex justify-between items-center text-xs">
-                        <span class="font-bold text-gray-300">Line Thickness</span>
-                        <span id="thick-badge" class="font-mono text-indigo-400">1.5px</span>
-                    </div>
-                    <input type="range" id="grid-thickness" min="0.5" max="5" step="0.5" value="1.5" class="w-full accent-indigo-500">
-                </div>
-            </div>
+                    drawTicks(g.drawW, true);
+                    drawTicks(g.drawH, false);
+                    ctx.restore();
+                }
 
-            <!-- Tab 2: Canvas & Paper Setup -->
-            <div id="tab-canvas" class="tab-view hidden flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
-                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-3">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 block mb-1">Standard Paper Size</span>
-                    <select id="paper-preset-select" class="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-                        <option value="A4">A4 (21.0 × 29.7 cm)</option>
-                        <option value="A3">A3 (29.7 × 42.0 cm)</option>
-                        <option value="A2">A2 (42.0 × 59.4 cm)</option>
-                        <option value="8x10">8" × 10" (Portrait)</option>
-                        <option value="9x12">9" × 12" (Sketchbook)</option>
-                    </select>
+                // 2. Cell Spotlight Focus Mask (Luminous Reticle Frame)
+                if (includeSpotlight && state.spotlightCell) {
+                    const { col, row } = state.spotlightCell;
+                    if (col >= 0 && col < g.totalCols && row >= 0 && row < g.totalRows) {
+                        const sx = dx + col * cellWpx;
+                        const sy = dy + row * cellHpx;
+                        const sw = Math.min(cellWpx, dx + dw - sx);
+                        const sh = Math.min(cellHpx, dy + dh - sy);
 
-                    <button onclick="matchReferenceAspectRatio()" class="w-full py-2.5 bg-white/5 hover:bg-white/10 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-2 border border-white/10 transition">
-                        <i class="fa-solid fa-crop-simple text-indigo-400"></i>
-                        <span>Match Photo Native Ratio</span>
-                    </button>
-                </div>
+                        ctx.save();
+                        ctx.fillStyle = 'rgba(2, 4, 9, 0.78)';
+                        ctx.beginPath();
+                        ctx.rect(dx, dy, dw, dh);
+                        ctx.rect(sx, sy, sw, sh);
+                        ctx.fill('evenodd');
 
-                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-3">
-                    <div class="flex justify-between items-center text-xs">
-                        <span class="font-bold text-gray-300">Reference Opacity</span>
-                        <span id="opac-badge" class="font-mono text-indigo-400">100%</span>
-                    </div>
-                    <input type="range" id="img-opacity" min="10" max="100" value="100" class="w-full accent-indigo-500">
-                </div>
-            </div>
+                        ctx.shadowColor = 'rgba(250, 204, 21, 0.45)';
+                        ctx.shadowBlur = 10 * thickFactor;
+                        ctx.strokeStyle = '#fde047';
+                        ctx.lineWidth = baseLineW * 1.9;
+                        ctx.strokeRect(sx, sy, sw, sh);
 
-            <!-- Tab 3: Value Analysis & Tone -->
-            <div id="tab-tone" class="tab-view hidden flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
-                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-3">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 block mb-1">Ansel Adams 10-Zone Posterize</span>
-                    <select id="posterize-select" class="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-                        <option value="0">Continuous Tone (Standard)</option>
-                        <option value="2">Notan (Pure 2-Value Shadow/Light)</option>
-                        <option value="3">3 Values (Shadow, Mid, Highlight)</option>
-                        <option value="5">5 Values (Block-in Massing)</option>
-                        <option value="10">10 Zones (Fine Portrait Scale)</option>
-                    </select>
-                </div>
-
-                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-3">
-                    <div class="flex justify-between items-center text-xs">
-                        <span class="font-bold text-gray-300">Squint Mode (Blur Values)</span>
-                        <span id="blur-badge" class="font-mono text-indigo-400">0px</span>
-                    </div>
-                    <input type="range" id="blur-slider" min="0" max="25" value="0" class="w-full accent-indigo-500">
-                </div>
-
-                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-3">
-                    <div class="flex justify-between items-center text-xs">
-                        <span class="font-bold text-gray-300">High Contrast</span>
-                        <span id="contrast-badge" class="font-mono text-indigo-400">100%</span>
-                    </div>
-                    <input type="range" id="contrast-slider" min="50" max="200" value="100" class="w-full accent-indigo-500">
-                </div>
-            </div>
-        </aside>
-    </main>
-
-    <!-- MOBILE BOTTOM NAVIGATION -->
-    <nav class="h-16 lg:hidden shrink-0 z-40 bg-[#070913]/95 border-t border-white/5 flex items-center justify-around px-4">
-        <button onclick="toggleMobileDrawer('grid')" class="flex flex-col items-center gap-1 text-indigo-400">
-            <i class="fa-solid fa-border-all text-base"></i>
-            <span class="text-[9px] font-bold">Grid</span>
-        </button>
-        <button onclick="toggleMobileDrawer('canvas')" class="flex flex-col items-center gap-1 text-slate-400">
-            <i class="fa-solid fa-file-lines text-base"></i>
-            <span class="text-[9px] font-bold">Canvas</span>
-        </button>
-        <button onclick="toggleMobileDrawer('tone')" class="flex flex-col items-center gap-1 text-slate-400">
-            <i class="fa-solid fa-sliders text-base"></i>
-            <span class="text-[9px] font-bold">Tone</span>
-        </button>
-        <button onclick="toggleGrayscale()" class="flex flex-col items-center gap-1 text-slate-400">
-            <i class="fa-solid fa-circle-half-stroke text-base"></i>
-            <span class="text-[9px] font-bold">B&W</span>
-        </button>
-    </nav>
-
-    <!-- JAVASCRIPT ENGINE -->
-    <script>
-        const state = {
-            hasImage: false,
-            img: new Image(),
-            width: 0,
-            height: 0,
-            scale: 1,
-            panX: 0,
-            panY: 0,
-            cols: 8,
-            perfectSquares: true,
-            showLabels: true,
-            showThirds: false,
-            showDiagonals: false,
-            gridColor: '#38bdf8',
-            thickness: 1.5,
-            opacity: 100,
-            grayscale: false,
-            rotation: 0,
-            mirrorH: false,
-            posterizeLevels: 0,
-            blurVal: 0,
-            contrastVal: 100,
-            activeTool: null,
-            drawings: [],
-            currentStroke: null,
-            calipers: [],
-            currentCaliper: null
-        };
-
-        const PRESETS = {
-            'A4': { w: 21.0, h: 29.7, unit: 'cm' },
-            'A3': { w: 29.7, h: 42.0, unit: 'cm' },
-            'A2': { w: 42.0, h: 59.4, unit: 'cm' },
-            '8x10': { w: 8.0, h: 10.0, unit: 'in' },
-            '9x12': { w: 9.0, h: 12.0, unit: 'in' }
-        };
-        let currentPaper = PRESETS['A4'];
-
-        const refImage = document.getElementById('ref-image');
-        const artboard = document.getElementById('artboard');
-        const gridCanvas = document.getElementById('grid-canvas');
-        const drawCanvas = document.getElementById('draw-canvas');
-        const gridCtx = gridCanvas.getContext('2d');
-        const drawCtx = drawCanvas.getContext('2d');
-        const panContainer = document.getElementById('pan-container');
-
-        // File Ingestion
-        document.getElementById('file-input-main').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const url = URL.createObjectURL(file);
-            state.img.onload = () => {
-                state.hasImage = true;
-                state.width = state.img.naturalWidth;
-                state.height = state.img.naturalHeight;
-                refImage.src = url;
-                document.getElementById('empty-state').style.display = 'none';
-                artboard.style.display = 'block';
-                document.getElementById('quick-toolbar').classList.remove('opacity-0', 'pointer-events-none');
-                rebuildCanvasGeometry();
-                resetViewport();
-            };
-            state.img.src = url;
-        });
-
-        function rebuildCanvasGeometry() {
-            if (!state.hasImage) return;
-            artboard.style.width = state.width + 'px';
-            artboard.style.height = state.height + 'px';
-            gridCanvas.width = state.width;
-            gridCanvas.height = state.height;
-            drawCanvas.width = state.width;
-            drawCanvas.height = state.height;
-            renderGrid();
-            renderDrawings();
-            applyImageFilters();
-        }
-
-        // Pro Grid Math Engine
-        function renderGrid() {
-            gridCtx.clearRect(0, 0, state.width, state.height);
-            if (!state.hasImage) return;
-
-            const cols = state.cols;
-            const cellW = state.width / cols;
-            const cellH = state.perfectSquares ? cellW : (state.height / cols);
-            const rows = Math.ceil(state.height / cellH);
-
-            // Update Physical Ruler Readout
-            const cmPerPx = currentPaper.w / state.width;
-            const physicalStep = (cellW * cmPerPx).toFixed(2);
-            document.getElementById('ruler-step-text').innerText = `Mark Every: ${physicalStep} ${currentPaper.unit}`;
-
-            gridCtx.save();
-            gridCtx.strokeStyle = state.gridColor;
-            gridCtx.lineWidth = state.thickness;
-
-            // Draw Grid Lines
-            for (let i = 0; i <= cols; i++) {
-                const x = i * cellW;
-                gridCtx.beginPath();
-                gridCtx.moveTo(x, 0);
-                gridCtx.lineTo(x, state.height);
-                gridCtx.stroke();
-            }
-
-            for (let j = 0; j <= rows; j++) {
-                const y = j * cellH;
-                gridCtx.beginPath();
-                gridCtx.moveTo(0, y);
-                gridCtx.lineTo(state.width, y);
-                gridCtx.stroke();
-            }
-
-            // Cell Diagonal Crosses
-            if (state.showDiagonals) {
-                gridCtx.lineWidth = state.thickness * 0.5;
-                gridCtx.globalAlpha = 0.4;
-                for (let i = 0; i < cols; i++) {
-                    for (let j = 0; j < rows; j++) {
-                        gridCtx.beginPath();
-                        gridCtx.moveTo(i * cellW, j * cellH);
-                        gridCtx.lineTo((i + 1) * cellW, (j + 1) * cellH);
-                        gridCtx.moveTo((i + 1) * cellW, j * cellH);
-                        gridCtx.lineTo(i * cellW, (j + 1) * cellH);
-                        gridCtx.stroke();
+                        // Crisp inner corner reticles
+                        ctx.shadowBlur = 0;
+                        const cLen = Math.min(sw, sh) * 0.2;
+                        const pad = Math.max(2, 0.55 * scalePxPerMm);
+                        if (cLen > pad * 2) {
+                            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+                            ctx.lineWidth = Math.max(1.1, 0.22 * scalePxPerMm);
+                            ctx.beginPath();
+                            ctx.moveTo(sx + pad, sy + pad + cLen); ctx.lineTo(sx + pad, sy + pad); ctx.lineTo(sx + pad + cLen, sy + pad);
+                            ctx.moveTo(sx + sw - pad - cLen, sy + pad); ctx.lineTo(sx + sw - pad, sy + pad); ctx.lineTo(sx + sw - pad, sy + pad + cLen);
+                            ctx.moveTo(sx + sw - pad, sy + sh - pad - cLen); ctx.lineTo(sx + sw - pad, sy + sh - pad); ctx.lineTo(sx + sw - pad - cLen, sy + sh - pad);
+                            ctx.moveTo(sx + pad + cLen, sy + sh - pad); ctx.lineTo(sx + pad, sy + sh - pad); ctx.lineTo(sx + pad, sy + sh - pad - cLen);
+                            ctx.stroke();
+                        }
+                        ctx.restore();
                     }
                 }
-                gridCtx.globalAlpha = 1.0;
-            }
+/* ... existing code ... -->
+                        ctx.strokeStyle = '#facc15';
+                        ctx.lineWidth = Math.max(1.8, 0.34 * scalePxPerMm);
+                        ctx.beginPath();
+                        ctx.moveTo(x1, y1);
+                        ctx.lineTo(x2, y2);
+                        ctx.stroke();
 
-            // Rule of Thirds
-            if (state.showThirds) {
-                gridCtx.strokeStyle = '#facc15';
-                gridCtx.lineWidth = state.thickness * 1.5;
-                [state.width / 3, (state.width / 3) * 2].forEach(x => {
-                    gridCtx.beginPath(); gridCtx.moveTo(x, 0); gridCtx.lineTo(x, state.height); gridCtx.stroke();
-                });
-                [state.height / 3, (state.height / 3) * 2].forEach(y => {
-                    gridCtx.beginPath(); gridCtx.moveTo(0, y); gridCtx.lineTo(state.width, y); gridCtx.stroke();
-                });
-            }
+                        // Precision endpoint target rings
+                        const rOuter = Math.max(4.6, 0.92 * scalePxPerMm);
+                        const rInner = Math.max(1.8, 0.36 * scalePxPerMm);
+                        [[x1, y1], [x2, y2]].forEach(([px, py]) => {
+                            ctx.beginPath();
+                            ctx.fillStyle = 'rgba(5, 8, 15, 0.88)';
+                            ctx.strokeStyle = '#fde047';
+                            ctx.lineWidth = Math.max(1.4, 0.28 * scalePxPerMm);
+                            ctx.arc(px, py, rOuter, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.stroke();
 
-            // Alphanumeric Labels
-            if (state.showLabels && cellW > 30) {
-                const fSize = Math.max(12, cellW * 0.22);
-                gridCtx.font = `bold ${fSize}px 'JetBrains Mono'`;
-                gridCtx.fillStyle = state.gridColor;
-                gridCtx.textAlign = 'center';
-                gridCtx.textBaseline = 'middle';
+                            ctx.beginPath();
+                            ctx.fillStyle = '#ffffff';
+                            ctx.arc(px, py, rInner, 0, Math.PI * 2);
+                            ctx.fill();
+                        });
 
-                for (let i = 0; i < cols; i++) {
-                    gridCtx.fillText((i + 1).toString(), i * cellW + cellW / 2, fSize * 1.2);
+                        const label = `${formatDim(distMm)} • ${boxes.toFixed(2)} sq • ${angleDeg}°`;
+                        const fSize = Math.max(11, 2.2 * scalePxPerMm);
+                        ctx.font = `700 ${fSize.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+                        const textW = ctx.measureText(label).width;
+                        const padX = fSize * 0.6;
+                        const padY = fSize * 0.38;
+                        const mx = (x1 + x2) / 2;
+                        const my = (y1 + y2) / 2 - fSize * 1.25;
+
+                        ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+                        ctx.shadowBlur = 10;
+                        ctx.fillStyle = 'rgba(6, 8, 14, 0.92)';
+                        ctx.strokeStyle = 'rgba(253, 224, 71, 0.82)';
+                        ctx.lineWidth = Math.max(1, 0.2 * scalePxPerMm);
+                        roundRectPath(ctx, mx - textW / 2 - padX, my - fSize / 2 - padY, textW + padX * 2, fSize + padY * 2, (fSize + padY * 2) / 2);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.shadowBlur = 0;
+                        ctx.fillStyle = '#fef9c3';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(label, mx, my);
+                        ctx.restore();
+                    });
+
+                    // Value Zone Pins (Concentric Optical Reticle + Swatch Pill)
+                    state.valuePins.forEach(pin => {
+                        const px = (g.originX_mm + pin.x) * scalePxPerMm;
+                        const py = (g.originY_mm + pin.y) * scalePxPerMm;
+                        const fSize = Math.max(10, 2.0 * scalePxPerMm);
+                        const pinR = Math.max(5.2, 1.08 * scalePxPerMm);
+
+                        ctx.save();
+                        ctx.shadowColor = 'rgba(0, 0, 0, 0.68)';
+                        ctx.shadowBlur = 8;
+                        ctx.fillStyle = pin.hex;
+                        ctx.strokeStyle = '#ffffff';
+                        ctx.lineWidth = Math.max(1.8, 0.34 * scalePxPerMm);
+                        ctx.beginPath();
+                        ctx.arc(px, py, pinR, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        const tag = `Z${pin.zone} • ${pin.lum}%`;
+                        ctx.font = `700 ${fSize.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+                        const tw = ctx.measureText(tag).width;
+                        const swR = fSize * 0.34;
+                        const pillH = fSize * 1.55;
+                        const pillW = tw + swR * 2 + fSize * 1.15;
+                        const bx = px + pinR + fSize * 0.45;
+                        const by = py - pillH / 2;
+
+                        ctx.fillStyle = 'rgba(6, 8, 14, 0.90)';
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+                        ctx.lineWidth = Math.max(1, 0.18 * scalePxPerMm);
+                        roundRectPath(ctx, bx, by, pillW, pillH, pillH / 2);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.shadowBlur = 0;
+                        ctx.fillStyle = pin.hex;
+                        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.arc(bx + fSize * 0.55, py, swR, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#f8fafc';
+                        ctx.textAlign = 'left';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(tag, bx + fSize * 0.55 + swR + fSize * 0.34, py);
+                        ctx.restore();
+                    });
                 }
-                for (let j = 0; j < rows; j++) {
-                    const letter = String.fromCharCode(65 + j);
-                    gridCtx.fillText(letter, fSize * 1.2, j * cellH + cellH / 2);
-                }
-            }
-            gridCtx.restore();
-        }
+/* ... existing code ... -->
+            window.loadDemoReference = function () {
+                const c = document.createElement('canvas');
+                c.width = 960;
+                c.height = 1280;
+                const ctx = c.getContext('2d');
 
-        // Filters and Tone Adjustments
-        function applyImageFilters() {
-            let filterStr = `contrast(${state.contrastVal}%) `;
-            if (state.grayscale) filterStr += 'grayscale(100%) ';
-            if (state.blurVal > 0) filterStr += `blur(${state.blurVal}px) `;
-            refImage.style.filter = filterStr;
-            refImage.style.opacity = state.opacity / 100;
-            refImage.style.transform = `rotate(${state.rotation}deg) scaleX(${state.mirrorH ? -1 : 1})`;
-        }
+                // Classical Chiaroscuro Studio Backdrop
+                const bg = ctx.createRadialGradient(340, 340, 40, 480, 560, 880);
+                bg.addColorStop(0, '#6a7488');
+                bg.addColorStop(0.42, '#343b4b');
+                bg.addColorStop(0.78, '#171b24');
+                bg.addColorStop(1, '#0b0d13');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, 960, 1280);
 
-        function toggleGrayscale() {
-            state.grayscale = !state.grayscale;
-            document.getElementById('qa-bw').classList.toggle('active', state.grayscale);
-            applyImageFilters();
-        }
+                // Subtle studio drape light falloff
+                const beam = ctx.createLinearGradient(120, 0, 760, 880);
+                beam.addColorStop(0, 'rgba(255,255,255,0.14)');
+                beam.addColorStop(0.55, 'rgba(255,255,255,0.02)');
+                beam.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = beam;
+                ctx.fillRect(0, 0, 960, 920);
 
-        function toggleMirror() {
-            state.mirrorH = !state.mirrorH;
-            document.getElementById('qa-mirror').classList.toggle('active', state.mirrorH);
-            applyImageFilters();
-        }
+                // Drafting plinth / table plane
+                const table = ctx.createLinearGradient(0, 910, 0, 1280);
+                table.addColorStop(0, '#2a303d');
+                table.addColorStop(0.18, '#1b1f29');
+                table.addColorStop(1, '#0c0e14');
+                ctx.fillStyle = table;
+                ctx.fillRect(0, 910, 960, 370);
 
-        function rotateCanvas() {
-            state.rotation = (state.rotation + 90) % 360;
-            applyImageFilters();
-        }
+                // Crisp horizon light edge
+                ctx.fillStyle = 'rgba(255,255,255,0.12)';
+                ctx.fillRect(0, 910, 960, 2);
 
-        // Viewport Pan/Zoom
-        function resetViewport() {
-            if (!state.hasImage) return;
-            const containerW = panContainer.clientWidth - 40;
-            const containerH = panContainer.clientHeight - 40;
-            const scaleW = containerW / state.width;
-            const scaleH = containerH / state.height;
-            state.scale = Math.min(scaleW, scaleH, 1.2);
-            state.panX = (panContainer.clientWidth - state.width * state.scale) / 2;
-            state.panY = (panContainer.clientHeight - state.height * state.scale) / 2;
-            updateTransform();
-        }
+                // Cast shadows (occluded & soft penumbra)
+                ctx.save();
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.56)';
+                ctx.beginPath();
+                ctx.ellipse(545, 978, 285, 62, 0.03, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
+                ctx.beginPath();
+                ctx.ellipse(475, 972, 165, 34, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
 
-        function updateTransform() {
-            artboard.style.transform = `translate3d(${state.panX}px, ${state.panY}px, 0) scale(${state.scale})`;
-            document.getElementById('scale-badge').innerText = `Zoom: ${Math.round(state.scale * 100)}%`;
-        }
+                // Background geometric plaster block (for planar value shifts)
+                ctx.save();
+                ctx.fillStyle = '#525b6d'; // lit left plane
+                ctx.beginPath();
+                ctx.moveTo(165, 470); ctx.lineTo(315, 425); ctx.lineTo(315, 935); ctx.lineTo(165, 950);
+                ctx.closePath(); ctx.fill();
+                ctx.fillStyle = '#252b37'; // shadow front-right plane
+                ctx.beginPath();
+                ctx.moveTo(315, 425); ctx.lineTo(435, 465); ctx.lineTo(435, 935); ctx.lineTo(315, 935);
+                ctx.closePath(); ctx.fill();
+                ctx.fillStyle = '#9aa6ba'; // top illuminated plane
+                ctx.beginPath();
+                ctx.moveTo(165, 470); ctx.lineTo(285, 405); ctx.lineTo(435, 465); ctx.lineTo(315, 425);
+                ctx.closePath(); ctx.fill();
+                ctx.restore();
 
-        let isPanning = false, startX = 0, startY = 0;
-        panContainer.addEventListener('pointerdown', (e) => {
-            if (!state.hasImage || e.target.closest('#controls-drawer') || e.target.closest('#quick-toolbar')) return;
-            if (state.activeTool === 'draw') {
-                const pt = getCanvasCoords(e);
-                state.currentStroke = [pt];
-                return;
-            }
-            isPanning = true;
-            startX = e.clientX - state.panX;
-            startY = e.clientY - state.panY;
-            panContainer.setPointerCapture(e.pointerId);
-        });
+                // Classical Ceramic Amphora (smooth form shadow + bounce light)
+                const vase = ctx.createLinearGradient(445, 250, 745, 945);
+                vase.addColorStop(0, '#f8fafc');
+                vase.addColorStop(0.24, '#cbd5e1');
+                vase.addColorStop(0.55, '#64748b');
+                vase.addColorStop(0.80, '#1e2431');
+                vase.addColorStop(0.94, '#333d4f');
+                vase.addColorStop(1, '#475569');
+                ctx.fillStyle = vase;
+                ctx.beginPath();
+                ctx.moveTo(525, 255);
+                ctx.lineTo(635, 255);
+                ctx.bezierCurveTo(645, 285, 622, 315, 622, 355);
+                ctx.bezierCurveTo(690, 415, 735, 515, 718, 665);
+                ctx.bezierCurveTo(705, 785, 665, 875, 640, 955);
+                ctx.lineTo(518, 955);
+                ctx.bezierCurveTo(492, 875, 455, 785, 444, 665);
+                ctx.bezierCurveTo(430, 515, 472, 415, 538, 355);
+                ctx.bezierCurveTo(538, 315, 515, 285, 525, 255);
+                ctx.closePath();
+                ctx.fill();
 
-        panContainer.addEventListener('pointermove', (e) => {
-            if (state.activeTool === 'draw' && state.currentStroke) {
-                const pt = getCanvasCoords(e);
-                state.currentStroke.push(pt);
-                renderDrawings();
-                return;
-            }
-            if (!isPanning) return;
-            state.panX = e.clientX - startX;
-            state.panY = e.clientY - startY;
-            updateTransform();
-        });
+                // Amphora rim ellipse + inner dark opening
+                ctx.fillStyle = '#11151e';
+                ctx.beginPath();
+                ctx.ellipse(580, 255, 55, 13, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(255,255,255,0.62)';
+                ctx.lineWidth = 3;
+                ctx.stroke();
 
-        panContainer.addEventListener('pointerup', () => {
-            isPanning = false;
-            if (state.currentStroke) {
-                state.drawings.push(state.currentStroke);
-                state.currentStroke = null;
-            }
-        });
+                // Amphora specular highlight streak
+                const vSpec = ctx.createLinearGradient(505, 440, 525, 740);
+                vSpec.addColorStop(0, 'rgba(255,255,255,0.55)');
+                vSpec.addColorStop(0.6, 'rgba(255,255,255,0.16)');
+                vSpec.addColorStop(1, 'rgba(255,255,255,0)');
+                ctx.fillStyle = vSpec;
+                ctx.beginPath();
+                ctx.ellipse(518, 575, 22, 140, -0.06, 0, Math.PI * 2);
+                ctx.fill();
 
-        function getCanvasCoords(e) {
-            const rect = artboard.getBoundingClientRect();
-            return {
-                x: (e.clientX - rect.left) / state.scale,
-                y: (e.clientY - rect.top) / state.scale
+                // Foreground Plaster Sphere (textbook 5-value terminator + reflected light)
+                const sph = ctx.createRadialGradient(335, 725, 18, 415, 815, 225);
+                sph.addColorStop(0, '#ffffff');
+                sph.addColorStop(0.22, '#e2e8f0');
+                sph.addColorStop(0.48, '#7b8799');
+                sph.addColorStop(0.76, '#1c222e');
+                sph.addColorStop(0.92, '#2d3646');
+                sph.addColorStop(1, '#475569');
+                ctx.fillStyle = sph;
+                ctx.beginPath();
+                ctx.arc(415, 815, 178, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Subtle rim bounce light on sphere bottom-right
+                const bounce = ctx.createRadialGradient(525, 920, 8, 505, 900, 95);
+                bounce.addColorStop(0, 'rgba(203, 213, 225, 0.24)');
+                bounce.addColorStop(1, 'rgba(203, 213, 225, 0)');
+                ctx.fillStyle = bounce;
+                ctx.beginPath();
+                ctx.arc(415, 815, 178, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Minimalist gallery study caption
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.36)';
+                ctx.font = '600 18px ui-monospace, SFMono-Regular, Menlo, monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText('CHIAROSCURO VALUE & PROPORTION STUDY', 480, 1185);
+
+                loadImageFromSource(c.toDataURL('image/png'), false);
             };
-        }
+/* ... existing code ... -->
+            window.toggleToolDock = function () {
+                state.dockCollapsed = !state.dockCollapsed;
+                dockWrapper.classList.toggle('dock-collapsed', state.dockCollapsed);
+                if (window.innerWidth < 680) {
+                    resetViewport(true);
+                }
+            };
 
-        function renderDrawings() {
-            drawCtx.clearRect(0, 0, state.width, state.height);
-            drawCtx.strokeStyle = 'rgba(239, 68, 68, 0.9)';
-            drawCtx.lineWidth = 3 / state.scale;
-            drawCtx.lineCap = 'round';
+            window.undoAnnotation = function () {
+/* ... existing code ... -->
+            /* =================================================================
+               13. INITIALIZATION, APPLE TOUCH ICON & LIQUID SPECULAR TRACKING
+               ================================================================= */
+            // Generate crisp 180x180 PNG Apple Touch Icon from the bespoke SVG app icon
+            (function buildTouchIcon() {
+                try {
+                    const fav = document.getElementById('app-favicon');
+                    if (!fav || !fav.href) return;
+                    const img = new Image();
+                    img.onload = () => {
+                        const c = document.createElement('canvas');
+                        c.width = 180;
+                        c.height = 180;
+                        const ctx = c.getContext('2d');
+                        ctx.drawImage(img, 0, 0, 180, 180);
+                        const link = document.createElement('link');
+                        link.rel = 'apple-touch-icon';
+                        link.sizes = '180x180';
+                        link.href = c.toDataURL('image/png');
+                        document.head.appendChild(link);
+                    };
+                    img.src = fav.href;
+                } catch (_) {}
+            })();
 
-            state.drawings.forEach(stroke => {
-                if (stroke.length < 2) return;
-                drawCtx.beginPath();
-                drawCtx.moveTo(stroke[0].x, stroke[0].y);
-                for (let i = 1; i < stroke.length; i++) drawCtx.lineTo(stroke[i].x, stroke[i].y);
-                drawCtx.stroke();
-            });
-
-            if (state.currentStroke && state.currentStroke.length > 1) {
-                drawCtx.beginPath();
-                drawCtx.moveTo(state.currentStroke[0].x, state.currentStroke[0].y);
-                for (let i = 1; i < state.currentStroke.length; i++) drawCtx.lineTo(state.currentStroke[i].x, state.currentStroke[i].y);
-                drawCtx.stroke();
-            }
-        }
-
-        function clearDrawingsAndPins() {
-            state.drawings = [];
-            state.currentStroke = null;
-            renderDrawings();
-        }
-
-        function toggleTool(tool) {
-            state.activeTool = state.activeTool === tool ? null : tool;
-            ['draw', 'measure', 'picker'].forEach(t => {
-                const btn = document.getElementById(`qa-${t}`);
-                if (btn) btn.classList.toggle('active', state.activeTool === t);
-            });
-        }
-
-        // Export Engine
-        function exportGridOnly() {
-            if (!state.hasImage) return;
-            const exp = document.createElement('canvas');
-            exp.width = state.width;
-            exp.height = state.height;
-            const ctx = exp.getContext('2d');
-            ctx.drawImage(gridCanvas, 0, 0);
-            downloadCanvasBlob(exp, 'Grid_Overlay_Transparent.png');
-        }
-
-        function exportFullHD() {
-            if (!state.hasImage) return;
-            const exp = document.createElement('canvas');
-            exp.width = state.width;
-            exp.height = state.height;
-            const ctx = exp.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, exp.width, exp.height);
-            ctx.filter = refImage.style.filter;
-            ctx.drawImage(refImage, 0, 0, state.width, state.height);
-            ctx.filter = 'none';
-            ctx.drawImage(gridCanvas, 0, 0);
-            ctx.drawImage(drawCanvas, 0, 0);
-            downloadCanvasBlob(exp, `ArtGrid_Studio_Export_${Date.now()}.jpg`, 'image/jpeg');
-        }
-
-        function downloadCanvasBlob(canvas, filename, type = 'image/png') {
-            canvas.toBlob(blob => {
-                const a = document.createElement('a');
-                a.href = URL.createObjectURL(blob);
-                a.download = filename;
-                a.click();
-            }, type, 0.95);
-        }
-
-        // UI Event Listeners
-        document.getElementById('grid-cols').addEventListener('input', (e) => {
-            state.cols = parseInt(e.target.value);
-            document.getElementById('cols-badge').innerText = state.cols;
-            renderGrid();
-        });
-        document.getElementById('perfect-square-toggle').addEventListener('change', (e) => {
-            state.perfectSquares = e.target.checked;
-            renderGrid();
-        });
-        document.getElementById('show-labels').addEventListener('change', (e) => {
-            state.showLabels = e.target.checked;
-            renderGrid();
-        });
-        document.getElementById('show-thirds').addEventListener('change', (e) => {
-            state.showThirds = e.target.checked;
-            renderGrid();
-        });
-        document.getElementById('show-diagonals').addEventListener('change', (e) => {
-            state.showDiagonals = e.target.checked;
-            renderGrid();
-        });
-        document.getElementById('grid-color-picker').addEventListener('input', (e) => {
-            state.gridColor = e.target.value;
-            renderGrid();
-        });
-        document.getElementById('grid-thickness').addEventListener('input', (e) => {
-            state.thickness = parseFloat(e.target.value);
-            document.getElementById('thick-badge').innerText = `${state.thickness}px`;
-            renderGrid();
-        });
-        document.getElementById('img-opacity').addEventListener('input', (e) => {
-            state.opacity = parseInt(e.target.value);
-            document.getElementById('opac-badge').innerText = `${state.opacity}%`;
-            applyImageFilters();
-        });
-        document.getElementById('blur-slider').addEventListener('input', (e) => {
-            state.blurVal = parseInt(e.target.value);
-            document.getElementById('blur-badge').innerText = `${state.blurVal}px`;
-            applyImageFilters();
-        });
-        document.getElementById('contrast-slider').addEventListener('input', (e) => {
-            state.contrastVal = parseInt(e.target.value);
-            document.getElementById('contrast-badge').innerText = `${state.contrastVal}%`;
-            applyImageFilters();
-        });
-
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-btn').forEach(b => {
-                const isActive = b.dataset.tab === tabId;
-                b.classList.toggle('active', isActive);
-                b.classList.toggle('text-indigo-400', isActive);
-                b.classList.toggle('border-b-2', isActive);
-                b.classList.toggle('border-indigo-500', isActive);
-                b.classList.toggle('text-gray-400', !isActive);
-            });
-            document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
-            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
-        }
-
-        function toggleMobileDrawer(tabId) {
-            const drawer = document.getElementById('controls-drawer');
-            const isHidden = drawer.classList.contains('translate-y-full');
-            if (isHidden) {
-                drawer.classList.remove('translate-y-full');
-                switchTab(tabId);
-            } else {
-                switchTab(tabId);
-            }
-        }
-    </script>
-</body>
-</html>
+            // Subtle pointer-reactive specular light across glass surfaces (desktop only, battery-safe on mobile)
+/* ... existing code ... -->
+```
