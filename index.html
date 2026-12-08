@@ -1,332 +1,2385 @@
 ```html
-<!-- ... existing code ... -->
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="ArtGrid Pro">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>ArtGrid Studio Pro</title>
 
-    <!-- Bespoke Liquid Glass App Icon (Zero External Dependencies) -->
-    <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='28%25' cy='14%25' r='92%25'%3E%3Cstop offset='0%25' stop-color='%231d2536'/%3E%3Cstop offset='46%25' stop-color='%23090c12'/%3E%3Cstop offset='100%25' stop-color='%23000000'/%3E%3C/radialGradient%3E%3ClinearGradient id='rim' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.88'/%3E%3Cstop offset='26%25' stop-color='%237dd3fc' stop-opacity='0.52'/%3E%3Cstop offset='55%25' stop-color='%23ffffff' stop-opacity='0.08'/%3E%3Cstop offset='82%25' stop-color='%23818cf8' stop-opacity='0.42'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0.68'/%3E%3C/linearGradient%3E%3ClinearGradient id='sheen' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.28'/%3E%3Cstop offset='48%25' stop-color='%23ffffff' stop-opacity='0.03'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='diag' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='55%25' stop-color='%23bae6fd'/%3E%3Cstop offset='100%25' stop-color='%23ffffff'/%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%237dd3fc' stop-opacity='0.55'/%3E%3Cstop offset='100%25' stop-color='%237dd3fc' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='url(%23bg)'/%3E%3Cpath d='M18 3h28a15 15 0 0 1 15 15v9c-14 6-38 6-58 0v-9A15 15 0 0 1 18 3Z' fill='url(%23sheen)'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='15.5' fill='none' stroke='url(%23rim)' stroke-width='1.8'/%3E%3Ccircle cx='39' cy='25' r='16' fill='url(%23glow)'/%3E%3Crect x='14' y='14' width='36' height='36' rx='6' fill='rgba(255,255,255,0.03)' stroke='rgba(255,255,255,0.34)' stroke-width='1.5'/%3E%3Cpath d='M26 14v36M38 14v36M14 26h36M14 38h36' stroke='rgba(255,255,255,0.22)' stroke-width='1.2'/%3E%3Cpath d='M14 50L50 14' stroke='url(%23diag)' stroke-width='2.1' stroke-linecap='round'/%3E%3Cpath d='M11 19v-5a3 3 0 0 1 3-3h5M45 11h5a3 3 0 0 1 3 3v5M53 45v5a3 3 0 0 1-3 3h-5M19 53h-5a3 3 0 0 1-3-3v-5' stroke='rgba(186,230,253,0.72)' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='38' cy='26' r='5.4' fill='%23050811' stroke='%237dd3fc' stroke-width='2'/%3E%3Ccircle cx='38' cy='26' r='2.1' fill='%23ffffff'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="dark">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ArtGrid">
+
+    <!-- Minimalist Smoked-Glass App Icon (Self-Contained SVG) -->
+    <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23202024'/%3E%3Cstop offset='100%25' stop-color='%2308080a'/%3E%3C/linearGradient%3E%3ClinearGradient id='rim' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.34'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0.06'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='url(%23bg)' stroke='url(%23rim)' stroke-width='1.5'/%3E%3Crect x='17' y='13' width='30' height='38' rx='4.5' fill='none' stroke='%23ffffff' stroke-opacity='0.88' stroke-width='1.8'/%3E%3Cpath d='M27 13v38M37 13v38M17 25.5h30M17 38.5h30' stroke='%23ffffff' stroke-opacity='0.38' stroke-width='1.4'/%3E%3Ccircle cx='27' cy='25.5' r='2.2' fill='%23ffffff'/%3E%3C/svg%3E">
 
     <style>
         /* ==========================================================================
-           1. TRUE AMOLED (#000000) LIQUID GLASS DESIGN SYSTEM
+           1. SUBTLE APPLE LIQUID GLASS + TRUE AMOLED (#000000) TOKENS
            ========================================================================== */
         :root {
-            /* Pure 0-Nit AMOLED Pitch Black */
             --bg-app: #000000;
-            --bg-mat: #000000;
+            --text-primary: rgba(255, 255, 255, 0.94);
+            --text-secondary: rgba(255, 255, 255, 0.58);
+            --text-tertiary: rgba(255, 255, 255, 0.36);
 
-            /* Optical Sculpted Liquid Glass Materials (Multi-Layer Refraction + Meniscus Sheen) */
-            --glass-surface:
-                radial-gradient(125% 75% at 50% -28%, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.03) 46%, transparent 70%),
-                linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.008) 42%, rgba(125, 211, 252, 0.035) 100%),
-                rgba(8, 10, 14, 0.46);
+            /* Subtle neutral translucent glass (Apple iOS/iPadOS Liquid Glass) */
+            --glass-bg: rgba(28, 28, 32, 0.56);
+            --glass-bg-dense: rgba(18, 18, 21, 0.78);
+            --glass-bg-hover: rgba(255, 255, 255, 0.10);
+            --glass-lens: rgba(255, 255, 255, 0.16);
+            --glass-card: rgba(255, 255, 255, 0.045);
+            --glass-input: rgba(0, 0, 0, 0.45);
 
-            --glass-surface-dense:
-                radial-gradient(115% 48% at 50% -18%, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.018) 44%, transparent 72%),
-                linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 36%, rgba(125, 211, 252, 0.024) 100%),
-                rgba(5, 6, 9, 0.76);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-border-subtle: rgba(255, 255, 255, 0.07);
+            --glass-specular: inset 0 0.5px 0 rgba(255, 255, 255, 0.24), inset 0 -0.5px 0 rgba(255, 255, 255, 0.05);
+            --glass-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.42);
+            --glass-shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.52), 0 1px 4px rgba(0, 0, 0, 0.36);
 
-            --glass-lens-active:
-                radial-gradient(105% 95% at 50% -8%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 58%, rgba(125, 211, 252, 0.16) 100%),
-                rgba(255, 255, 255, 0.10);
+            --tint: #0a84ff;
+            --danger: #ff453a;
 
-            --glass-card:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.042) 0%, rgba(255, 255, 255, 0.016) 100%);
-            --glass-input: rgba(0, 0, 0, 0.68);
+            --ease: cubic-bezier(0.25, 1, 0.5, 1);
+            --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-            /* Prismatic Dual-Edge Specular Rim Gradients */
-            --rim-refract: linear-gradient(
-                136deg,
-                rgba(255, 255, 255, 0.56) 0%,
-                rgba(186, 230, 253, 0.24) 16%,
-                rgba(255, 255, 255, 0.04) 46%,
-                rgba(165, 180, 252, 0.16) 76%,
-                rgba(255, 255, 255, 0.36) 100%
-            );
-            --rim-refract-soft: linear-gradient(
-                140deg,
-                rgba(255, 255, 255, 0.38) 0%,
-                rgba(186, 230, 253, 0.14) 22%,
-                rgba(255, 255, 255, 0.028) 52%,
-                rgba(165, 180, 252, 0.11) 80%,
-                rgba(255, 255, 255, 0.26) 100%
-            );
-
-            --rim-border: rgba(255, 255, 255, 0.13);
-            --rim-hairline: rgba(255, 255, 255, 0.075);
-            --rim-strong: rgba(255, 255, 255, 0.28);
-
-            /* Sculpted Optical Inner Bevel & Deep AMOLED Float Shadow */
-            --glass-inner-glow:
-                inset 0 1px 0.75px rgba(255, 255, 255, 0.34),
-                inset 0 -1px 1.25px rgba(125, 211, 252, 0.08),
-                inset 0 0 14px rgba(255, 255, 255, 0.022);
-            --glass-shadow:
-                0 24px 60px rgba(0, 0, 0, 0.92),
-                0 6px 20px rgba(0, 0, 0, 0.74);
-            --glass-shadow-sm:
-                0 14px 36px rgba(0, 0, 0, 0.86),
-                0 3px 12px rgba(0, 0, 0, 0.64);
-/* ... existing code ... -->
-        .brand-island {
-            justify-self: start;
-            height: 44px;
-            padding: 4px 15px 4px 5px;
-            gap: 10px;
-            max-width: 100%;
-            min-width: 0;
+            --sat: env(safe-area-inset-top, 0px);
+            --sab: env(safe-area-inset-bottom, 0px);
+            --sal: env(safe-area-inset-left, 0px);
+            --sar: env(safe-area-inset-right, 0px);
+            --edge: 14px;
+            --panel-w: 312px;
         }
 
-        .brand-logo {
-            position: relative;
-            width: 34px;
-            height: 34px;
-            border-radius: 11px;
-            background:
-                radial-gradient(95% 85% at 28% 12%, rgba(255, 255, 255, 0.26) 0%, rgba(125, 211, 252, 0.08) 46%, rgba(4, 6, 11, 0.94) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            box-shadow:
-                inset 0 1px 1px rgba(255, 255, 255, 0.52),
-                inset 0 -1px 2px rgba(125, 211, 252, 0.18),
-                0 6px 16px rgba(0, 0, 0, 0.72),
-                0 0 14px rgba(125, 211, 252, 0.14);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        /* ==========================================================================
+           2. BASE RESET
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
             overflow: hidden;
-            flex-shrink: 0;
-            transition: transform 0.28s var(--ease-bounce), box-shadow 0.26s ease;
+            overscroll-behavior: none;
+            background: var(--bg-app);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+            user-select: none;
+            -webkit-user-select: none;
         }
-        .brand-island:hover .brand-logo {
-            transform: scale(1.04);
-            box-shadow:
-                inset 0 1px 1px rgba(255, 255, 255, 0.62),
-                inset 0 -1px 2px rgba(125, 211, 252, 0.26),
-                0 8px 20px rgba(0, 0, 0, 0.78),
-                0 0 18px rgba(125, 211, 252, 0.26);
+
+        input, select, button {
+            font-family: inherit;
+            color: inherit;
         }
-        .brand-logo svg {
-            width: 28px;
-            height: 28px;
-            display: block;
+
+        input[type="number"], input[type="text"] {
+            user-select: text;
+            -webkit-user-select: text;
         }
-/* ... existing code ... -->
+
+        .hidden { display: none !important; }
+        .tnum { font-variant-numeric: tabular-nums; }
+        .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+        .app-shell {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            overflow: hidden;
+        }
+
+        /* ==========================================================================
+           3. LIQUID GLASS SURFACE PRIMITIVE
+           ========================================================================== */
+        .lg-pill {
+            display: inline-flex;
+            align-items: center;
+            background: var(--glass-bg);
+            border: 0.5px solid var(--glass-border);
+            border-radius: 999px;
+            backdrop-filter: blur(26px) saturate(180%);
+            -webkit-backdrop-filter: blur(26px) saturate(180%);
+            box-shadow: var(--glass-specular), var(--glass-shadow-sm);
+            pointer-events: auto;
+        }
+
+        /* ==========================================================================
+           4. PURE AMOLED VIEWPORT & PHYSICAL PAPER SHEET
+           ========================================================================== */
         .viewport {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
+            background: #000000;
             overflow: hidden;
             touch-action: none;
-            background-color: #000000;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.042) 1px, transparent 1px);
-            background-size: 28px 28px;
             cursor: grab;
         }
-/* ... existing code ... -->
-        .upload-drop {
+        .viewport.panning { cursor: grabbing; }
+        .viewport.tool-photo { cursor: move; }
+        .viewport.tool-caliper { cursor: crosshair; }
+        .viewport.tool-spotlight { cursor: pointer; }
+        .viewport.view-locked { cursor: default; }
+
+        .artboard-stage {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: 0 0;
+            will-change: transform;
+        }
+        .artboard-stage.animating {
+            transition: transform 0.3s var(--ease);
+        }
+
+        .paper-sheet {
             position: relative;
-            width: 76px;
-            height: 76px;
-            margin: 0 auto 18px;
-            border-radius: 23px;
-            background:
-                radial-gradient(100% 85% at 28% 10%, rgba(255, 255, 255, 0.24) 0%, rgba(125, 211, 252, 0.08) 52%, rgba(4, 6, 11, 0.88) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: #ffffff;
+            border-radius: 2px;
             box-shadow:
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.50),
-                inset 0 -1px 3px rgba(125, 211, 252, 0.16),
-                0 16px 36px rgba(0, 0, 0, 0.78),
-                0 0 28px rgba(125, 211, 252, 0.12);
-            color: #ffffff;
+                0 0 0 0.5px rgba(255, 255, 255, 0.12),
+                0 24px 68px rgba(0, 0, 0, 0.85);
+            overflow: hidden;
+        }
+
+        .paper-sheet canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none;
+        }
+
+        /* ==========================================================================
+           5. MINIMALIST FLOATING TOP BAR (2 BALANCED CAPSULES)
+           ========================================================================== */
+        .top-bar {
+            position: fixed;
+            top: calc(var(--sat) + var(--edge));
+            left: calc(var(--sal) + var(--edge));
+            right: calc(var(--sar) + var(--edge));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            z-index: 40;
+            pointer-events: none;
+        }
+
+        .brand-pill {
+            height: 40px;
+            padding: 4px 14px 4px 5px;
+            gap: 9px;
+            max-width: calc(100% - 148px);
+            cursor: pointer;
+            transition: background 0.18s ease, transform 0.18s var(--ease);
+        }
+        .brand-pill:hover { background: rgba(38, 38, 43, 0.66); }
+        .brand-pill:active { transform: scale(0.98); }
+
+        .brand-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            flex-shrink: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .brand-mark svg {
+            width: 30px;
+            height: 30px;
+            display: block;
+        }
+
+        .brand-meta {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            min-width: 0;
+            overflow: hidden;
+        }
+        .brand-name {
+            font-size: 13.5px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+        .brand-spec {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .action-pill {
+            height: 40px;
+            padding: 4px;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.16s ease, color 0.16s ease, transform 0.15s var(--ease);
+        }
+        .icon-btn:hover {
+            color: var(--text-primary);
+            background: var(--glass-bg-hover);
+        }
+        .icon-btn:active { transform: scale(0.92); }
+        .icon-btn.active {
+            color: var(--text-primary);
+            background: var(--glass-lens);
+            box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.26);
+        }
+        .icon-btn svg {
+            width: 16.5px;
+            height: 16.5px;
+            display: block;
+        }
+
+        .export-btn {
+            height: 32px;
+            padding: 0 13px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(255, 255, 255, 0.94);
+            color: #000000;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: opacity 0.16s ease, transform 0.15s var(--ease);
+        }
+        .export-btn:hover { opacity: 0.9; }
+        .export-btn:active { transform: scale(0.95); }
+        .export-btn svg {
+            width: 14px;
+            height: 14px;
+            display: block;
+        }
+
+        /* ==========================================================================
+           6. FOCUSED FLOATING TOOL CAPSULE (ONLY 7 ESSENTIAL TOOLS)
+           ========================================================================== */
+        .dock-wrap {
+            position: fixed;
+            left: calc(var(--sal) + var(--edge));
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 35;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            transition: opacity 0.24s ease, transform 0.28s var(--ease);
+        }
+        .dock-wrap.dimmed {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-50%) scale(0.96);
+        }
+
+        .dock-toggle {
+            display: none;
+            width: 36px;
+            height: 28px;
+            border-radius: 999px;
+            border: 0.5px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(26px) saturate(180%);
+            -webkit-backdrop-filter: blur(26px) saturate(180%);
+            box-shadow: var(--glass-specular), var(--glass-shadow-sm);
+            color: var(--text-primary);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .dock-toggle svg {
+            width: 14px;
+            height: 14px;
+            transition: transform 0.24s var(--ease);
+        }
+        .dock-wrap.collapsed .dock-toggle svg {
+            transform: rotate(180deg);
+        }
+
+        .dock-pill {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            padding: 5px;
+            border-radius: 999px;
+            background: var(--glass-bg);
+            border: 0.5px solid var(--glass-border);
+            backdrop-filter: blur(26px) saturate(180%);
+            -webkit-backdrop-filter: blur(26px) saturate(180%);
+            box-shadow: var(--glass-specular), var(--glass-shadow-sm);
+            transition: opacity 0.22s ease, transform 0.26s var(--ease), max-height 0.26s var(--ease);
+        }
+
+        .dock-divider {
+            width: 18px;
+            height: 0.5px;
+            background: rgba(255, 255, 255, 0.14);
+            margin: 3px 0;
+        }
+
+        .dock-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: transform 0.28s var(--ease-bounce), border-color 0.22s ease, box-shadow 0.26s ease;
+            transition: background 0.16s ease, color 0.16s ease, transform 0.15s var(--ease);
         }
-        .upload-drop:hover {
-            transform: translateY(-3px) scale(1.05);
-            border-color: rgba(186, 230, 253, 0.56);
-            box-shadow:
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
-                inset 0 -1px 3px rgba(125, 211, 252, 0.28),
-                0 20px 42px rgba(0, 0, 0, 0.84),
-                0 0 36px rgba(125, 211, 252, 0.24);
+        .dock-btn svg {
+            width: 16.5px;
+            height: 16.5px;
+            display: block;
         }
-/* ... existing code ... -->
+        .dock-btn:hover {
+            color: var(--text-primary);
+            background: var(--glass-bg-hover);
+        }
+        .dock-btn:active { transform: scale(0.91); }
         .dock-btn.active {
-            background: var(--glass-lens-active);
-            border-color: rgba(255, 255, 255, 0.36);
             color: #ffffff;
-            box-shadow:
-                inset 0 1px 1px rgba(255, 255, 255, 0.50),
-                inset 0 -1px 1.5px rgba(125, 211, 252, 0.18),
-                0 4px 16px rgba(0, 0, 0, 0.48),
-                0 0 12px rgba(125, 211, 252, 0.14);
+            background: var(--glass-lens);
+            box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.30);
         }
-        .dock-btn.active svg {
-            color: #e0f2fe;
-            filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.42));
+
+        /* ==========================================================================
+           7. BOTTOM FLOATING CONTEXT & ZOOM BAR
+           ========================================================================== */
+        .bottom-hud {
+            position: fixed;
+            left: 50%;
+            bottom: calc(var(--sab) + 16px);
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 34;
+            pointer-events: none;
+            transition: left 0.3s var(--ease), bottom 0.26s var(--ease);
         }
-        .dock-btn.active svg .duotone {
-            fill-opacity: 0.34;
+
+        .context-bar {
+            height: 34px;
+            padding: 0 6px 0 11px;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--text-primary);
         }
-/* ... existing code ... -->
-        .spec-box {
+
+        .pill-mini-btn {
+            height: 24px;
+            padding: 0 9px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(255, 255, 255, 0.10);
+            color: var(--text-primary);
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .pill-mini-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+        .zoom-bar {
+            height: 34px;
+            padding: 3px 5px;
+            gap: 2px;
+        }
+        .zoom-step {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .zoom-step:hover {
+            color: var(--text-primary);
+            background: var(--glass-bg-hover);
+        }
+        .zoom-pct {
+            min-width: 44px;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 11.5px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        /* ==========================================================================
+           8. FLOATING LIQUID GLASS INSPECTOR (3 CLEAN TABS: PAPER · GRID · IMAGE)
+           ========================================================================== */
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.48);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 44;
+            transition: opacity 0.24s ease;
+        }
+        .backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .inspector {
+            position: fixed;
+            top: calc(var(--sat) + var(--edge) + 50px);
+            right: calc(var(--sar) + var(--edge));
+            bottom: calc(var(--sab) + var(--edge));
+            width: var(--panel-w);
+            border-radius: 22px;
+            background: var(--glass-bg-dense);
+            border: 0.5px solid var(--glass-border);
+            backdrop-filter: blur(34px) saturate(180%);
+            -webkit-backdrop-filter: blur(34px) saturate(180%);
+            box-shadow: var(--glass-specular), var(--glass-shadow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 45;
+            transition: transform 0.32s var(--ease), opacity 0.22s ease;
+        }
+
+        body.inspector-collapsed .inspector {
+            transform: translateX(calc(100% + 24px));
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .sheet-grab-bar {
+            display: none;
+            align-items: center;
+            justify-content: center;
             position: relative;
-            background:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(0, 0, 0, 0.58) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 8.5px 10.5px;
+            padding: 10px 14px 2px;
+            flex-shrink: 0;
+            cursor: grab;
         }
-/* ... existing code ... -->
+        .sheet-grab-pill {
+            width: 36px;
+            height: 4px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.26);
+        }
+        .sheet-close {
+            position: absolute;
+            right: 12px;
+            top: 8px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.10);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* 3-Segment Sliding Glass Tab Switcher */
+        .tab-bar {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin: 12px 12px 6px;
+            padding: 3px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.38);
+            border: 0.5px solid rgba(255, 255, 255, 0.08);
+            flex-shrink: 0;
+        }
+        .tab-glider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            bottom: 3px;
+            width: calc((100% - 6px) / 3);
+            border-radius: 999px;
+            background: var(--glass-lens);
+            box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.28), 0 2px 6px rgba(0, 0, 0, 0.28);
+            transition: transform 0.28s var(--ease);
+            pointer-events: none;
+        }
+        .tab-btn {
+            position: relative;
+            z-index: 1;
+            height: 28px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: color 0.18s ease;
+        }
+        .tab-btn.active { color: #ffffff; }
+
+        .inspector-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 6px 12px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            scrollbar-width: none;
+        }
+        .inspector-scroll::-webkit-scrollbar { display: none; }
+
+        .tab-pane {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .tab-pane.active { display: flex; }
+
+        /* Quiet Minimalist Groups */
+        .group-card {
+            background: var(--glass-card);
+            border: 0.5px solid var(--glass-border-subtle);
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .group-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .group-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--text-secondary);
+        }
+
+        /* Compact Live Measurement Strip */
+        .metrics-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.07);
+            border: 0.5px solid var(--glass-border-subtle);
+        }
+        .metric-cell {
+            background: rgba(12, 12, 14, 0.72);
+            padding: 8px 10px;
+        }
+        .metric-k {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--text-tertiary);
+        }
+        .metric-v {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 1px;
+        }
+
+        /* Form Elements */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .field-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-primary);
+        }
+        .field-val {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .input-box,
+        .select-box {
+            width: 100%;
+            height: 32px;
+            border-radius: 10px;
+            border: 0.5px solid var(--glass-border);
+            background: var(--glass-input);
+            color: var(--text-primary);
+            padding: 0 9px;
+            font-size: 12px;
+            font-weight: 500;
+            outline: none;
+            transition: border-color 0.16s ease;
+        }
+        .input-box:focus,
+        .select-box:focus {
+            border-color: rgba(255, 255, 255, 0.40);
+        }
+        .select-box option {
+            background: #141417;
+            color: #ffffff;
+        }
+
+        .seg {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: 1fr;
+            padding: 2px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.36);
+            border: 0.5px solid rgba(255, 255, 255, 0.08);
+            gap: 2px;
+        }
+        .seg-btn {
+            height: 26px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.16s ease, color 0.16s ease;
+        }
+        .seg-btn:hover { color: var(--text-primary); }
+        .seg-btn.active {
+            color: #ffffff;
+            background: var(--glass-lens);
+            box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.24);
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .chip {
+            height: 26px;
+            padding: 0 9px;
+            border-radius: 999px;
+            border: 0.5px solid rgba(255, 255, 255, 0.10);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .chip:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .chip.active {
+            color: #000000;
+            background: rgba(255, 255, 255, 0.92);
+            border-color: transparent;
+            font-weight: 600;
+        }
+
+        /* Clean Buttons */
+        .btn-solid,
+        .btn-subtle {
+            height: 34px;
+            padding: 0 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: opacity 0.15s ease, background 0.15s ease, transform 0.15s var(--ease);
+        }
+        .btn-solid {
+            border: none;
+            background: rgba(255, 255, 255, 0.94);
+            color: #000000;
+        }
+        .btn-solid:hover { opacity: 0.9; }
+        .btn-solid:active { transform: scale(0.97); }
+
+        .btn-subtle {
+            border: 0.5px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text-primary);
+        }
+        .btn-subtle:hover { background: rgba(255, 255, 255, 0.13); }
+        .btn-subtle:active { transform: scale(0.97); }
+        .btn-full { width: 100%; }
+
+        /* Apple-Style Toggle Switch */
+        .switch-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+        .switch {
+            position: relative;
+            width: 38px;
+            height: 22px;
+            -webkit-appearance: none;
+            appearance: none;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.2s ease;
+        }
+        .switch::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+            transition: transform 0.22s var(--ease);
+        }
+        .switch:checked { background: var(--tint); }
+        .switch:checked::after { transform: translateX(16px); }
+
+        /* Apple-Style Minimal Slider */
         input[type="range"] {
             -webkit-appearance: none;
             appearance: none;
             width: 100%;
-            height: 6px;
+            height: 4px;
             border-radius: 99px;
             background: linear-gradient(
                 to right,
-                rgba(186, 230, 253, 0.92) 0%,
-                rgba(255, 255, 255, 0.96) var(--pct, 50%),
-                rgba(255, 255, 255, 0.11) var(--pct, 50%),
-                rgba(255, 255, 255, 0.11) 100%
+                rgba(255, 255, 255, 0.88) 0%,
+                rgba(255, 255, 255, 0.88) var(--pct, 50%),
+                rgba(255, 255, 255, 0.16) var(--pct, 50%),
+                rgba(255, 255, 255, 0.16) 100%
             );
-            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
             outline: none;
             cursor: pointer;
-            margin: 4px 0;
+            margin: 5px 0;
         }
         input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 20px;
-            height: 20px;
+            width: 17px;
+            height: 17px;
             border-radius: 50%;
-            background: radial-gradient(circle at 35% 24%, #ffffff 0%, #eaf2fc 68%, #cbd8ea 100%);
-            border: 1px solid rgba(255, 255, 255, 0.96);
-            box-shadow:
-                inset 0 1px 1px #ffffff,
-                0 3px 10px rgba(0, 0, 0, 0.72),
-                0 0 0 1px rgba(125, 211, 252, 0.22);
+            background: #ffffff;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
             cursor: pointer;
-            transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s ease;
+            transition: transform 0.15s var(--ease);
         }
-        input[type="range"]::-webkit-slider-thumb:hover {
-            transform: scale(1.18);
-            box-shadow:
-                inset 0 1px 1px #ffffff,
-                0 0 0 6px rgba(125, 211, 252, 0.16),
-                0 3px 12px rgba(0, 0, 0, 0.76);
+        input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.12); }
+        input[type="range"]::-moz-range-thumb {
+            width: 17px;
+            height: 17px;
+            border: none;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+            cursor: pointer;
         }
-/* ... existing code ... -->
-            .brand-logo,
-            .btn-icon {
-                width: 32px;
-                height: 32px;
+
+        /* Grid Color Swatches */
+        .swatches {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .swatch {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            cursor: pointer;
+            transition: transform 0.15s var(--ease), border-color 0.15s ease;
+        }
+        .swatch:hover { transform: scale(1.1); }
+        .swatch.active {
+            border-color: #ffffff;
+            transform: scale(1.12);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+        }
+        .swatch-native {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 0.5px solid rgba(255, 255, 255, 0.24);
+            background: transparent;
+            cursor: pointer;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        /* ==========================================================================
+           9. CALM EMPTY IMPORT SHEET & DROP OVERLAY
+           ========================================================================== */
+        #empty-state {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.42);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 38;
+        }
+
+        .empty-card {
+            width: 100%;
+            max-width: 318px;
+            padding: 26px 22px 20px;
+            border-radius: 24px;
+            text-align: center;
+            background: var(--glass-bg-dense);
+            border: 0.5px solid var(--glass-border);
+            backdrop-filter: blur(34px) saturate(180%);
+            -webkit-backdrop-filter: blur(34px) saturate(180%);
+            box-shadow: var(--glass-specular), var(--glass-shadow);
+        }
+
+        .empty-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 14px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 0.5px solid rgba(255, 255, 255, 0.16);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.16s ease, transform 0.16s var(--ease);
+        }
+        .empty-icon:hover {
+            background: rgba(255, 255, 255, 0.14);
+            transform: scale(1.03);
+        }
+        .empty-icon svg { width: 24px; height: 24px; }
+
+        .empty-title {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+        .empty-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin: 5px auto 18px;
+            max-width: 248px;
+            line-height: 1.45;
+        }
+        .empty-actions {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+        .empty-sample-link {
+            margin-top: 13px;
+            border: none;
+            background: transparent;
+            color: var(--text-tertiary);
+            font-size: 11.5px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 99px;
+            transition: color 0.15s ease;
+        }
+        .empty-sample-link:hover { color: var(--text-primary); }
+
+        #drop-overlay {
+            position: fixed;
+            inset: 14px;
+            border-radius: 24px;
+            border: 1.5px dashed rgba(255, 255, 255, 0.45);
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            z-index: 80;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease;
+        }
+        #drop-overlay.active { opacity: 1; }
+
+        /* ==========================================================================
+           10. EXPORT MODAL, TOAST & MOBILE BOTTOM CAPSULE
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.62);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 70;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-card {
+            width: 100%;
+            max-width: 368px;
+            border-radius: 22px;
+            padding: 18px;
+            background: var(--glass-bg-dense);
+            border: 0.5px solid var(--glass-border);
+            backdrop-filter: blur(34px) saturate(180%);
+            -webkit-backdrop-filter: blur(34px) saturate(180%);
+            box-shadow: var(--glass-specular), var(--glass-shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            transform: scale(0.96);
+            transition: transform 0.24s var(--ease);
+        }
+        .modal-overlay.open .modal-card { transform: scale(1); }
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .modal-title {
+            font-size: 14.5px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .toast {
+            position: fixed;
+            top: calc(var(--sat) + 62px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(28, 28, 32, 0.86);
+            border: 0.5px solid var(--glass-border);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            box-shadow: var(--glass-shadow-sm);
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+            z-index: 90;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.22s var(--ease);
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Detached Floating Mobile Tab Capsule (3 Balanced Tabs) */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: calc(var(--sab) + 10px);
+            width: min(320px, calc(100vw - 28px));
+            height: 52px;
+            padding: 4px;
+            border-radius: 999px;
+            background: var(--glass-bg);
+            border: 0.5px solid var(--glass-border);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            box-shadow: var(--glass-specular), var(--glass-shadow);
+            grid-template-columns: repeat(3, 1fr);
+            align-items: center;
+            z-index: 42;
+        }
+        .mnav-glider {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            bottom: 4px;
+            width: calc((100% - 8px) / 3);
+            border-radius: 999px;
+            background: var(--glass-lens);
+            box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.26);
+            transition: transform 0.26s var(--ease), opacity 0.18s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .mobile-nav.has-active .mnav-glider { opacity: 1; }
+        .mnav-btn {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.16s ease;
+        }
+        .mnav-btn svg { width: 16px; height: 16px; }
+        .mnav-btn.active { color: #ffffff; }
+
+        /* ==========================================================================
+           11. RESPONSIVE LAYOUTS (DESKTOP, TABLET, MOBILE PORTRAIT & LANDSCAPE)
+           ========================================================================== */
+        @media (min-width: 1024px) {
+            body:not(.inspector-collapsed) .bottom-hud {
+                left: calc(50% - var(--panel-w) / 2 + 12px);
             }
-            .brand-logo {
-                border-radius: 10px;
+        }
+
+        /* Tablet Portrait (680px - 1023px): Slide-Over Glass Sheet */
+        @media (max-width: 1023px) {
+            .inspector {
+                top: calc(var(--sat) + 12px);
+                right: calc(var(--sar) + 12px);
+                bottom: calc(var(--sab) + 12px);
+                width: min(336px, calc(100vw - 24px));
+                transform: translateX(calc(100% + 24px));
+                opacity: 0;
+                pointer-events: none;
             }
-            .brand-logo svg {
-                width: 25px;
-                height: 25px;
+            .inspector.mobile-open {
+                transform: translateX(0);
+                opacity: 1;
+                pointer-events: auto;
             }
-/* ... existing code ... -->
-        <header class="app-header">
-            <div class="glass-island brand-island">
-                <div class="brand-logo" aria-hidden="true">
-                    <svg viewBox="0 0 40 40" fill="none">
-                        <defs>
-                            <linearGradient id="brand-diag" x1="6" y1="34" x2="34" y2="6" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#38bdf8"/>
-                                <stop offset="55%" stop-color="#bae6fd"/>
-                                <stop offset="100%" stop-color="#ffffff"/>
-                            </linearGradient>
-                            <radialGradient id="brand-glow" cx="25" cy="15" r="11" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.55"/>
-                                <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
-                            </radialGradient>
-                        </defs>
-                        <circle cx="25" cy="15" r="11" fill="url(#brand-glow)"/>
-                        <rect x="7.5" y="7.5" width="25" height="25" rx="4.5" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.36)" stroke-width="1.35"/>
-                        <path d="M15.8 7.5v25M24.2 7.5v25M7.5 15.8h25M7.5 24.2h25" stroke="rgba(255,255,255,0.22)" stroke-width="1.05"/>
-                        <path d="M7.5 32.5L32.5 7.5" stroke="url(#brand-diag)" stroke-width="1.9" stroke-linecap="round"/>
-                        <path d="M4.5 11.5V8a3.5 3.5 0 0 1 3.5-3.5h3.5M28.5 4.5H32A3.5 3.5 0 0 1 35.5 8v3.5M35.5 28.5V32a3.5 3.5 0 0 1-3.5 3.5h-3.5M11.5 35.5H8A3.5 3.5 0 0 1 4.5 32v-3.5" stroke="rgba(186,230,253,0.75)" stroke-width="1.35" stroke-linecap="round"/>
-                        <circle cx="24.2" cy="15.8" r="3.9" fill="#050811" stroke="#7dd3fc" stroke-width="1.65"/>
-                        <circle cx="24.2" cy="15.8" r="1.5" fill="#ffffff"/>
-                    </svg>
+            .sheet-grab-bar { display: flex; }
+        }
+
+        /* Mobile Portrait (< 680px) */
+        @media (max-width: 679px) {
+            :root { --edge: 10px; }
+
+            .brand-pill {
+                height: 38px;
+                padding: 4px 11px 4px 4px;
+                gap: 7px;
+                max-width: calc(100% - 100px);
+            }
+            .brand-mark, .brand-mark svg { width: 28px; height: 28px; }
+            .brand-name { font-size: 12.5px; }
+            .brand-spec { font-size: 10.5px; }
+
+            .action-pill { height: 38px; }
+            .icon-btn { width: 30px; height: 30px; }
+            .export-btn { width: 30px; height: 30px; padding: 0; }
+            .export-btn span { display: none; }
+            #btn-toggle-inspector { display: none; }
+
+            .dock-wrap {
+                left: auto;
+                right: calc(var(--sar) + 10px);
+                top: calc(var(--sat) + 56px);
+                transform: none;
+            }
+            .dock-wrap.dimmed { transform: scale(0.96); }
+            .dock-toggle { display: flex; }
+            .dock-wrap.collapsed .dock-pill {
+                opacity: 0;
+                max-height: 0;
+                padding-top: 0;
+                padding-bottom: 0;
+                border-color: transparent;
+                pointer-events: none;
+                transform: translateY(-6px) scale(0.94);
+            }
+            .dock-pill {
+                max-height: calc(100dvh - 190px);
+                overflow-y: auto;
+                scrollbar-width: none;
+            }
+            .dock-pill::-webkit-scrollbar { display: none; }
+
+            .bottom-hud { bottom: calc(var(--sab) + 72px); }
+            .mobile-nav { display: grid; }
+
+            .inspector {
+                top: auto;
+                left: calc(var(--sal) + 8px);
+                right: calc(var(--sar) + 8px);
+                bottom: calc(var(--sab) + 8px);
+                width: auto;
+                height: min(64dvh, 490px);
+                border-radius: 24px;
+                transform: translateY(calc(100% + 24px));
+            }
+            .inspector.mobile-open { transform: translateY(0); }
+        }
+
+        /* Mobile Landscape */
+        @media (max-height: 500px) and (max-width: 960px) {
+            .mobile-nav { display: none; }
+            #btn-toggle-inspector { display: inline-flex; }
+            .bottom-hud { bottom: calc(var(--sab) + 10px); }
+            .dock-wrap {
+                left: calc(var(--sal) + 10px);
+                right: auto;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+            .dock-toggle { display: none; }
+            .dock-wrap.collapsed .dock-pill {
+                opacity: 1;
+                max-height: calc(100dvh - 90px);
+                padding: 5px;
+                pointer-events: auto;
+                transform: none;
+            }
+            .inspector {
+                top: calc(var(--sat) + 8px);
+                left: auto;
+                right: calc(var(--sar) + 8px);
+                bottom: calc(var(--sab) + 8px);
+                width: 300px;
+                height: auto;
+                transform: translateX(calc(100% + 24px));
+            }
+            .inspector.mobile-open { transform: translateX(0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+
+        <!-- ==================================================================
+             PURE AMOLED DRAFTING VIEWPORT
+             ================================================================== -->
+        <main class="viewport" id="viewport">
+            <div class="artboard-stage" id="artboard-stage">
+                <div class="paper-sheet" id="paper-sheet">
+                    <canvas id="photo-canvas"></canvas>
+                    <canvas id="overlay-canvas"></canvas>
                 </div>
-                <div class="brand-text">
-<!-- ... existing code ... -->
-                <!-- Empty Upload Glass Card -->
-                <div id="empty-state">
-                    <div class="upload-card">
-                        <label class="upload-drop" for="file-input-main" title="Select Reference Image">
-                            <svg style="width:42px;height:42px" viewBox="0 0 48 48" fill="none">
-                                <defs>
-                                    <linearGradient id="up-accent" x1="8" y1="40" x2="40" y2="8" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#38bdf8"/>
-                                        <stop offset="60%" stop-color="#bae6fd"/>
-                                        <stop offset="100%" stop-color="#ffffff"/>
-                                    </linearGradient>
-                                </defs>
-                                <rect x="8" y="10" width="32" height="28" rx="6" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.52)" stroke-width="1.8"/>
-                                <path d="M18.5 10v28M29.5 10v28M8 20h32M8 29h32" stroke="rgba(255,255,255,0.16)" stroke-width="1.15"/>
-                                <circle cx="17" cy="18.5" r="2.6" fill="#bae6fd"/>
-                                <path d="M11.5 34.5 21 25a2.2 2.2 0 0 1 3.1 0l3.7 3.7 3.2-3.2a2.2 2.2 0 0 1 3.1 0l3.8 3.8" stroke="url(#up-accent)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M4.5 14v-3.5A4.5 4.5 0 0 1 9 6h3.5M35.5 6H39a4.5 4.5 0 0 1 4.5 4.5V14M43.5 34v3.5A4.5 4.5 0 0 1 39 42h-3.5M12.5 42H9a4.5 4.5 0 0 1-4.5-4.5V34" stroke="rgba(186,230,253,0.72)" stroke-width="1.5" stroke-linecap="round"/>
-                            </svg>
+            </div>
+        </main>
+
+        <!-- ==================================================================
+             MINIMALIST FLOATING TOP BAR
+             ================================================================== -->
+        <header class="top-bar">
+            <button type="button" class="lg-pill brand-pill" onclick="resetViewport(true)" title="Fit Sheet to Screen">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none">
+                        <defs>
+                            <linearGradient id="im-bg" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#242429"/>
+                                <stop offset="100%" stop-color="#09090b"/>
+                            </linearGradient>
+                            <linearGradient id="im-rim" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#im-bg)" stroke="url(#im-rim)" stroke-width="1.6"/>
+                        <rect x="17" y="13" width="30" height="38" rx="4.5" stroke="#ffffff" stroke-opacity="0.90" stroke-width="1.9"/>
+                        <path d="M27 13v38M37 13v38M17 25.5h30M17 38.5h30" stroke="#ffffff" stroke-opacity="0.36" stroke-width="1.4"/>
+                        <circle cx="27" cy="25.5" r="2.2" fill="#ffffff"/>
+                    </svg>
+                </span>
+                <span class="brand-meta">
+                    <span class="brand-name">ArtGrid</span>
+                    <span class="brand-spec tnum" id="brand-summary">A4 · M 1.0 cm · 2.00 cm</span>
+                </span>
+            </button>
+
+            <div class="lg-pill action-pill">
+                <button type="button" class="icon-btn" onclick="triggerFileUpload()" title="Import Reference Photo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 15V4m0 0-3.5 3.5M12 4l3.5 3.5"/><path d="M4.5 15.5v2A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5v-2"/>
+                    </svg>
+                </button>
+                <button type="button" class="icon-btn active" id="btn-toggle-inspector" onclick="toggleInspector()" title="Toggle Inspector">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/>
+                    </svg>
+                </button>
+                <button type="button" class="export-btn" onclick="openExportModal()" title="Export Sheet">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 4v11m0 0-3.5-3.5M12 15l3.5-3.5"/><path d="M5 18.5h14"/>
+                    </svg>
+                    <span>Export</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ==================================================================
+             FOCUSED FLOATING TOOL CAPSULE
+             ================================================================== -->
+        <div class="dock-wrap dimmed" id="dock-wrap">
+            <button type="button" class="dock-toggle" onclick="toggleToolDock()" title="Toggle Tools">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m18 15-6-6-6 6"/>
+                </svg>
+            </button>
+
+            <div class="dock-pill">
+                <button type="button" class="dock-btn active" id="tool-pan" onclick="setTool('pan')" title="Pan & Zoom (V)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.9-2.3L3.3 16.9a2 2 0 0 1 2.8-2.8L8 16"/>
+                    </svg>
+                </button>
+                <button type="button" class="dock-btn" id="tool-photo" onclick="setTool('photo')" title="Position Photo Inside Margins (F)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>
+                    </svg>
+                </button>
+                <button type="button" class="dock-btn" id="tool-spotlight" onclick="setTool('spotlight')" title="Focus Single Cell (S)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.5"/>
+                    </svg>
+                </button>
+                <button type="button" class="dock-btn" id="tool-caliper" onclick="setTool('caliper')" title="Measure Distance (D)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21.3 8.7 8.7 21.3a2.4 2.4 0 0 1-3.4 0l-2.6-2.6a2.4 2.4 0 0 1 0-3.4L15.3 2.7a2.4 2.4 0 0 1 3.4 0l2.6 2.6a2.4 2.4 0 0 1 0 3.4Z"/><path d="m7.5 10.5 2 2M10.5 7.5l2 2M13.5 4.5l2 2"/>
+                    </svg>
+                </button>
+
+                <div class="dock-divider"></div>
+
+                <button type="button" class="dock-btn active" id="qa-grid" onclick="toggleGridVisibility()" title="Show / Hide Grid (G)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
+                    </svg>
+                </button>
+                <button type="button" class="dock-btn" id="qa-bw" onclick="toggleGrayscale()" title="Black &amp; White (B)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" fill-opacity="0.25"/>
+                    </svg>
+                </button>
+                <button type="button" class="dock-btn" id="qa-lock" onclick="toggleViewLock()" title="Lock Viewport While Drawing (L)">
+                    <svg id="lock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================================================================
+             BOTTOM CONTEXT & ZOOM HUD
+             ================================================================== -->
+        <div class="bottom-hud">
+            <!-- Spotlight Stepper (visible only when cell focused) -->
+            <div class="lg-pill context-bar hidden" id="spotlight-hud">
+                <button type="button" class="pill-mini-btn" onclick="stepSpotlight(-1)" title="Previous Cell">‹</button>
+                <span class="mono" id="spotlight-label" style="min-width:28px;text-align:center">A1</span>
+                <button type="button" class="pill-mini-btn" onclick="stepSpotlight(1)" title="Next Cell">›</button>
+                <button type="button" class="pill-mini-btn" onclick="zoomToSpotlight()">Zoom</button>
+                <button type="button" class="pill-mini-btn" onclick="clearSpotlight()" title="Exit Focus">✕</button>
+            </div>
+
+            <!-- Measurement Actions (visible only when calipers exist) -->
+            <div class="lg-pill context-bar hidden" id="caliper-hud">
+                <span id="caliper-count">1 Measurement</span>
+                <button type="button" class="pill-mini-btn" onclick="undoCaliper()">Undo</button>
+                <button type="button" class="pill-mini-btn" onclick="clearCalipers()">Clear</button>
+            </div>
+
+            <!-- Minimal Zoom Capsule -->
+            <div class="lg-pill zoom-bar">
+                <button type="button" class="zoom-step" onclick="zoomByFactor(0.85)" title="Zoom Out">−</button>
+                <button type="button" class="zoom-pct tnum" id="zoom-readout" onclick="resetViewport(true)" title="Fit to Screen">100%</button>
+                <button type="button" class="zoom-step" onclick="zoomByFactor(1.18)" title="Zoom In">+</button>
+            </div>
+        </div>
+
+        <!-- ==================================================================
+             CALM EMPTY STATE SHEET
+             ================================================================== -->
+        <div id="empty-state">
+            <div class="empty-card">
+                <label class="empty-icon" for="file-input-main" title="Choose Photo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15.5-5-5L6 20"/>
+                    </svg>
+                </label>
+                <input type="file" id="file-input-main" accept="image/*" class="hidden">
+
+                <h2 class="empty-title">Reference Photo</h2>
+                <p class="empty-sub">Import an image, drop it anywhere, or paste from clipboard. Paper margins and grid stay to exact physical scale.</p>
+
+                <div class="empty-actions">
+                    <label for="file-input-main" class="btn-solid">Import Photo</label>
+                    <button type="button" class="btn-subtle" onclick="dismissEmptyState()">Blank Grid</button>
+                </div>
+
+                <button type="button" class="empty-sample-link" onclick="loadSampleStudy()">Try Sample Study</button>
+            </div>
+        </div>
+
+        <!-- Drag & Drop Overlay -->
+        <div id="drop-overlay">
+            <div style="font-size:15px;font-weight:600;color:#ffffff">Drop Reference Photo</div>
+            <div style="font-size:12px;color:var(--text-secondary)">Fits automatically inside your paper margins</div>
+        </div>
+
+        <!-- ==================================================================
+             FLOATING LIQUID GLASS INSPECTOR (PAPER · GRID · IMAGE)
+             ================================================================== -->
+        <div class="backdrop" id="backdrop" onclick="closeMobileDrawer()"></div>
+
+        <aside class="inspector" id="inspector">
+            <div class="sheet-grab-bar" id="sheet-grab-bar">
+                <div class="sheet-grab-pill"></div>
+                <button type="button" class="sheet-close" onclick="closeMobileDrawer()" aria-label="Close">
+                    <svg style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="tab-bar">
+                <div class="tab-glider" id="tab-glider"></div>
+                <button type="button" class="tab-btn active" data-tab="paper" onclick="switchTab('paper', 0)">Paper</button>
+                <button type="button" class="tab-btn" data-tab="grid" onclick="switchTab('grid', 1)">Grid</button>
+                <button type="button" class="tab-btn" data-tab="image" onclick="switchTab('image', 2)">Image</button>
+            </div>
+
+            <div class="inspector-scroll">
+
+                <!-- TAB 1: PAPER & MARGINS -->
+                <div class="tab-pane active" id="pane-paper">
+                    <div class="metrics-strip">
+                        <div class="metric-cell">
+                            <div class="metric-k">Sheet</div>
+                            <div class="metric-v tnum" id="m-paper">21.0 × 29.7 cm</div>
+                        </div>
+                        <div class="metric-cell">
+                            <div class="metric-k">Draw Area</div>
+                            <div class="metric-v tnum" id="m-draw">19.0 × 27.7 cm</div>
+                        </div>
+                        <div class="metric-cell">
+                            <div class="metric-k">Grid</div>
+                            <div class="metric-v tnum" id="m-grid">9.50 × 13.85</div>
+                        </div>
+                        <div class="metric-cell">
+                            <div class="metric-k">Mark Every</div>
+                            <div class="metric-v tnum" id="m-step">2.00 cm</div>
+                        </div>
+                    </div>
+
+                    <div class="group-card">
+                        <div class="group-head">
+                            <span class="group-label">Size &amp; Units</span>
+                            <div class="seg" style="width:120px">
+                                <button type="button" class="seg-btn active" data-unit="cm" onclick="setUnit('cm')">cm</button>
+                                <button type="button" class="seg-btn" data-unit="mm" onclick="setUnit('mm')">mm</button>
+                                <button type="button" class="seg-btn" data-unit="in" onclick="setUnit('in')">in</button>
+                            </div>
+                        </div>
+
+                        <div class="chips" id="paper-chips">
+                            <button type="button" class="chip active" data-paper="A4" onclick="setPaperPreset('A4')">A4</button>
+                            <button type="button" class="chip" data-paper="A3" onclick="setPaperPreset('A3')">A3</button>
+                            <button type="button" class="chip" data-paper="A5" onclick="setPaperPreset('A5')">A5</button>
+                            <button type="button" class="chip" data-paper="A2" onclick="setPaperPreset('A2')">A2</button>
+                            <button type="button" class="chip" data-paper="Letter" onclick="setPaperPreset('Letter')">Letter</button>
+                            <button type="button" class="chip" data-paper="9x12" onclick="setPaperPreset('9x12')">9×12"</button>
+                            <button type="button" class="chip" data-paper="Custom" onclick="setPaperPreset('Custom')">Custom</button>
+                        </div>
+
+                        <div class="seg">
+                            <button type="button" class="seg-btn active" id="orient-portrait" onclick="setOrientation('portrait')">Portrait</button>
+                            <button type="button" class="seg-btn" id="orient-landscape" onclick="setOrientation('landscape')">Landscape</button>
+                        </div>
+
+                        <div class="grid-2 hidden" id="custom-size-row">
+                            <div class="field">
+                                <label class="field-row" style="font-size:11px;color:var(--text-secondary)">Width (<span class="unit-lbl">cm</span>)</label>
+                                <input type="number" id="custom-w" class="input-box tnum" inputmode="decimal" step="0.1" min="5" value="21">
+                            </div>
+                            <div class="field">
+                                <label class="field-row" style="font-size:11px;color:var(--text-secondary)">Height (<span class="unit-lbl">cm</span>)</label>
+                                <input type="number" id="custom-h" class="input-box tnum" inputmode="decimal" step="0.1" min="5" value="29.7">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group-card">
+                        <div class="group-head">
+                            <span class="group-label">Margins</span>
+                            <label class="switch-row" style="gap:6px">
+                                <span style="font-size:11px;color:var(--text-secondary)">Equal</span>
+                                <input type="checkbox" id="margin-linked" class="switch" checked>
+                            </label>
+                        </div>
+
+                        <div class="chips" id="margin-chips">
+                            <button type="button" class="chip" data-mm="0" onclick="applyMarginMm(0)">0</button>
+                            <button type="button" class="chip" data-mm="5" onclick="applyMarginMm(5)">0.5 cm</button>
+                            <button type="button" class="chip active" data-mm="10" onclick="applyMarginMm(10)">1 cm</button>
+                            <button type="button" class="chip" data-mm="15" onclick="applyMarginMm(15)">1.5 cm</button>
+                            <button type="button" class="chip" data-mm="20" onclick="applyMarginMm(20)">2 cm</button>
+                        </div>
+
+                        <div id="margin-uniform-wrap" class="field">
+                            <div class="field-row">
+                                <span>All Sides</span>
+                                <span class="field-val tnum" id="margin-uniform-val">1.00 cm</span>
+                            </div>
+                            <input type="range" id="margin-uniform-slider" min="0" max="50" step="0.5" value="10">
+                        </div>
+
+                        <div id="margin-custom-wrap" class="grid-4 hidden">
+                            <div class="field">
+                                <label class="group-label" style="font-size:10px">Top</label>
+                                <input type="number" id="margin-top" class="input-box tnum" inputmode="decimal" step="0.1" min="0" value="1.0">
+                            </div>
+                            <div class="field">
+                                <label class="group-label" style="font-size:10px">Right</label>
+                                <input type="number" id="margin-right" class="input-box tnum" inputmode="decimal" step="0.1" min="0" value="1.0">
+                            </div>
+                            <div class="field">
+                                <label class="group-label" style="font-size:10px">Bot</label>
+                                <input type="number" id="margin-bottom" class="input-box tnum" inputmode="decimal" step="0.1" min="0" value="1.0">
+                            </div>
+                            <div class="field">
+                                <label class="group-label" style="font-size:10px">Left</label>
+                                <input type="number" id="margin-left" class="input-box tnum" inputmode="decimal" step="0.1" min="0" value="1.0">
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-subtle btn-full" onclick="snapMarginsToFullSquares()">
+                            Center Exact Full Squares
+                        </button>
+                    </div>
+
+                    <div class="group-card">
+                        <span class="group-label">Sheet Style</span>
+                        <div class="seg">
+                            <button type="button" class="seg-btn active" data-theme="light" onclick="setPaperTheme('light')">White</button>
+                            <button type="button" class="seg-btn" data-theme="cream" onclick="setPaperTheme('cream')">Cream</button>
+                            <button type="button" class="seg-btn" data-theme="dark" onclick="setPaperTheme('dark')">Dark</button>
+                        </div>
+                        <label class="switch-row">
+                            <span>Margin Border</span>
+                            <input type="checkbox" id="toggle-margin-border" class="switch" checked>
                         </label>
-                        <input type="file" id="file-input-main" accept="image/*" class="hidden">
-<!-- ... existing code ... -->
-                // 1. Margin Ruler Ticks (Major, Half-Unit & Fine Millimeter Ticks)
-                if (state.showMarginVisual && state.showRulerTicks && (g.mT >= 3 || g.mL >= 3)) {
+                        <label class="switch-row">
+                            <span>Ruler Ticks</span>
+                            <input type="checkbox" id="toggle-ruler-ticks" class="switch" checked>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- TAB 2: GRID SETUP -->
+                <div class="tab-pane" id="pane-grid">
+                    <div class="group-card">
+                        <span class="group-label">Calibration</span>
+                        <div class="seg">
+                            <button type="button" class="seg-btn active" id="mode-boxsize" onclick="setGridMode('boxSize')">Exact Size</button>
+                            <button type="button" class="seg-btn" id="mode-columns" onclick="setGridMode('columns')">Columns</button>
+                        </div>
+
+                        <div id="grid-boxsize-wrap" style="display:flex;flex-direction:column;gap:10px">
+                            <div class="chips" id="boxsize-chips">
+                                <button type="button" class="chip" data-box="10" onclick="applyBoxSizeMm(10)">1 cm</button>
+                                <button type="button" class="chip" data-box="15" onclick="applyBoxSizeMm(15)">1.5 cm</button>
+                                <button type="button" class="chip active" data-box="20" onclick="applyBoxSizeMm(20)">2 cm</button>
+                                <button type="button" class="chip" data-box="25" onclick="applyBoxSizeMm(25)">2.5 cm</button>
+                                <button type="button" class="chip" data-box="30" onclick="applyBoxSizeMm(30)">3 cm</button>
+                                <button type="button" class="chip" data-box="25.4" onclick="applyBoxSizeMm(25.4)">1 in</button>
+                            </div>
+                            <div class="field">
+                                <div class="field-row">
+                                    <span>Square Size</span>
+                                    <span class="field-val tnum" id="box-size-val">2.00 cm</span>
+                                </div>
+                                <input type="range" id="box-size-slider" min="5" max="80" step="0.5" value="20">
+                            </div>
+                        </div>
+
+                        <div id="grid-columns-wrap" class="hidden" style="display:flex;flex-direction:column;gap:10px">
+                            <div class="field">
+                                <div class="field-row">
+                                    <span>Columns</span>
+                                    <span class="field-val tnum" id="grid-cols-val">8</span>
+                                </div>
+                                <input type="range" id="grid-cols-slider" min="2" max="32" step="1" value="8">
+                            </div>
+                            <label class="switch-row">
+                                <span>Perfect 1:1 Squares</span>
+                                <input type="checkbox" id="toggle-perfect-sq" class="switch" checked>
+                            </label>
+                            <div class="field hidden" id="grid-rows-wrap">
+                                <div class="field-row">
+                                    <span>Rows</span>
+                                    <span class="field-val tnum" id="grid-rows-val">12</span>
+                                </div>
+                                <input type="range" id="grid-rows-slider" min="2" max="40" step="1" value="12">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group-card">
+                        <span class="group-label">Guides</span>
+                        <label class="switch-row">
+                            <span>Labels (1,2 / A,B)</span>
+                            <input type="checkbox" id="toggle-labels" class="switch" checked>
+                        </label>
+                        <label class="switch-row">
+                            <span>Cell Diagonals</span>
+                            <input type="checkbox" id="toggle-diagonals" class="switch">
+                        </label>
+                        <label class="switch-row">
+                            <span>Rule of Thirds</span>
+                            <input type="checkbox" id="toggle-thirds" class="switch">
+                        </label>
+                    </div>
+
+                    <div class="group-card">
+                        <span class="group-label">Line Appearance</span>
+                        <div class="swatches" id="grid-swatches">
+                            <button type="button" class="swatch active" style="background:#0a84ff" data-color="#0a84ff" onclick="setGridColor('#0a84ff')" title="Blue"></button>
+                            <button type="button" class="swatch" style="background:#ff453a" data-color="#ff453a" onclick="setGridColor('#ff453a')" title="Red"></button>
+                            <button type="button" class="swatch" style="background:#30d158" data-color="#30d158" onclick="setGridColor('#30d158')" title="Green"></button>
+                            <button type="button" class="swatch" style="background:#ffd60a" data-color="#ffd60a" onclick="setGridColor('#ffd60a')" title="Yellow"></button>
+                            <button type="button" class="swatch" style="background:#1c1c1e" data-color="#1c1c1e" onclick="setGridColor('#1c1c1e')" title="Black"></button>
+                            <button type="button" class="swatch" style="background:#ffffff" data-color="#ffffff" onclick="setGridColor('#ffffff')" title="White"></button>
+                            <input type="color" id="grid-color-picker" class="swatch-native" value="#0a84ff" title="Custom Color">
+                        </div>
+
+                        <div class="field">
+                            <div class="field-row">
+                                <span>Thickness</span>
+                                <span class="field-val tnum" id="grid-thick-val">1.0 px</span>
+                            </div>
+                            <input type="range" id="grid-thick-slider" min="0.4" max="3.0" step="0.1" value="1.0">
+                        </div>
+
+                        <div class="field">
+                            <div class="field-row">
+                                <span>Opacity</span>
+                                <span class="field-val tnum" id="grid-opacity-val">75%</span>
+                            </div>
+                            <input type="range" id="grid-opacity-slider" min="10" max="100" step="5" value="75">
+                        </div>
+
+                        <div class="seg">
+                            <button type="button" class="seg-btn active" id="style-solid" onclick="setGridLineStyle('solid')">Solid</button>
+                            <button type="button" class="seg-btn" id="style-dashed" onclick="setGridLineStyle('dashed')">Dashed</button>
+                        </div>
+
+                        <label class="switch-row">
+                            <span>Contrast Halo</span>
+                            <input type="checkbox" id="toggle-halo" class="switch" checked>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- TAB 3: IMAGE & TONE -->
+                <div class="tab-pane" id="pane-image">
+                    <div class="group-card">
+                        <span class="group-label">Photo Framing</span>
+                        <div class="grid-2">
+                            <button type="button" class="btn-solid" onclick="triggerFileUpload()">Replace</button>
+                            <button type="button" class="btn-subtle" onclick="setTool('photo')">Move Photo</button>
+                        </div>
+                        <div class="grid-2">
+                            <button type="button" class="btn-subtle" onclick="fitPhoto('cover')">Fill Margins</button>
+                            <button type="button" class="btn-subtle" onclick="fitPhoto('contain')">Fit Whole</button>
+                        </div>
+                        <div class="field">
+                            <div class="field-row">
+                                <span>Scale</span>
+                                <span class="field-val tnum" id="photo-scale-val">100%</span>
+                            </div>
+                            <input type="range" id="photo-scale-slider" min="25" max="300" step="1" value="100">
+                        </div>
+                        <div class="field">
+                            <div class="field-row">
+                                <span>Straighten</span>
+                                <span class="field-val tnum" id="photo-rot-val">0.0°</span>
+                            </div>
+                            <input type="range" id="photo-rot-slider" min="-25" max="25" step="0.5" value="0">
+                        </div>
+                        <div class="grid-2">
+                            <button type="button" class="btn-subtle" onclick="rotatePhoto90()">Rotate 90°</button>
+                            <button type="button" class="btn-subtle" onclick="toggleMirror()">Mirror</button>
+                        </div>
+                    </div>
+
+                    <div class="group-card">
+                        <div class="group-head">
+                            <span class="group-label">Tone &amp; Values</span>
+                            <button type="button" class="chip" onclick="resetTone()">Reset</button>
+                        </div>
+
+                        <label class="switch-row">
+                            <span>Black &amp; White</span>
+                            <input type="checkbox" id="toggle-grayscale" class="switch">
+                        </label>
+
+                        <div class="field">
+                            <label class="group-label" style="font-size:10.5px">Value Posterize</label>
+                            <select id="posterize-select" class="select-box">
+                                <option value="0">Continuous Tone</option>
+                                <option value="2">2 Values (Notan)</option>
+                                <option value="3">3 Values (Shadow / Mid / Light)</option>
+                                <option value="5">5 Values (Block-in)</option>
+                                <option value="10">10 Zones (Portrait Scale)</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <div class="field-row">
+                                <span>Opacity</span>
+                                <span class="field-val tnum" id="tone-opacity-val">100%</span>
+                            </div>
+                            <input type="range" id="tone-opacity-slider" min="5" max="100" step="1" value="100">
+                        </div>
+                        <div class="field">
+                            <div class="field-row">
+                                <span>Brightness</span>
+                                <span class="field-val tnum" id="tone-bright-val">100%</span>
+                            </div>
+                            <input type="range" id="tone-bright-slider" min="50" max="160" step="1" value="100">
+                        </div>
+                        <div class="field">
+                            <div class="field-row">
+                                <span>Contrast</span>
+                                <span class="field-val tnum" id="tone-contrast-val">100%</span>
+                            </div>
+                            <input type="range" id="tone-contrast-slider" min="50" max="200" step="1" value="100">
+                        </div>
+                        <div class="field">
+                            <div class="field-row">
+                                <span>Squint Blur</span>
+                                <span class="field-val tnum" id="tone-blur-val">0 px</span>
+                            </div>
+                            <input type="range" id="tone-blur-slider" min="0" max="16" step="1" value="0">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- ==================================================================
+             MOBILE FLOATING 3-TAB CAPSULE
+             ================================================================== -->
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Controls">
+            <div class="mnav-glider" id="mnav-glider"></div>
+            <button type="button" class="mnav-btn" data-tab="paper" onclick="openMobileTab('paper', 0)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/>
+                </svg>
+                <span>Paper</span>
+            </button>
+            <button type="button" class="mnav-btn" data-tab="grid" onclick="openMobileTab('grid', 1)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
+                </svg>
+                <span>Grid</span>
+            </button>
+            <button type="button" class="mnav-btn" data-tab="image" onclick="openMobileTab('image', 2)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.4"/><path d="m21 15-5-5L6 20"/>
+                </svg>
+                <span>Image</span>
+            </button>
+        </nav>
+
+        <!-- ==================================================================
+             EXPORT MODAL
+             ================================================================== -->
+        <div class="modal-overlay" id="export-modal" onclick="if(event.target===this) closeExportModal()">
+            <div class="modal-card">
+                <div class="modal-head">
+                    <span class="modal-title">Export Sheet</span>
+                    <button type="button" class="icon-btn" onclick="closeExportModal()" aria-label="Close">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M18 6 6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="metrics-strip">
+                    <div class="metric-cell">
+                        <div class="metric-k">Physical Size</div>
+                        <div class="metric-v tnum" id="exp-phys">21.0 × 29.7 cm</div>
+                    </div>
+                    <div class="metric-cell">
+                        <div class="metric-k">Resolution</div>
+                        <div class="metric-v tnum" id="exp-px">2480 × 3508 px</div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <span class="group-label">Print Quality</span>
+                    <div class="seg">
+                        <button type="button" class="seg-btn" data-dpi="150" onclick="setExportDpi(150)">150 DPI</button>
+                        <button type="button" class="seg-btn active" data-dpi="200" onclick="setExportDpi(200)">200 DPI</button>
+                        <button type="button" class="seg-btn" data-dpi="300" onclick="setExportDpi(300)">300 DPI</button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <span class="group-label">Format</span>
+                    <div class="seg">
+                        <button type="button" class="seg-btn active" data-fmt="jpeg" onclick="setExportFormat('jpeg')">JPEG</button>
+                        <button type="button" class="seg-btn" data-fmt="png" onclick="setExportFormat('png')">PNG</button>
+                    </div>
+                </div>
+
+                <label class="switch-row">
+                    <span>Measurement Legend in Bottom Margin</span>
+                    <input type="checkbox" id="exp-legend" class="switch" checked>
+                </label>
+
+                <div class="grid-2" style="margin-top:2px">
+                    <button type="button" class="btn-subtle" onclick="performExport(true)">Grid Only</button>
+                    <button type="button" class="btn-solid" onclick="performExport(false)">Download</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /* ------------------------------------------------------------------
+               1. EXACT PHYSICAL CONSTANTS & STATE (MILLIMETERS AS SOURCE OF TRUTH)
+               ------------------------------------------------------------------ */
+            const STORAGE_KEY = 'artgrid_minimal_v6';
+
+            const PAPER_PRESETS = {
+                A5:     { w: 148,   h: 210 },
+                A4:     { w: 210,   h: 297 },
+                A3:     { w: 297,   h: 420 },
+                A2:     { w: 420,   h: 594 },
+                Letter: { w: 215.9, h: 279.4 },
+                '9x12': { w: 228.6, h: 304.8 }
+            };
+
+            const state = {
+                // Paper & Units
+                paperPreset: 'A4',
+                orientation: 'portrait',
+                customWmm: 210,
+                customHmm: 297,
+                unit: 'cm',
+                paperTheme: 'light',
+
+                // Margins (mm)
+                marginLinked: true,
+                mTop: 10,
+                mRight: 10,
+                mBottom: 10,
+                mLeft: 10,
+                showMarginBorder: true,
+                showRulerTicks: true,
+
+                // Grid
+                gridVisible: true,
+                gridMode: 'boxSize', // 'boxSize' | 'columns'
+                boxSizeMm: 20,
+                cols: 8,
+                rows: 12,
+                perfectSquares: true,
+                showLabels: true,
+                showDiagonals: false,
+                showThirds: false,
+                gridColor: '#0a84ff',
+                gridThickness: 1.0,
+                gridOpacity: 75,
+                gridLineStyle: 'solid',
+                gridHalo: true,
+
+                // Image & Tone
+                hasImage: false,
+                img: null,
+                photoFitMode: 'cover',
+                photoScale: 1.0,
+                photoOffsetX: 0,
+                photoOffsetY: 0,
+                photoRot90: 0,
+                photoFineRot: 0,
+                mirrorH: false,
+                grayscale: false,
+                posterize: 0,
+                photoOpacity: 100,
+                brightness: 100,
+                contrast: 100,
+                blur: 0,
+
+                // Tools & View
+                tool: 'pan',
+                viewLocked: false,
+                dockCollapsed: false,
+                spotlightCell: null,
+                calipers: [],
+                activeCaliper: null,
+
+                viewScale: 1,
+                viewX: 0,
+                viewY: 0,
+                previewPxPerMm: 4,
+
+                // Export
+                exportDpi: 200,
+                exportFormat: 'jpeg'
+            };
+
+            /* ------------------------------------------------------------------
+               2. DOM REFERENCES
+               ------------------------------------------------------------------ */
+            const $ = (id) => document.getElementById(id);
+            const viewport = $('viewport');
+            const stage = $('artboard-stage');
+            const paperSheet = $('paper-sheet');
+            const photoCanvas = $('photo-canvas');
+            const overlayCanvas = $('overlay-canvas');
+            const photoCtx = photoCanvas.getContext('2d', { willReadFrequently: true });
+            const overlayCtx = overlayCanvas.getContext('2d');
+            const dockWrap = $('dock-wrap');
+            const inspector = $('inspector');
+            const backdrop = $('backdrop');
+            const emptyState = $('empty-state');
+            const mobileNav = $('mobile-nav');
+            const mnavGlider = $('mnav-glider');
+            const tabGlider = $('tab-glider');
+
+            /* ------------------------------------------------------------------
+               3. EXACT UNIT & GEOMETRY CALCULATIONS
+               ------------------------------------------------------------------ */
+            function unitFactor() {
+                if (state.unit === 'mm') return 1;
+                if (state.unit === 'in') return 25.4;
+                return 10;
+            }
+            const mmToUnit = (mm) => mm / unitFactor();
+            const unitToMm = (val) => val * unitFactor();
+
+            function formatDim(mm, decimals) {
+                const d = decimals !== undefined ? decimals : (state.unit === 'mm' ? 1 : 2);
+                return `${mmToUnit(mm).toFixed(d)} ${state.unit}`;
+            }
+
+            function formatPair(wMm, hMm) {
+                const d = state.unit === 'mm' ? 0 : (state.unit === 'in' ? 2 : 1);
+                return `${mmToUnit(wMm).toFixed(d)} × ${mmToUnit(hMm).toFixed(d)} ${state.unit}`;
+            }
+
+            function formatCount(val) {
+                return Math.abs(val - Math.round(val)) < 0.006 ? String(Math.round(val)) : val.toFixed(2);
+            }
+
+            function getPaperDimsMm() {
+                let w = state.customWmm;
+                let h = state.customHmm;
+                if (state.paperPreset !== 'Custom' && PAPER_PRESETS[state.paperPreset]) {
+                    w = PAPER_PRESETS[state.paperPreset].w;
+                    h = PAPER_PRESETS[state.paperPreset].h;
+                }
+                if (state.orientation === 'landscape') {
+                    return { paperW: Math.max(w, h), paperH: Math.min(w, h) };
+                }
+                return { paperW: Math.min(w, h), paperH: Math.max(w, h) };
+            }
+
+            function getGeometry() {
+                const { paperW, paperH } = getPaperDimsMm();
+                const maxMX = paperW * 0.44;
+                const maxMY = paperH * 0.44;
+                const mT = Math.max(0, Math.min(state.mTop, maxMY));
+                const mB = Math.max(0, Math.min(state.mBottom, maxMY));
+                const mL = Math.max(0, Math.min(state.mLeft, maxMX));
+                const mR = Math.max(0, Math.min(state.mRight, maxMX));
+
+                const drawW = Math.max(10, paperW - mL - mR);
+                const drawH = Math.max(10, paperH - mT - mB);
+
+                let cellWmm, cellHmm;
+                if (state.gridMode === 'boxSize') {
+                    cellWmm = Math.max(4, Math.min(state.boxSizeMm, Math.min(drawW, drawH)));
+                    cellHmm = cellWmm;
+                } else {
+                    const cols = Math.max(1, Math.round(state.cols));
+                    cellWmm = drawW / cols;
+                    cellHmm = state.perfectSquares ? cellWmm : (drawH / Math.max(1, Math.round(state.rows)));
+                }
+
+                const exactCols = drawW / cellWmm;
+                const exactRows = drawH / cellHmm;
+                const totalCols = Math.max(1, Math.ceil(exactCols - 1e-4));
+                const totalRows = Math.max(1, Math.ceil(exactRows - 1e-4));
+
+                return {
+                    paperW, paperH,
+                    mT, mR, mB, mL,
+                    drawW, drawH,
+                    cellWmm, cellHmm,
+                    exactCols, exactRows,
+                    totalCols, totalRows
+                };
+            }
+
+            function rowToLetters(index) {
+                let n = index, str = '';
+                while (n >= 0) {
+                    str = String.fromCharCode(65 + (n % 26)) + str;
+                    n = Math.floor(n / 26) - 1;
+                }
+                return str;
+            }
+
+            function roundRectPath(ctx, x, y, w, h, r) {
+                const rad = Math.min(r, w / 2, h / 2);
+                ctx.beginPath();
+                ctx.moveTo(x + rad, y);
+                ctx.arcTo(x + w, y, x + w, y + h, rad);
+                ctx.arcTo(x + w, y + h, x, y + h, rad);
+                ctx.arcTo(x, y + h, x, y, rad);
+                ctx.arcTo(x, y, x + w, y, rad);
+                ctx.closePath();
+            }
+
+            /* ------------------------------------------------------------------
+               4. CANVAS RENDERING PIPELINE (RAF-SCHEDULED, RETINA SHARP)
+               ------------------------------------------------------------------ */
+            let photoRaf = null;
+            let overlayRaf = null;
+
+            function schedulePhotoRender() {
+                if (photoRaf) return;
+                photoRaf = requestAnimationFrame(() => {
+                    photoRaf = null;
+                    renderPhotoLayer();
+                });
+            }
+
+            function scheduleOverlayRender() {
+                if (overlayRaf) return;
+                overlayRaf = requestAnimationFrame(() => {
+                    overlayRaf = null;
+                    renderOverlayLayer();
+                });
+            }
+
+            function rebuildCanvases(shouldRefit) {
+                const g = getGeometry();
+                const maxSidePx = window.innerWidth < 680 ? 1500 : 2100;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const pxPerMm = Math.min(maxSidePx / Math.max(g.paperW, g.paperH), 5.2 * dpr);
+                state.previewPxPerMm = pxPerMm;
+
+                paperSheet.style.width = Math.round(g.paperW * 3.2) + 'px';
+                paperSheet.style.height = Math.round(g.paperH * 3.2) + 'px';
+
+                const bufW = Math.max(64, Math.round(g.paperW * pxPerMm));
+                const bufH = Math.max(64, Math.round(g.paperH * pxPerMm));
+                if (photoCanvas.width !== bufW || photoCanvas.height !== bufH) {
+                    photoCanvas.width = bufW;
+                    photoCanvas.height = bufH;
+                    overlayCanvas.width = bufW;
+                    overlayCanvas.height = bufH;
+                }
+
+                updateReadouts();
+                renderPhotoLayer();
+                renderOverlayLayer();
+                if (shouldRefit) resetViewport(false);
+            }
+
+            function getPaperBgColor() {
+                if (state.paperTheme === 'cream') return '#f7f2e7';
+                if (state.paperTheme === 'dark') return '#161619';
+                return '#ffffff';
+            }
+
+            function drawProcessedPhoto(ctx, g, scalePxPerMm) {
+                const W = Math.round(g.paperW * scalePxPerMm);
+                const H = Math.round(g.paperH * scalePxPerMm);
+                ctx.save();
+                ctx.fillStyle = getPaperBgColor();
+                ctx.fillRect(0, 0, W, H);
+
+                if (!state.hasImage || !state.img) {
+                    ctx.restore();
+                    return;
+                }
+
+                const dx = g.mL * scalePxPerMm;
+                const dy = g.mT * scalePxPerMm;
+                const dw = g.drawW * scalePxPerMm;
+                const dh = g.drawH * scalePxPerMm;
+
+                ctx.beginPath();
+                ctx.rect(dx, dy, dw, dh);
+                ctx.clip();
+
+                const img = state.img;
+                const isSwapped = (state.photoRot90 % 180) !== 0;
+                const natW = isSwapped ? img.naturalHeight : img.naturalWidth;
+                const natH = isSwapped ? img.naturalWidth : img.naturalHeight;
+
+                const baseScale = state.photoFitMode === 'contain'
+                    ? Math.min(dw / natW, dh / natH)
+                    : Math.max(dw / natW, dh / natH);
+                const finalScale = baseScale * state.photoScale;
+
+                const drawImgW = img.naturalWidth * finalScale;
+                const drawImgH = img.naturalHeight * finalScale;
+
+                const cx = dx + dw / 2 + state.photoOffsetX * scalePxPerMm;
+                const cy = dy + dh / 2 + state.photoOffsetY * scalePxPerMm;
+                const totalRad = ((state.photoRot90 + state.photoFineRot) * Math.PI) / 180;
+
+                const needsPosterize = state.posterize >= 2;
+                const supportsFilter = typeof ctx.filter === 'string';
+                ctx.globalAlpha = state.photoOpacity / 100;
+
+                if (supportsFilter && !needsPosterize) {
+                    const filters = [];
+                    if (state.grayscale) filters.push('grayscale(100%)');
+                    if (state.brightness !== 100) filters.push(`brightness(${state.brightness}%)`);
+                    if (state.contrast !== 100) filters.push(`contrast(${state.contrast}%)`);
+                    if (state.blur > 0) filters.push(`blur(${(state.blur * (scalePxPerMm / 4)).toFixed(1)}px)`);
+                    ctx.filter = filters.length ? filters.join(' ') : 'none';
+
+                    ctx.translate(cx, cy);
+                    ctx.rotate(totalRad);
+                    if (state.mirrorH) ctx.scale(-1, 1);
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = 'high';
+                    ctx.drawImage(img, -drawImgW / 2, -drawImgH / 2, drawImgW, drawImgH);
+                } else {
+                    const tmp = document.createElement('canvas');
+                    tmp.width = Math.max(1, Math.round(dw));
+                    tmp.height = Math.max(1, Math.round(dh));
+                    const tctx = tmp.getContext('2d', { willReadFrequently: true });
+
+                    if (supportsFilter && state.blur > 0) {
+                        tctx.filter = `blur(${(state.blur * (scalePxPerMm / 4)).toFixed(1)}px)`;
+                    }
+                    tctx.translate(dw / 2 + state.photoOffsetX * scalePxPerMm, dh / 2 + state.photoOffsetY * scalePxPerMm);
+                    tctx.rotate(totalRad);
+                    if (state.mirrorH) tctx.scale(-1, 1);
+                    tctx.imageSmoothingEnabled = true;
+                    tctx.imageSmoothingQuality = 'high';
+                    tctx.drawImage(img, -drawImgW / 2, -drawImgH / 2, drawImgW, drawImgH);
+
+                    try {
+                        const imgData = tctx.getImageData(0, 0, tmp.width, tmp.height);
+                        const d = imgData.data;
+                        const bMul = state.brightness / 100;
+                        const cMul = state.contrast / 100;
+                        const levels = state.posterize;
+                        const step = levels >= 2 ? 255 / (levels - 1) : 1;
+
+                        for (let i = 0; i < d.length; i += 4) {
+                            if (d[i + 3] === 0) continue;
+                            let r = (d[i] * bMul - 128) * cMul + 128;
+                            let gr = (d[i + 1] * bMul - 128) * cMul + 128;
+                            let b = (d[i + 2] * bMul - 128) * cMul + 128;
+                            r = r < 0 ? 0 : (r > 255 ? 255 : r);
+                            gr = gr < 0 ? 0 : (gr > 255 ? 255 : gr);
+                            b = b < 0 ? 0 : (b > 255 ? 255 : b);
+
+                            if (state.grayscale || levels >= 2) {
+                                let lum = 0.2126 * r + 0.7152 * gr + 0.0722 * b;
+                                if (levels >= 2) lum = Math.round(lum / step) * step;
+                                r = gr = b = lum;
+                            }
+                            d[i] = r; d[i + 1] = gr; d[i + 2] = b;
+                        }
+                        tctx.putImageData(imgData, 0, 0);
+                    } catch (_) {}
+
+                    ctx.drawImage(tmp, dx, dy, dw, dh);
+                }
+                ctx.restore();
+            }
+
+            function renderPhotoLayer() {
+                drawProcessedPhoto(photoCtx, getGeometry(), state.previewPxPerMm);
+            }
+
+            function drawOverlay(ctx, g, scalePxPerMm, opts) {
+                const includeSpotlight = opts && opts.includeSpotlight;
+                const includeCalipers = opts ? opts.includeCalipers : true;
+                const includeLegend = opts && opts.includeLegend;
+
+                const W = Math.round(g.paperW * scalePxPerMm);
+                const H = Math.round(g.paperH * scalePxPerMm);
+                ctx.clearRect(0, 0, W, H);
+
+                const dx = g.mL * scalePxPerMm;
+                const dy = g.mT * scalePxPerMm;
+                const dw = g.drawW * scalePxPerMm;
+                const dh = g.drawH * scalePxPerMm;
+                const cellWpx = g.cellWmm * scalePxPerMm;
+                const cellHpx = g.cellHmm * scalePxPerMm;
+                const thickFactor = scalePxPerMm / 4;
+                const baseLineW = Math.max(0.75, state.gridThickness * thickFactor);
+
+                // 1. Physical Margin Ruler Ticks
+                if (state.showMarginBorder && state.showRulerTicks && (g.mT >= 3 || g.mL >= 3)) {
                     ctx.save();
-                    const majorColor = state.paperTheme === 'light' ? 'rgba(15, 23, 42, 0.50)' : 'rgba(226, 232, 240, 0.44)';
-                    const minorColor = state.paperTheme === 'light' ? 'rgba(15, 23, 42, 0.28)' : 'rgba(226, 232, 240, 0.24)';
+                    const isDark = state.paperTheme === 'dark';
+                    const majorCol = isDark ? 'rgba(255,255,255,0.44)' : 'rgba(0,0,0,0.46)';
+                    const midCol   = isDark ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.28)';
+                    const minorCol = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.16)';
                     const majorStepMm = state.unit === 'in' ? 25.4 : 10;
-                    const subDivs = state.unit === 'in' ? 4 : 5;
+                    const subDivs = state.unit === 'in' ? 8 : 10;
                     const stepMm = majorStepMm / subDivs;
 
                     const drawTicks = (lengthMm, horizontal) => {
                         const marginMm = horizontal ? g.mT : g.mL;
                         if (marginMm < 3) return;
                         const steps = Math.floor((lengthMm + 0.05) / stepMm);
+                        const skipFine = stepMm * scalePxPerMm < 3.2;
                         for (let i = 0; i <= steps; i++) {
-                            const mm = i * stepMm;
                             const isMajor = i % subDivs === 0;
-                            const isHalf = !isMajor && subDivs === 4 && i % 2 === 0;
-                            const lenMm = isMajor ? Math.min(marginMm * 0.34, 3.1)
-                                        : isHalf  ? Math.min(marginMm * 0.24, 2.0)
-                                                  : Math.min(marginMm * 0.16, 1.25);
+                            const isHalf = !isMajor && i % (subDivs / 2) === 0;
+                            if (!isMajor && !isHalf && skipFine && i % 2 !== 0) continue;
+                            const mm = i * stepMm;
+                            const lenMm = isMajor ? Math.min(marginMm * 0.34, 3.0)
+                                        : isHalf  ? Math.min(marginMm * 0.22, 2.0)
+                                                  : Math.min(marginMm * 0.12, 1.1);
                             const len = lenMm * scalePxPerMm;
-                            ctx.strokeStyle = isMajor ? majorColor : minorColor;
-                            ctx.lineWidth = Math.max(0.65, (isMajor ? 0.19 : 0.12) * scalePxPerMm);
+                            ctx.strokeStyle = isMajor ? majorCol : (isHalf ? midCol : minorCol);
+                            ctx.lineWidth = Math.max(0.6, (isMajor ? 0.20 : 0.12) * scalePxPerMm);
                             ctx.beginPath();
                             if (horizontal) {
                                 const x = dx + mm * scalePxPerMm;
-                                ctx.moveTo(x, dy);
-                                ctx.lineTo(x, dy - len);
+                                ctx.moveTo(x, dy); ctx.lineTo(x, dy - len);
                             } else {
                                 const y = dy + mm * scalePxPerMm;
-                                ctx.moveTo(dx, y);
-                                ctx.lineTo(dx - len, y);
+                                ctx.moveTo(dx, y); ctx.lineTo(dx - len, y);
                             }
                             ctx.stroke();
                         }
                     };
-
                     drawTicks(g.drawW, true);
                     drawTicks(g.drawH, false);
                     ctx.restore();
                 }
 
-                // 2. Cell Spotlight Focus Mask (Luminous Reticle Frame)
+                // 2. Grid Lines, Diagonals & Rule of Thirds
+                if (state.gridVisible) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.rect(dx - 1, dy - 1, dw + 2, dh + 2);
+                    ctx.clip();
+
+                    const drawGridPass = (color, width, alpha, dash) => {
+                        ctx.save();
+                        ctx.strokeStyle = color;
+                        ctx.lineWidth = width;
+                        ctx.globalAlpha = alpha;
+                        ctx.setLineDash(dash);
+                        ctx.beginPath();
+                        for (let i = 0; i <= g.totalCols; i++) {
+                            const x = Math.min(dx + dw, dx + i * cellWpx);
+                            ctx.moveTo(x, dy); ctx.lineTo(x, dy + dh);
+                        }
+                        for (let j = 0; j <= g.totalRows; j++) {
+                            const y = Math.min(dy + dh, dy + j * cellHpx);
+                            ctx.moveTo(dx, y); ctx.lineTo(dx + dw, y);
+                        }
+                        ctx.stroke();
+                        ctx.restore();
+                    };
+
+                    const dashArr = state.gridLineStyle === 'dashed' ? [4 * thickFactor, 3 * thickFactor] : [];
+                    const lineAlpha = state.gridOpacity / 100;
+
+                    if (state.gridHalo) {
+                        const haloCol = state.gridColor.toLowerCase() === '#ffffff' ? 'rgba(0,0,0,0.48)' : 'rgba(255,255,255,0.48)';
+                        drawGridPass(haloCol, baseLineW * 2.0, lineAlpha * 0.7, dashArr);
+                    }
+                    drawGridPass(state.gridColor, baseLineW, lineAlpha, dashArr);
+
+                    if (state.showDiagonals) {
+                        ctx.save();
+                        ctx.strokeStyle = state.gridColor;
+                        ctx.lineWidth = Math.max(0.5, baseLineW * 0.55);
+                        ctx.globalAlpha = lineAlpha * 0.42;
+                        ctx.beginPath();
+                        for (let i = 0; i < g.totalCols; i++) {
+                            for (let j = 0; j < g.totalRows; j++) {
+                                const x0 = dx + i * cellWpx;
+                                const y0 = dy + j * cellHpx;
+                                const x1 = Math.min(dx + dw, x0 + cellWpx);
+                                const y1 = Math.min(dy + dh, y0 + cellHpx);
+                                ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+                                ctx.moveTo(x1, y0); ctx.lineTo(x0, y1);
+                            }
+                        }
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+
+                    if (state.showThirds) {
+                        ctx.save();
+                        ctx.strokeStyle = state.paperTheme === 'dark' ? 'rgba(255,255,255,0.65)' : 'rgba(255,214,10,0.9)';
+                        ctx.lineWidth = baseLineW * 1.35;
+                        ctx.setLineDash([5 * thickFactor, 4 * thickFactor]);
+                        ctx.beginPath();
+                        [1 / 3, 2 / 3].forEach(f => {
+                            ctx.moveTo(dx + dw * f, dy); ctx.lineTo(dx + dw * f, dy + dh);
+                            ctx.moveTo(dx, dy + dh * f); ctx.lineTo(dx + dw, dy + dh * f);
+                        });
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                    ctx.restore();
+                }
+
+                // 3. Outer Margin Border
+                if (state.showMarginBorder) {
+                    ctx.save();
+                    ctx.strokeStyle = state.paperTheme === 'dark' ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)';
+                    ctx.lineWidth = Math.max(0.9, 0.28 * scalePxPerMm);
+                    ctx.strokeRect(dx, dy, dw, dh);
+                    ctx.restore();
+                }
+
+                // 4. Alphanumeric Labels (1,2,3... & A,B,C...)
+                if (state.gridVisible && state.showLabels) {
+                    ctx.save();
+                    const hasTopMargin = g.mT >= 5.2;
+                    const hasLeftMargin = g.mL >= 5.2;
+                    const fontSize = Math.max(8.5, Math.min(cellWpx * 0.34, Math.min(g.mT || 10, g.mL || 10) * 0.42 * scalePxPerMm, 3.0 * scalePxPerMm));
+                    ctx.font = `600 ${fontSize.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = (hasTopMargin || hasLeftMargin)
+                        ? (state.paperTheme === 'dark' ? 'rgba(255,255,255,0.78)' : 'rgba(0,0,0,0.72)')
+                        : state.gridColor;
+
+                    const colY = hasTopMargin ? dy - (g.mT * scalePxPerMm) * 0.56 : dy + fontSize * 0.9;
+                    for (let i = 0; i < g.totalCols; i++) {
+                        const x0 = dx + i * cellWpx;
+                        const x1 = Math.min(dx + dw, x0 + cellWpx);
+                        if (x1 - x0 < fontSize * 0.85) continue;
+                        ctx.fillText(String(i + 1), (x0 + x1) / 2, colY);
+                    }
+
+                    const rowX = hasLeftMargin ? dx - (g.mL * scalePxPerMm) * 0.56 : dx + fontSize * 0.9;
+                    for (let j = 0; j < g.totalRows; j++) {
+                        const y0 = dy + j * cellHpx;
+                        const y1 = Math.min(dy + dh, y0 + cellHpx);
+                        if (y1 - y0 < fontSize * 0.85) continue;
+                        ctx.fillText(rowToLetters(j), rowX, (y0 + y1) / 2);
+                    }
+                    ctx.restore();
+                }
+
+                // 5. Minimal Cell Focus Spotlight
                 if (includeSpotlight && state.spotlightCell) {
                     const { col, row } = state.spotlightCell;
                     if (col >= 0 && col < g.totalCols && row >= 0 && row < g.totalRows) {
@@ -336,298 +2389,1174 @@
                         const sh = Math.min(cellHpx, dy + dh - sy);
 
                         ctx.save();
-                        ctx.fillStyle = 'rgba(2, 4, 9, 0.78)';
+                        ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
                         ctx.beginPath();
                         ctx.rect(dx, dy, dw, dh);
                         ctx.rect(sx, sy, sw, sh);
                         ctx.fill('evenodd');
 
-                        ctx.shadowColor = 'rgba(250, 204, 21, 0.45)';
-                        ctx.shadowBlur = 10 * thickFactor;
-                        ctx.strokeStyle = '#fde047';
-                        ctx.lineWidth = baseLineW * 1.9;
+                        ctx.strokeStyle = '#ffffff';
+                        ctx.lineWidth = Math.max(1.5, baseLineW * 1.6);
                         ctx.strokeRect(sx, sy, sw, sh);
-
-                        // Crisp inner corner reticles
-                        ctx.shadowBlur = 0;
-                        const cLen = Math.min(sw, sh) * 0.2;
-                        const pad = Math.max(2, 0.55 * scalePxPerMm);
-                        if (cLen > pad * 2) {
-                            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
-                            ctx.lineWidth = Math.max(1.1, 0.22 * scalePxPerMm);
-                            ctx.beginPath();
-                            ctx.moveTo(sx + pad, sy + pad + cLen); ctx.lineTo(sx + pad, sy + pad); ctx.lineTo(sx + pad + cLen, sy + pad);
-                            ctx.moveTo(sx + sw - pad - cLen, sy + pad); ctx.lineTo(sx + sw - pad, sy + pad); ctx.lineTo(sx + sw - pad, sy + pad + cLen);
-                            ctx.moveTo(sx + sw - pad, sy + sh - pad - cLen); ctx.lineTo(sx + sw - pad, sy + sh - pad); ctx.lineTo(sx + sw - pad - cLen, sy + sh - pad);
-                            ctx.moveTo(sx + pad + cLen, sy + sh - pad); ctx.lineTo(sx + pad, sy + sh - pad); ctx.lineTo(sx + pad, sy + sh - pad - cLen);
-                            ctx.stroke();
-                        }
                         ctx.restore();
                     }
                 }
-/* ... existing code ... -->
-                        ctx.strokeStyle = '#facc15';
-                        ctx.lineWidth = Math.max(1.8, 0.34 * scalePxPerMm);
-                        ctx.beginPath();
-                        ctx.moveTo(x1, y1);
-                        ctx.lineTo(x2, y2);
-                        ctx.stroke();
 
-                        // Precision endpoint target rings
-                        const rOuter = Math.max(4.6, 0.92 * scalePxPerMm);
-                        const rInner = Math.max(1.8, 0.36 * scalePxPerMm);
+                // 6. Clean Monochrome Proportion Calipers
+                if (includeCalipers) {
+                    const list = state.activeCaliper ? [...state.calipers, state.activeCaliper] : state.calipers;
+                    list.forEach(cal => {
+                        const x1 = (g.mL + cal.x1) * scalePxPerMm;
+                        const y1 = (g.mT + cal.y1) * scalePxPerMm;
+                        const x2 = (g.mL + cal.x2) * scalePxPerMm;
+                        const y2 = (g.mT + cal.y2) * scalePxPerMm;
+                        const distMm = Math.hypot(cal.x2 - cal.x1, cal.y2 - cal.y1);
+                        if (distMm < 0.5) return;
+
+                        const boxes = distMm / g.cellWmm;
+                        const angleDeg = (Math.atan2(cal.y2 - cal.y1, cal.x2 - cal.x1) * 180 / Math.PI).toFixed(1);
+
+                        ctx.save();
+                        ctx.strokeStyle = 'rgba(0, 0, 0, 0.65)';
+                        ctx.lineWidth = Math.max(3.2, 0.6 * scalePxPerMm);
+                        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+                        ctx.strokeStyle = '#ffffff';
+                        ctx.lineWidth = Math.max(1.5, 0.28 * scalePxPerMm);
+                        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+                        const r = Math.max(4, 0.8 * scalePxPerMm);
                         [[x1, y1], [x2, y2]].forEach(([px, py]) => {
                             ctx.beginPath();
-                            ctx.fillStyle = 'rgba(5, 8, 15, 0.88)';
-                            ctx.strokeStyle = '#fde047';
-                            ctx.lineWidth = Math.max(1.4, 0.28 * scalePxPerMm);
-                            ctx.arc(px, py, rOuter, 0, Math.PI * 2);
+                            ctx.fillStyle = '#000000';
+                            ctx.strokeStyle = '#ffffff';
+                            ctx.lineWidth = Math.max(1.4, 0.26 * scalePxPerMm);
+                            ctx.arc(px, py, r, 0, Math.PI * 2);
                             ctx.fill();
                             ctx.stroke();
-
-                            ctx.beginPath();
-                            ctx.fillStyle = '#ffffff';
-                            ctx.arc(px, py, rInner, 0, Math.PI * 2);
-                            ctx.fill();
                         });
 
-                        const label = `${formatDim(distMm)} • ${boxes.toFixed(2)} sq • ${angleDeg}°`;
-                        const fSize = Math.max(11, 2.2 * scalePxPerMm);
-                        ctx.font = `700 ${fSize.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-                        const textW = ctx.measureText(label).width;
-                        const padX = fSize * 0.6;
-                        const padY = fSize * 0.38;
+                        const label = `${formatDim(distMm)} · ${boxes.toFixed(2)} sq · ${angleDeg}°`;
+                        const fs = Math.max(10.5, 2.1 * scalePxPerMm);
+                        ctx.font = `600 ${fs.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+                        const tw = ctx.measureText(label).width;
+                        const padX = fs * 0.6;
+                        const padY = fs * 0.36;
                         const mx = (x1 + x2) / 2;
-                        const my = (y1 + y2) / 2 - fSize * 1.25;
+                        const my = (y1 + y2) / 2 - fs * 1.25;
 
-                        ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
-                        ctx.shadowBlur = 10;
-                        ctx.fillStyle = 'rgba(6, 8, 14, 0.92)';
-                        ctx.strokeStyle = 'rgba(253, 224, 71, 0.82)';
-                        ctx.lineWidth = Math.max(1, 0.2 * scalePxPerMm);
-                        roundRectPath(ctx, mx - textW / 2 - padX, my - fSize / 2 - padY, textW + padX * 2, fSize + padY * 2, (fSize + padY * 2) / 2);
+                        ctx.fillStyle = 'rgba(18, 18, 21, 0.90)';
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+                        ctx.lineWidth = Math.max(0.8, 0.16 * scalePxPerMm);
+                        roundRectPath(ctx, mx - tw / 2 - padX, my - fs / 2 - padY, tw + padX * 2, fs + padY * 2, (fs + padY * 2) / 2);
                         ctx.fill();
                         ctx.stroke();
 
-                        ctx.shadowBlur = 0;
-                        ctx.fillStyle = '#fef9c3';
+                        ctx.fillStyle = '#ffffff';
                         ctx.textAlign = 'center';
                         ctx.textBaseline = 'middle';
                         ctx.fillText(label, mx, my);
                         ctx.restore();
                     });
-
-                    // Value Zone Pins (Concentric Optical Reticle + Swatch Pill)
-                    state.valuePins.forEach(pin => {
-                        const px = (g.originX_mm + pin.x) * scalePxPerMm;
-                        const py = (g.originY_mm + pin.y) * scalePxPerMm;
-                        const fSize = Math.max(10, 2.0 * scalePxPerMm);
-                        const pinR = Math.max(5.2, 1.08 * scalePxPerMm);
-
-                        ctx.save();
-                        ctx.shadowColor = 'rgba(0, 0, 0, 0.68)';
-                        ctx.shadowBlur = 8;
-                        ctx.fillStyle = pin.hex;
-                        ctx.strokeStyle = '#ffffff';
-                        ctx.lineWidth = Math.max(1.8, 0.34 * scalePxPerMm);
-                        ctx.beginPath();
-                        ctx.arc(px, py, pinR, 0, Math.PI * 2);
-                        ctx.fill();
-                        ctx.stroke();
-
-                        const tag = `Z${pin.zone} • ${pin.lum}%`;
-                        ctx.font = `700 ${fSize.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-                        const tw = ctx.measureText(tag).width;
-                        const swR = fSize * 0.34;
-                        const pillH = fSize * 1.55;
-                        const pillW = tw + swR * 2 + fSize * 1.15;
-                        const bx = px + pinR + fSize * 0.45;
-                        const by = py - pillH / 2;
-
-                        ctx.fillStyle = 'rgba(6, 8, 14, 0.90)';
-                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
-                        ctx.lineWidth = Math.max(1, 0.18 * scalePxPerMm);
-                        roundRectPath(ctx, bx, by, pillW, pillH, pillH / 2);
-                        ctx.fill();
-                        ctx.stroke();
-
-                        ctx.shadowBlur = 0;
-                        ctx.fillStyle = pin.hex;
-                        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
-                        ctx.lineWidth = 1;
-                        ctx.beginPath();
-                        ctx.arc(bx + fSize * 0.55, py, swR, 0, Math.PI * 2);
-                        ctx.fill();
-                        ctx.stroke();
-
-                        ctx.fillStyle = '#f8fafc';
-                        ctx.textAlign = 'left';
-                        ctx.textBaseline = 'middle';
-                        ctx.fillText(tag, bx + fSize * 0.55 + swR + fSize * 0.34, py);
-                        ctx.restore();
-                    });
                 }
-/* ... existing code ... -->
-            window.loadDemoReference = function () {
-                const c = document.createElement('canvas');
-                c.width = 960;
-                c.height = 1280;
-                const ctx = c.getContext('2d');
 
-                // Classical Chiaroscuro Studio Backdrop
-                const bg = ctx.createRadialGradient(340, 340, 40, 480, 560, 880);
-                bg.addColorStop(0, '#6a7488');
-                bg.addColorStop(0.42, '#343b4b');
-                bg.addColorStop(0.78, '#171b24');
-                bg.addColorStop(1, '#0b0d13');
-                ctx.fillStyle = bg;
-                ctx.fillRect(0, 0, 960, 1280);
+                // 7. Export Bottom-Margin Measurement Legend
+                if (includeLegend && g.mB >= 4) {
+                    ctx.save();
+                    const fs = Math.max(9, Math.min(2.2 * scalePxPerMm, g.mB * 0.40 * scalePxPerMm));
+                    ctx.font = `500 ${fs.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+                    ctx.fillStyle = state.paperTheme === 'dark' ? 'rgba(255,255,255,0.62)' : 'rgba(0,0,0,0.58)';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    const legend = `ArtGrid · ${state.paperPreset} (${formatPair(g.paperW, g.paperH)}) · Draw ${formatPair(g.drawW, g.drawH)} · Box ${formatDim(g.cellWmm)} · Margins T:${formatDim(g.mT, 1)} R:${formatDim(g.mR, 1)} B:${formatDim(g.mB, 1)} L:${formatDim(g.mL, 1)}`;
+                    ctx.fillText(legend, W / 2, dy + dh + (g.mB * scalePxPerMm) * 0.52);
+                    ctx.restore();
+                }
+            }
 
-                // Subtle studio drape light falloff
-                const beam = ctx.createLinearGradient(120, 0, 760, 880);
-                beam.addColorStop(0, 'rgba(255,255,255,0.14)');
-                beam.addColorStop(0.55, 'rgba(255,255,255,0.02)');
-                beam.addColorStop(1, 'rgba(0,0,0,0)');
-                ctx.fillStyle = beam;
-                ctx.fillRect(0, 0, 960, 920);
+            function renderOverlayLayer() {
+                drawOverlay(overlayCtx, getGeometry(), state.previewPxPerMm, {
+                    includeSpotlight: true,
+                    includeCalipers: true,
+                    includeLegend: false
+                });
+            }
 
-                // Drafting plinth / table plane
-                const table = ctx.createLinearGradient(0, 910, 0, 1280);
-                table.addColorStop(0, '#2a303d');
-                table.addColorStop(0.18, '#1b1f29');
-                table.addColorStop(1, '#0c0e14');
-                ctx.fillStyle = table;
-                ctx.fillRect(0, 910, 960, 370);
+            /* ------------------------------------------------------------------
+               5. VIEWPORT PAN, PINCH-ZOOM & SAFE CENTERING
+               ------------------------------------------------------------------ */
+            function getSafeViewportBox() {
+                const vw = viewport.clientWidth || window.innerWidth;
+                const vh = viewport.clientHeight || window.innerHeight;
+                const isDesktop = vw >= 1024;
+                const isMobile = vw < 680;
+                const isInspectorOpenDesktop = isDesktop && !document.body.classList.contains('inspector-collapsed');
 
-                // Crisp horizon light edge
-                ctx.fillStyle = 'rgba(255,255,255,0.12)';
-                ctx.fillRect(0, 910, 960, 2);
+                const padTop = isMobile ? 68 : 74;
+                const padBottom = isMobile ? 124 : 68;
+                const padLeft = isMobile ? 16 : 68;
+                const padRight = isInspectorOpenDesktop
+                    ? (312 + 32)
+                    : (isMobile && !state.dockCollapsed && !dockWrap.classList.contains('dimmed') ? 58 : 18);
 
-                // Cast shadows (occluded & soft penumbra)
-                ctx.save();
-                ctx.fillStyle = 'rgba(0, 0, 0, 0.56)';
-                ctx.beginPath();
-                ctx.ellipse(545, 978, 285, 62, 0.03, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
-                ctx.beginPath();
-                ctx.ellipse(475, 972, 165, 34, 0, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
+                return {
+                    left: padLeft,
+                    top: padTop,
+                    width: Math.max(120, vw - padLeft - padRight),
+                    height: Math.max(120, vh - padTop - padBottom)
+                };
+            }
 
-                // Background geometric plaster block (for planar value shifts)
-                ctx.save();
-                ctx.fillStyle = '#525b6d'; // lit left plane
-                ctx.beginPath();
-                ctx.moveTo(165, 470); ctx.lineTo(315, 425); ctx.lineTo(315, 935); ctx.lineTo(165, 950);
-                ctx.closePath(); ctx.fill();
-                ctx.fillStyle = '#252b37'; // shadow front-right plane
-                ctx.beginPath();
-                ctx.moveTo(315, 425); ctx.lineTo(435, 465); ctx.lineTo(435, 935); ctx.lineTo(315, 935);
-                ctx.closePath(); ctx.fill();
-                ctx.fillStyle = '#9aa6ba'; // top illuminated plane
-                ctx.beginPath();
-                ctx.moveTo(165, 470); ctx.lineTo(285, 405); ctx.lineTo(435, 465); ctx.lineTo(315, 425);
-                ctx.closePath(); ctx.fill();
-                ctx.restore();
+            function applyViewportTransform(animate) {
+                stage.classList.toggle('animating', !!animate);
+                stage.style.transform = `translate3d(${state.viewX.toFixed(1)}px, ${state.viewY.toFixed(1)}px, 0) scale(${state.viewScale.toFixed(4)})`;
+                $('zoom-readout').textContent = `${Math.round(state.viewScale * 100)}%`;
+            }
 
-                // Classical Ceramic Amphora (smooth form shadow + bounce light)
-                const vase = ctx.createLinearGradient(445, 250, 745, 945);
-                vase.addColorStop(0, '#f8fafc');
-                vase.addColorStop(0.24, '#cbd5e1');
-                vase.addColorStop(0.55, '#64748b');
-                vase.addColorStop(0.80, '#1e2431');
-                vase.addColorStop(0.94, '#333d4f');
-                vase.addColorStop(1, '#475569');
-                ctx.fillStyle = vase;
-                ctx.beginPath();
-                ctx.moveTo(525, 255);
-                ctx.lineTo(635, 255);
-                ctx.bezierCurveTo(645, 285, 622, 315, 622, 355);
-                ctx.bezierCurveTo(690, 415, 735, 515, 718, 665);
-                ctx.bezierCurveTo(705, 785, 665, 875, 640, 955);
-                ctx.lineTo(518, 955);
-                ctx.bezierCurveTo(492, 875, 455, 785, 444, 665);
-                ctx.bezierCurveTo(430, 515, 472, 415, 538, 355);
-                ctx.bezierCurveTo(538, 315, 515, 285, 525, 255);
-                ctx.closePath();
-                ctx.fill();
-
-                // Amphora rim ellipse + inner dark opening
-                ctx.fillStyle = '#11151e';
-                ctx.beginPath();
-                ctx.ellipse(580, 255, 55, 13, 0, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.strokeStyle = 'rgba(255,255,255,0.62)';
-                ctx.lineWidth = 3;
-                ctx.stroke();
-
-                // Amphora specular highlight streak
-                const vSpec = ctx.createLinearGradient(505, 440, 525, 740);
-                vSpec.addColorStop(0, 'rgba(255,255,255,0.55)');
-                vSpec.addColorStop(0.6, 'rgba(255,255,255,0.16)');
-                vSpec.addColorStop(1, 'rgba(255,255,255,0)');
-                ctx.fillStyle = vSpec;
-                ctx.beginPath();
-                ctx.ellipse(518, 575, 22, 140, -0.06, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Foreground Plaster Sphere (textbook 5-value terminator + reflected light)
-                const sph = ctx.createRadialGradient(335, 725, 18, 415, 815, 225);
-                sph.addColorStop(0, '#ffffff');
-                sph.addColorStop(0.22, '#e2e8f0');
-                sph.addColorStop(0.48, '#7b8799');
-                sph.addColorStop(0.76, '#1c222e');
-                sph.addColorStop(0.92, '#2d3646');
-                sph.addColorStop(1, '#475569');
-                ctx.fillStyle = sph;
-                ctx.beginPath();
-                ctx.arc(415, 815, 178, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Subtle rim bounce light on sphere bottom-right
-                const bounce = ctx.createRadialGradient(525, 920, 8, 505, 900, 95);
-                bounce.addColorStop(0, 'rgba(203, 213, 225, 0.24)');
-                bounce.addColorStop(1, 'rgba(203, 213, 225, 0)');
-                ctx.fillStyle = bounce;
-                ctx.beginPath();
-                ctx.arc(415, 815, 178, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Minimalist gallery study caption
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.36)';
-                ctx.font = '600 18px ui-monospace, SFMono-Regular, Menlo, monospace';
-                ctx.textAlign = 'center';
-                ctx.fillText('CHIAROSCURO VALUE & PROPORTION STUDY', 480, 1185);
-
-                loadImageFromSource(c.toDataURL('image/png'), false);
+            window.resetViewport = function (animate = true) {
+                const sheetW = paperSheet.offsetWidth || 672;
+                const sheetH = paperSheet.offsetHeight || 950;
+                const box = getSafeViewportBox();
+                const scale = Math.min(box.width / sheetW, box.height / sheetH, 1.45);
+                state.viewScale = Math.max(0.12, scale);
+                state.viewX = box.left + (box.width - sheetW * state.viewScale) / 2;
+                state.viewY = box.top + (box.height - sheetH * state.viewScale) / 2;
+                applyViewportTransform(animate);
             };
-/* ... existing code ... -->
-            window.toggleToolDock = function () {
-                state.dockCollapsed = !state.dockCollapsed;
-                dockWrapper.classList.toggle('dock-collapsed', state.dockCollapsed);
-                if (window.innerWidth < 680) {
+
+            window.zoomByFactor = function (factor, anchorX, anchorY) {
+                const box = getSafeViewportBox();
+                const cx = anchorX !== undefined ? anchorX : (box.left + box.width / 2);
+                const cy = anchorY !== undefined ? anchorY : (box.top + box.height / 2);
+                const nextScale = Math.max(0.15, Math.min(6.0, state.viewScale * factor));
+                const ratio = nextScale / state.viewScale;
+                state.viewX = cx - (cx - state.viewX) * ratio;
+                state.viewY = cy - (cy - state.viewY) * ratio;
+                state.viewScale = nextScale;
+                applyViewportTransform(anchorX === undefined);
+            };
+
+            function clientToDrawMm(clientX, clientY) {
+                const rect = paperSheet.getBoundingClientRect();
+                const g = getGeometry();
+                const paperXmm = ((clientX - rect.left) / rect.width) * g.paperW;
+                const paperYmm = ((clientY - rect.top) / rect.height) * g.paperH;
+                return {
+                    x: paperXmm - g.mL,
+                    y: paperYmm - g.mT,
+                    inDraw: paperXmm >= g.mL && paperXmm <= g.paperW - g.mR && paperYmm >= g.mT && paperYmm <= g.paperH - g.mB
+                };
+            }
+
+            /* ------------------------------------------------------------------
+               6. MULTI-TOUCH POINTER, PINCH-ZOOM & TOOL INTERACTIONS
+               ------------------------------------------------------------------ */
+            const pointers = new Map();
+            let pinchStartDist = 0, pinchStartScale = 1;
+            let pinchStartMid = { x: 0, y: 0 }, pinchStartView = { x: 0, y: 0 };
+            let dragStart = null, lastTapTime = 0;
+
+            viewport.addEventListener('pointerdown', (e) => {
+                if (e.button && e.button !== 0) return;
+                viewport.setPointerCapture(e.pointerId);
+                pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+                if (pointers.size === 2) {
+                    if (state.viewLocked) return;
+                    const pts = Array.from(pointers.values());
+                    pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+                    pinchStartScale = state.viewScale;
+                    pinchStartMid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+                    pinchStartView = { x: state.viewX, y: state.viewY };
+                    state.activeCaliper = null;
+                    dragStart = null;
+                    return;
+                }
+
+                if (state.tool === 'pan' && !state.viewLocked && pointers.size === 1) {
+                    const now = Date.now();
+                    if (now - lastTapTime < 280) {
+                        lastTapTime = 0;
+                        if (state.viewScale > 1.25) resetViewport(true);
+                        else zoomByFactor(1.75, e.clientX, e.clientY);
+                        return;
+                    }
+                    lastTapTime = now;
+                }
+
+                const pt = clientToDrawMm(e.clientX, e.clientY);
+
+                if (state.tool === 'spotlight') {
+                    const g = getGeometry();
+                    if (pt.inDraw) {
+                        const col = Math.min(g.totalCols - 1, Math.max(0, Math.floor(pt.x / g.cellWmm)));
+                        const row = Math.min(g.totalRows - 1, Math.max(0, Math.floor(pt.y / g.cellHmm)));
+                        state.spotlightCell = { col, row };
+                        updateContextHuds();
+                        scheduleOverlayRender();
+                    }
+                    return;
+                }
+
+                if (state.tool === 'caliper') {
+                    state.activeCaliper = { x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y };
+                    return;
+                }
+
+                if (state.tool === 'photo' && state.hasImage) {
+                    dragStart = {
+                        mode: 'photo',
+                        clientX: e.clientX, clientY: e.clientY,
+                        ox: state.photoOffsetX, oy: state.photoOffsetY
+                    };
+                    return;
+                }
+
+                if (!state.viewLocked) {
+                    viewport.classList.add('panning');
+                    dragStart = {
+                        mode: 'pan',
+                        clientX: e.clientX, clientY: e.clientY,
+                        vx: state.viewX, vy: state.viewY
+                    };
+                }
+            });
+
+            viewport.addEventListener('pointermove', (e) => {
+                if (!pointers.has(e.pointerId)) return;
+                pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+                if (pointers.size === 2 && !state.viewLocked) {
+                    const pts = Array.from(pointers.values());
+                    const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+                    const midX = (pts[0].x + pts[1].x) / 2;
+                    const midY = (pts[0].y + pts[1].y) / 2;
+                    const nextScale = Math.max(0.15, Math.min(6.0, pinchStartScale * (dist / pinchStartDist)));
+                    const ratio = nextScale / pinchStartScale;
+                    state.viewScale = nextScale;
+                    state.viewX = midX - (pinchStartMid.x - pinchStartView.x) * ratio;
+                    state.viewY = midY - (pinchStartMid.y - pinchStartView.y) * ratio;
+                    applyViewportTransform(false);
+                    return;
+                }
+
+                if (state.activeCaliper) {
+                    const pt = clientToDrawMm(e.clientX, e.clientY);
+                    state.activeCaliper.x2 = pt.x;
+                    state.activeCaliper.y2 = pt.y;
+                    scheduleOverlayRender();
+                    return;
+                }
+
+                if (!dragStart) return;
+
+                if (dragStart.mode === 'pan') {
+                    state.viewX = dragStart.vx + (e.clientX - dragStart.clientX);
+                    state.viewY = dragStart.vy + (e.clientY - dragStart.clientY);
+                    applyViewportTransform(false);
+                } else if (dragStart.mode === 'photo') {
+                    const rect = paperSheet.getBoundingClientRect();
+                    const g = getGeometry();
+                    const mmPerPx = g.paperW / rect.width;
+                    state.photoOffsetX = dragStart.ox + (e.clientX - dragStart.clientX) * mmPerPx;
+                    state.photoOffsetY = dragStart.oy + (e.clientY - dragStart.clientY) * mmPerPx;
+                    schedulePhotoRender();
+                }
+            });
+
+            function endPointer(e) {
+                pointers.delete(e.pointerId);
+                viewport.classList.remove('panning');
+                if (state.activeCaliper) {
+                    const dist = Math.hypot(state.activeCaliper.x2 - state.activeCaliper.x1, state.activeCaliper.y2 - state.activeCaliper.y1);
+                    if (dist > 1) {
+                        state.calipers.push(state.activeCaliper);
+                        updateContextHuds();
+                    }
+                    state.activeCaliper = null;
+                    scheduleOverlayRender();
+                }
+                if (pointers.size === 0) dragStart = null;
+            }
+
+            viewport.addEventListener('pointerup', endPointer);
+            viewport.addEventListener('pointercancel', endPointer);
+
+            viewport.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                if (state.viewLocked) return;
+                zoomByFactor(e.deltaY < 0 ? 1.11 : 0.90, e.clientX, e.clientY);
+            }, { passive: false });
+
+            /* ------------------------------------------------------------------
+               7. UI READOUTS & SYNCHRONIZATION
+               ------------------------------------------------------------------ */
+            function updateRangeVisual(el) {
+                if (!el) return;
+                const min = parseFloat(el.min) || 0;
+                const max = parseFloat(el.max) || 100;
+                const val = parseFloat(el.value) || 0;
+                const pct = ((val - min) / (max - min || 1)) * 100;
+                el.style.setProperty('--pct', `${Math.max(0, Math.min(100, pct))}%`);
+            }
+
+            function syncAllRanges() {
+                document.querySelectorAll('input[type="range"]').forEach(updateRangeVisual);
+            }
+
+            function updateContextHuds() {
+                const spHud = $('spotlight-hud');
+                if (state.spotlightCell) {
+                    spHud.classList.remove('hidden');
+                    $('spotlight-label').textContent = `${rowToLetters(state.spotlightCell.row)}${state.spotlightCell.col + 1}`;
+                } else {
+                    spHud.classList.add('hidden');
+                }
+
+                const calHud = $('caliper-hud');
+                if (state.calipers.length > 0) {
+                    calHud.classList.remove('hidden');
+                    $('caliper-count').textContent = state.calipers.length === 1 ? '1 Measurement' : `${state.calipers.length} Measurements`;
+                } else {
+                    calHud.classList.add('hidden');
+                }
+            }
+
+            function updateReadouts() {
+                const g = getGeometry();
+                $('m-paper').textContent = formatPair(g.paperW, g.paperH);
+                $('m-draw').textContent = formatPair(g.drawW, g.drawH);
+                $('m-grid').textContent = `${formatCount(g.exactCols)} × ${formatCount(g.exactRows)}`;
+                $('m-step').textContent = formatDim(g.cellWmm);
+
+                // Fixed: correctly uses g.mT (not undefined g.mTop)
+                const marginTag = state.marginLinked
+                    ? `M ${formatDim(g.mT, 1)}`
+                    : `M ${mmToUnit(g.mL).toFixed(1)}/${mmToUnit(g.mT).toFixed(1)}`;
+                $('brand-summary').textContent = `${state.paperPreset} · ${marginTag} · ${formatDim(g.cellWmm)}`;
+
+                $('margin-uniform-val').textContent = formatDim(state.mTop);
+                $('box-size-val').textContent = formatDim(state.boxSizeMm);
+                $('grid-cols-val').textContent = state.cols;
+                $('grid-rows-val').textContent = state.rows;
+                $('grid-thick-val').textContent = `${state.gridThickness.toFixed(1)} px`;
+                $('grid-opacity-val').textContent = `${state.gridOpacity}%`;
+                $('photo-scale-val').textContent = `${Math.round(state.photoScale * 100)}%`;
+                $('photo-rot-val').textContent = `${state.photoFineRot.toFixed(1)}°`;
+                $('tone-opacity-val').textContent = `${state.photoOpacity}%`;
+                $('tone-bright-val').textContent = `${state.brightness}%`;
+                $('tone-contrast-val').textContent = `${state.contrast}%`;
+                $('tone-blur-val').textContent = `${state.blur} px`;
+
+                document.querySelectorAll('.unit-lbl').forEach(el => { el.textContent = state.unit; });
+
+                document.querySelectorAll('#margin-chips .chip').forEach(b => {
+                    const mm = parseFloat(b.dataset.mm);
+                    b.classList.toggle('active', state.marginLinked && Math.abs(state.mTop - mm) < 0.05);
+                });
+                document.querySelectorAll('#boxsize-chips .chip').forEach(b => {
+                    const mm = parseFloat(b.dataset.box);
+                    b.classList.toggle('active', state.gridMode === 'boxSize' && Math.abs(state.boxSizeMm - mm) < 0.05);
+                });
+
+                const syncNum = (id, mm) => {
+                    const el = $(id);
+                    if (el && document.activeElement !== el) {
+                        el.value = mmToUnit(mm).toFixed(state.unit === 'mm' ? 1 : 2);
+                    }
+                };
+                syncNum('margin-top', state.mTop);
+                syncNum('margin-right', state.mRight);
+                syncNum('margin-bottom', state.mBottom);
+                syncNum('margin-left', state.mLeft);
+                syncNum('custom-w', state.customWmm);
+                syncNum('custom-h', state.customHmm);
+
+                updateExportStats();
+            }
+
+            /* ------------------------------------------------------------------
+               8. PUBLIC CONTROLS & ACTIONS
+               ------------------------------------------------------------------ */
+            let toastTimer = null;
+            function showToast(msg) {
+                const el = $('toast');
+                el.textContent = msg;
+                el.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+            }
+
+            window.setPaperPreset = function (preset) {
+                state.paperPreset = preset;
+                document.querySelectorAll('#paper-chips .chip').forEach(b => {
+                    b.classList.toggle('active', b.dataset.paper === preset);
+                });
+                $('custom-size-row').classList.toggle('hidden', preset !== 'Custom');
+                rebuildCanvases(true);
+                saveSettings();
+            };
+
+            window.setOrientation = function (orient) {
+                state.orientation = orient;
+                $('orient-portrait').classList.toggle('active', orient === 'portrait');
+                $('orient-landscape').classList.toggle('active', orient === 'landscape');
+                rebuildCanvases(true);
+                saveSettings();
+            };
+
+            window.setUnit = function (unit) {
+                state.unit = unit;
+                document.querySelectorAll('[data-unit]').forEach(b => {
+                    b.classList.toggle('active', b.dataset.unit === unit);
+                });
+                updateReadouts();
+                scheduleOverlayRender();
+                saveSettings();
+            };
+
+            window.setPaperTheme = function (theme) {
+                state.paperTheme = theme;
+                document.querySelectorAll('[data-theme]').forEach(b => {
+                    b.classList.toggle('active', b.dataset.theme === theme);
+                });
+                schedulePhotoRender();
+                scheduleOverlayRender();
+                saveSettings();
+            };
+
+            window.applyMarginMm = function (mm) {
+                state.marginLinked = true;
+                $('margin-linked').checked = true;
+                $('margin-uniform-wrap').classList.remove('hidden');
+                $('margin-custom-wrap').classList.add('hidden');
+                state.mTop = state.mRight = state.mBottom = state.mLeft = mm;
+                const sl = $('margin-uniform-slider');
+                sl.value = mm;
+                updateRangeVisual(sl);
+                updateReadouts();
+                schedulePhotoRender();
+                scheduleOverlayRender();
+                saveSettings();
+            };
+
+            window.snapMarginsToFullSquares = function () {
+                const g = getGeometry();
+                const sq = g.cellWmm;
+                const fullCols = Math.max(1, Math.floor((g.drawW + 1e-4) / sq));
+                const fullRows = Math.max(1, Math.floor((g.drawH + 1e-4) / sq));
+                const remX = g.paperW - fullCols * sq;
+                const remY = g.paperH - fullRows * sq;
+
+                state.marginLinked = false;
+                $('margin-linked').checked = false;
+                $('margin-uniform-wrap').classList.add('hidden');
+                $('margin-custom-wrap').classList.remove('hidden');
+
+                state.mLeft = state.mRight = Number((remX / 2).toFixed(2));
+                state.mTop = state.mBottom = Number((remY / 2).toFixed(2));
+
+                updateReadouts();
+                schedulePhotoRender();
+                scheduleOverlayRender();
+                saveSettings();
+                showToast(`Centered ${fullCols} × ${fullRows} exact ${formatDim(sq)} squares`);
+            };
+
+            window.setGridMode = function (mode) {
+                state.gridMode = mode;
+                $('mode-boxsize').classList.toggle('active', mode === 'boxSize');
+                $('mode-columns').classList.toggle('active', mode === 'columns');
+                $('grid-boxsize-wrap').classList.toggle('hidden', mode !== 'boxSize');
+                $('grid-columns-wrap').classList.toggle('hidden', mode !== 'columns');
+                updateReadouts();
+                scheduleOverlayRender();
+                saveSettings();
+            };
+
+            window.applyBoxSizeMm = function (mm) {
+                state.gridMode = 'boxSize';
+                state.boxSizeMm = mm;
+                const sl = $('box-size-slider');
+                sl.value = mm;
+                updateRangeVisual(sl);
+                updateReadouts();
+                scheduleOverlayRender();
+                saveSettings();
+            };
+
+            window.setGridColor = function (hex) {
+                state.gridColor = hex;
+                $('grid-color-picker').value = hex;
+                document.querySelectorAll('#grid-swatches .swatch').forEach(s => {
+                    s.classList.toggle('active', s.dataset.color.toLowerCase() === hex.toLowerCase());
+                });
+                scheduleOverlayRender();
+                saveSettings();
+            };
+
+            window.setGridLineStyle = function (style) {
+                state.gridLineStyle = style;
+                $('style-solid').classList.toggle('active', style === 'solid');
+                $('style-dashed').classList.toggle('active', style === 'dashed');
+                scheduleOverlayRender();
+                saveSettings();
+            };
+
+            window.fitPhoto = function (mode) {
+                state.photoFitMode = mode;
+                state.photoScale = 1.0;
+                state.photoOffsetX = 0;
+                state.photoOffsetY = 0;
+                const sl = $('photo-scale-slider');
+                sl.value = 100;
+                updateRangeVisual(sl);
+                updateReadouts();
+                schedulePhotoRender();
+            };
+
+            window.rotatePhoto90 = function () {
+                state.photoRot90 = (state.photoRot90 + 90) % 360;
+                schedulePhotoRender();
+                showToast(`Rotated ${state.photoRot90}°`);
+            };
+
+            window.toggleMirror = function () {
+                state.mirrorH = !state.mirrorH;
+                schedulePhotoRender();
+                showToast(state.mirrorH ? 'Photo Mirrored' : 'Mirror Off');
+            };
+
+            window.toggleGrayscale = function () {
+                state.grayscale = !state.grayscale;
+                $('qa-bw').classList.toggle('active', state.grayscale);
+                $('toggle-grayscale').checked = state.grayscale;
+                schedulePhotoRender();
+                saveSettings();
+            };
+
+            window.toggleGridVisibility = function () {
+                state.gridVisible = !state.gridVisible;
+                $('qa-grid').classList.toggle('active', state.gridVisible);
+                scheduleOverlayRender();
+            };
+
+            window.toggleViewLock = function () {
+                state.viewLocked = !state.viewLocked;
+                $('qa-lock').classList.toggle('active', state.viewLocked);
+                viewport.classList.toggle('view-locked', state.viewLocked);
+                $('lock-svg').innerHTML = state.viewLocked
+                    ? '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
+                    : '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/>';
+                showToast(state.viewLocked ? 'View Locked' : 'View Unlocked');
+            };
+
+            window.resetTone = function () {
+                state.grayscale = false;
+                state.posterize = 0;
+                state.photoOpacity = 100;
+                state.brightness = 100;
+                state.contrast = 100;
+                state.blur = 0;
+                $('qa-bw').classList.remove('active');
+                $('toggle-grayscale').checked = false;
+                $('posterize-select').value = '0';
+                $('tone-opacity-slider').value = 100;
+                $('tone-bright-slider').value = 100;
+                $('tone-contrast-slider').value = 100;
+                $('tone-blur-slider').value = 0;
+                syncAllRanges();
+                updateReadouts();
+                schedulePhotoRender();
+                saveSettings();
+            };
+
+            window.setTool = function (tool) {
+                state.tool = tool;
+                ['pan', 'photo', 'spotlight', 'caliper'].forEach(t => {
+                    const btn = $(`tool-${t}`);
+                    if (btn) btn.classList.toggle('active', t === tool);
+                    viewport.classList.toggle(`tool-${t}`, t === tool);
+                });
+                if (tool === 'spotlight' && !state.spotlightCell) {
+                    state.spotlightCell = { col: 0, row: 0 };
+                    updateContextHuds();
+                    scheduleOverlayRender();
+                }
+                const tips = {
+                    pan: 'Pan & Zoom',
+                    photo: 'Drag to Position Photo',
+                    spotlight: 'Tap Any Cell to Focus',
+                    caliper: 'Drag Between Two Points to Measure'
+                };
+                if (tips[tool]) showToast(tips[tool]);
+            };
+
+            window.stepSpotlight = function (delta) {
+                const g = getGeometry();
+                if (!state.spotlightCell) {
+                    state.spotlightCell = { col: 0, row: 0 };
+                } else {
+                    const total = g.totalCols * g.totalRows;
+                    let idx = state.spotlightCell.row * g.totalCols + state.spotlightCell.col + delta;
+                    idx = ((idx % total) + total) % total;
+                    state.spotlightCell = { col: idx % g.totalCols, row: Math.floor(idx / g.totalCols) };
+                }
+                updateContextHuds();
+                scheduleOverlayRender();
+            };
+
+            window.zoomToSpotlight = function () {
+                if (!state.spotlightCell) return;
+                const g = getGeometry();
+                const sheetW = paperSheet.offsetWidth || 672;
+                const pxPerMmCss = sheetW / g.paperW;
+                const sx = (g.mL + (state.spotlightCell.col + 0.5) * g.cellWmm) * pxPerMmCss;
+                const sy = (g.mT + (state.spotlightCell.row + 0.5) * g.cellHmm) * pxPerMmCss;
+                const cellCssW = g.cellWmm * pxPerMmCss;
+                const box = getSafeViewportBox();
+                const targetScale = Math.min(4.2, Math.max(1.2, (Math.min(box.width, box.height) * 0.42) / cellCssW));
+                state.viewScale = targetScale;
+                state.viewX = (box.left + box.width / 2) - sx * targetScale;
+                state.viewY = (box.top + box.height / 2) - sy * targetScale;
+                applyViewportTransform(true);
+            };
+
+            window.clearSpotlight = function () {
+                state.spotlightCell = null;
+                updateContextHuds();
+                scheduleOverlayRender();
+                if (state.tool === 'spotlight') setTool('pan');
+            };
+
+            window.undoCaliper = function () {
+                state.calipers.pop();
+                updateContextHuds();
+                scheduleOverlayRender();
+            };
+
+            window.clearCalipers = function () {
+                state.calipers = [];
+                updateContextHuds();
+                scheduleOverlayRender();
+            };
+
+            /* ------------------------------------------------------------------
+               9. INSPECTOR & MOBILE SHEET NAVIGATION
+               ------------------------------------------------------------------ */
+            window.switchTab = function (tabId, idx) {
+                document.querySelectorAll('.tab-bar .tab-btn').forEach((b, i) => {
+                    const active = b.dataset.tab === tabId;
+                    b.classList.toggle('active', active);
+                    if (active && idx === undefined) idx = i;
+                });
+                tabGlider.style.transform = `translateX(${(idx || 0) * 100}%)`;
+                document.querySelectorAll('.tab-pane').forEach(p => {
+                    p.classList.toggle('active', p.id === `pane-${tabId}`);
+                });
+            };
+
+            window.toggleInspector = function () {
+                if (window.innerWidth < 1024) {
+                    const open = inspector.classList.toggle('mobile-open');
+                    backdrop.classList.toggle('open', open);
+                    $('btn-toggle-inspector').classList.toggle('active', open);
+                } else {
+                    const collapsed = document.body.classList.toggle('inspector-collapsed');
+                    $('btn-toggle-inspector').classList.toggle('active', !collapsed);
                     resetViewport(true);
                 }
             };
 
-            window.undoAnnotation = function () {
-/* ... existing code ... -->
-            /* =================================================================
-               13. INITIALIZATION, APPLE TOUCH ICON & LIQUID SPECULAR TRACKING
-               ================================================================= */
-            // Generate crisp 180x180 PNG Apple Touch Icon from the bespoke SVG app icon
+            window.openMobileTab = function (tabId, idx) {
+                const open = inspector.classList.contains('mobile-open');
+                const current = document.querySelector('#mobile-nav .mnav-btn.active');
+                if (open && current && current.dataset.tab === tabId) {
+                    closeMobileDrawer();
+                    return;
+                }
+                switchTab(tabId, idx);
+                inspector.classList.add('mobile-open');
+                backdrop.classList.add('open');
+                mobileNav.classList.add('has-active');
+                mnavGlider.style.transform = `translateX(${idx * 100}%)`;
+                document.querySelectorAll('#mobile-nav .mnav-btn').forEach(b => {
+                    b.classList.toggle('active', b.dataset.tab === tabId);
+                });
+            };
+
+            window.closeMobileDrawer = function () {
+                inspector.classList.remove('mobile-open');
+                backdrop.classList.remove('open');
+                mobileNav.classList.remove('has-active');
+                document.querySelectorAll('#mobile-nav .mnav-btn').forEach(b => b.classList.remove('active'));
+                if (window.innerWidth < 1024) $('btn-toggle-inspector').classList.remove('active');
+            };
+
+            window.toggleToolDock = function () {
+                state.dockCollapsed = !state.dockCollapsed;
+                dockWrap.classList.toggle('collapsed', state.dockCollapsed);
+                if (window.innerWidth < 680) resetViewport(true);
+            };
+
+            // Swipe-down to dismiss bottom sheet on mobile
+            (function initSheetSwipe() {
+                const bar = $('sheet-grab-bar');
+                let startY = 0, dy = 0;
+                bar.addEventListener('pointerdown', (e) => {
+                    if (window.innerWidth >= 680) return;
+                    startY = e.clientY; dy = 0;
+                    bar.setPointerCapture(e.pointerId);
+                    inspector.style.transition = 'none';
+                });
+                bar.addEventListener('pointermove', (e) => {
+                    if (!startY) return;
+                    dy = Math.max(0, e.clientY - startY);
+                    inspector.style.transform = `translateY(${dy}px)`;
+                });
+                bar.addEventListener('pointerup', () => {
+                    if (!startY) return;
+                    inspector.style.transition = '';
+                    inspector.style.transform = '';
+                    if (dy > 64) closeMobileDrawer();
+                    startY = 0;
+                });
+            })();
+
+            /* ------------------------------------------------------------------
+               10. IMAGE IMPORT, PASTE, DRAG-DROP & MINIMAL SAMPLE STUDY
+               ------------------------------------------------------------------ */
+            window.triggerFileUpload = function () { $('file-input-main').click(); };
+
+            window.dismissEmptyState = function () {
+                emptyState.classList.add('hidden');
+                dockWrap.classList.remove('dimmed');
+                if (window.innerWidth < 680) {
+                    state.dockCollapsed = true;
+                    dockWrap.classList.add('collapsed');
+                }
+                resetViewport(true);
+            };
+
+            function loadImageFromUrl(src, shouldRevoke) {
+                const img = new Image();
+                img.onload = () => {
+                    state.img = img;
+                    state.hasImage = true;
+                    state.photoFitMode = 'cover';
+                    state.photoScale = 1.0;
+                    state.photoOffsetX = 0;
+                    state.photoOffsetY = 0;
+                    state.photoRot90 = 0;
+                    state.photoFineRot = 0;
+                    $('photo-scale-slider').value = 100;
+                    $('photo-rot-slider').value = 0;
+                    syncAllRanges();
+                    dismissEmptyState();
+                    updateReadouts();
+                    schedulePhotoRender();
+                    scheduleOverlayRender();
+                    if (shouldRevoke) { try { URL.revokeObjectURL(src); } catch (_) {} }
+                    showToast('Photo Imported');
+                };
+                img.onerror = () => showToast('Unable to load image');
+                img.src = src;
+            }
+
+            function handleFile(file) {
+                if (!file || !file.type.startsWith('image/')) {
+                    showToast('Select a valid image file');
+                    return;
+                }
+                loadImageFromUrl(URL.createObjectURL(file), true);
+            }
+
+            $('file-input-main').addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+                e.target.value = '';
+            });
+
+            window.addEventListener('paste', (e) => {
+                const items = e.clipboardData && e.clipboardData.items;
+                if (!items) return;
+                for (let i = 0; i < items.length; i++) {
+                    if (items[i].type.indexOf('image') !== -1) {
+                        handleFile(items[i].getAsFile());
+                        break;
+                    }
+                }
+            });
+
+            let dragDepth = 0;
+            window.addEventListener('dragenter', (e) => { e.preventDefault(); dragDepth++; $('drop-overlay').classList.add('active'); });
+            window.addEventListener('dragover', (e) => e.preventDefault());
+            window.addEventListener('dragleave', () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) $('drop-overlay').classList.remove('active'); });
+            window.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dragDepth = 0;
+                $('drop-overlay').classList.remove('active');
+                if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+            });
+
+            window.loadSampleStudy = function () {
+                const c = document.createElement('canvas');
+                c.width = 900; c.height = 1200;
+                const ctx = c.getContext('2d');
+
+                const bg = ctx.createRadialGradient(260, 260, 40, 450, 560, 880);
+                bg.addColorStop(0, '#78808f');
+                bg.addColorStop(0.42, '#353a44');
+                bg.addColorStop(1, '#0d0e12');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, 900, 1200);
+
+                const tbl = ctx.createLinearGradient(0, 860, 0, 1200);
+                tbl.addColorStop(0, '#2a2e38');
+                tbl.addColorStop(1, '#0a0b0e');
+                ctx.fillStyle = tbl;
+                ctx.fillRect(0, 860, 900, 340);
+
+                ctx.fillStyle = 'rgba(0,0,0,0.62)';
+                ctx.beginPath(); ctx.ellipse(510, 920, 270, 50, 0.02, 0, Math.PI * 2); ctx.fill();
+
+                const vase = ctx.createLinearGradient(420, 230, 700, 910);
+                vase.addColorStop(0, '#ffffff');
+                vase.addColorStop(0.28, '#cbd2dc');
+                vase.addColorStop(0.58, '#555d6b');
+                vase.addColorStop(0.84, '#181b22');
+                vase.addColorStop(1, '#3d4452');
+                ctx.fillStyle = vase;
+                ctx.beginPath();
+                ctx.moveTo(495, 240); ctx.lineTo(595, 240);
+                ctx.bezierCurveTo(605, 272, 584, 304, 584, 344);
+                ctx.bezierCurveTo(652, 402, 694, 498, 676, 642);
+                ctx.bezierCurveTo(662, 754, 624, 838, 600, 910);
+                ctx.lineTo(488, 910);
+                ctx.bezierCurveTo(464, 838, 428, 754, 416, 642);
+                ctx.bezierCurveTo(400, 498, 442, 402, 506, 344);
+                ctx.bezierCurveTo(506, 304, 485, 272, 495, 240);
+                ctx.closePath(); ctx.fill();
+
+                const sph = ctx.createRadialGradient(310, 680, 12, 385, 768, 210);
+                sph.addColorStop(0, '#ffffff');
+                sph.addColorStop(0.22, '#e3e7ee');
+                sph.addColorStop(0.52, '#697280');
+                sph.addColorStop(0.80, '#161920');
+                sph.addColorStop(1, '#3f4756');
+                ctx.fillStyle = sph;
+                ctx.beginPath(); ctx.arc(385, 768, 168, 0, Math.PI * 2); ctx.fill();
+
+                loadImageFromUrl(c.toDataURL('image/png'), false);
+            };
+
+            /* ------------------------------------------------------------------
+               11. PRINT-READY EXPORT ENGINE (150 / 200 / 300 DPI)
+               ------------------------------------------------------------------ */
+            window.openExportModal = function () {
+                updateExportStats();
+                $('export-modal').classList.add('open');
+            };
+            window.closeExportModal = function () { $('export-modal').classList.remove('open'); };
+
+            window.setExportDpi = function (dpi) {
+                state.exportDpi = dpi;
+                document.querySelectorAll('[data-dpi]').forEach(b => b.classList.toggle('active', Number(b.dataset.dpi) === dpi));
+                updateExportStats();
+            };
+
+            window.setExportFormat = function (fmt) {
+                state.exportFormat = fmt;
+                document.querySelectorAll('[data-fmt]').forEach(b => b.classList.toggle('active', b.dataset.fmt === fmt));
+            };
+
+            function updateExportStats() {
+                const g = getGeometry();
+                const pxPerMm = state.exportDpi / 25.4;
+                $('exp-phys').textContent = formatPair(g.paperW, g.paperH);
+                $('exp-px').textContent = `${Math.round(g.paperW * pxPerMm)} × ${Math.round(g.paperH * pxPerMm)} px`;
+            }
+
+            window.performExport = function (gridOnly) {
+                try {
+                    const g = getGeometry();
+                    const pxPerMm = state.exportDpi / 25.4;
+                    const outW = Math.round(g.paperW * pxPerMm);
+                    const outH = Math.round(g.paperH * pxPerMm);
+
+                    const expCanvas = document.createElement('canvas');
+                    expCanvas.width = outW; expCanvas.height = outH;
+                    const ctx = expCanvas.getContext('2d');
+
+                    if (!gridOnly) drawProcessedPhoto(ctx, g, pxPerMm);
+
+                    const ov = document.createElement('canvas');
+                    ov.width = outW; ov.height = outH;
+                    drawOverlay(ov.getContext('2d'), g, pxPerMm, {
+                        includeSpotlight: false,
+                        includeCalipers: false,
+                        includeLegend: $('exp-legend').checked
+                    });
+                    ctx.drawImage(ov, 0, 0);
+
+                    const isPng = gridOnly || state.exportFormat === 'png';
+                    const mime = isPng ? 'image/png' : 'image/jpeg';
+                    const ext = isPng ? 'png' : 'jpg';
+                    const filename = `ArtGrid_${state.paperPreset}_${state.exportDpi}DPI${gridOnly ? '_Grid' : ''}.${ext}`;
+
+                    expCanvas.toBlob((blob) => {
+                        if (!blob) { showToast('Export failed'); return; }
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url; a.download = filename;
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        setTimeout(() => URL.revokeObjectURL(url), 4000);
+                        closeExportModal();
+                        showToast(`Saved ${filename}`);
+                    }, mime, 0.94);
+                } catch (_) {
+                    showToast('Export error — try 200 DPI');
+                }
+            };
+
+            /* ------------------------------------------------------------------
+               12. INPUT EVENT LISTENERS & KEYBOARD SHORTCUTS
+               ------------------------------------------------------------------ */
+            $('margin-linked').addEventListener('change', (e) => {
+                state.marginLinked = e.target.checked;
+                $('margin-uniform-wrap').classList.toggle('hidden', !state.marginLinked);
+                $('margin-custom-wrap').classList.toggle('hidden', state.marginLinked);
+                if (state.marginLinked) {
+                    state.mRight = state.mBottom = state.mLeft = state.mTop;
+                    $('margin-uniform-slider').value = state.mTop;
+                    updateRangeVisual($('margin-uniform-slider'));
+                }
+                updateReadouts();
+                schedulePhotoRender();
+                scheduleOverlayRender();
+                saveSettings();
+            });
+
+            $('margin-uniform-slider').addEventListener('input', (e) => {
+                const mm = parseFloat(e.target.value) || 0;
+                state.mTop = state.mRight = state.mBottom = state.mLeft = mm;
+                updateRangeVisual(e.target);
+                updateReadouts();
+                schedulePhotoRender();
+                scheduleOverlayRender();
+                saveSettings();
+            });
+
+            [['margin-top', 'mTop'], ['margin-right', 'mRight'], ['margin-bottom', 'mBottom'], ['margin-left', 'mLeft']].forEach(([id, key]) => {
+                $(id).addEventListener('input', (e) => {
+                    const v = parseFloat(e.target.value);
+                    if (!isNaN(v) && v >= 0) {
+                        state[key] = unitToMm(v);
+                        updateReadouts();
+                        schedulePhotoRender();
+                        scheduleOverlayRender();
+                        saveSettings();
+                    }
+                });
+            });
+
+            [['custom-w', 'customWmm'], ['custom-h', 'customHmm']].forEach(([id, key]) => {
+                $(id).addEventListener('input', (e) => {
+                    const v = parseFloat(e.target.value);
+                    if (!isNaN(v) && v > 2) {
+                        state[key] = Math.max(30, Math.min(1500, unitToMm(v)));
+                        rebuildCanvases(false);
+                        saveSettings();
+                    }
+                });
+            });
+
+            $('toggle-margin-border').addEventListener('change', (e) => { state.showMarginBorder = e.target.checked; scheduleOverlayRender(); saveSettings(); });
+            $('toggle-ruler-ticks').addEventListener('change', (e) => { state.showRulerTicks = e.target.checked; scheduleOverlayRender(); saveSettings(); });
+
+            $('box-size-slider').addEventListener('input', (e) => {
+                state.boxSizeMm = parseFloat(e.target.value) || 20;
+                updateRangeVisual(e.target);
+                updateReadouts();
+                scheduleOverlayRender();
+                saveSettings();
+            });
+            $('grid-cols-slider').addEventListener('input', (e) => {
+                state.cols = parseInt(e.target.value, 10) || 8;
+                updateRangeVisual(e.target);
+                updateReadouts();
+                scheduleOverlayRender();
+                saveSettings();
+            });
+            $('grid-rows-slider').addEventListener('input', (e) => {
+                state.rows = parseInt(e.target.value, 10) || 12;
+                updateRangeVisual(e.target);
+                updateReadouts();
+                scheduleOverlayRender();
+                saveSettings();
+            });
+            $('toggle-perfect-sq').addEventListener('change', (e) => {
+                state.perfectSquares = e.target.checked;
+                $('grid-rows-wrap').classList.toggle('hidden', state.perfectSquares);
+                updateReadouts();
+                scheduleOverlayRender();
+                saveSettings();
+            });
+
+            $('toggle-labels').addEventListener('change', (e) => { state.showLabels = e.target.checked; scheduleOverlayRender(); saveSettings(); });
+            $('toggle-diagonals').addEventListener('change', (e) => { state.showDiagonals = e.target.checked; scheduleOverlayRender(); saveSettings(); });
+            $('toggle-thirds').addEventListener('change', (e) => { state.showThirds = e.target.checked; scheduleOverlayRender(); saveSettings(); });
+            $('toggle-halo').addEventListener('change', (e) => { state.gridHalo = e.target.checked; scheduleOverlayRender(); saveSettings(); });
+
+            $('grid-color-picker').addEventListener('input', (e) => setGridColor(e.target.value));
+            $('grid-thick-slider').addEventListener('input', (e) => {
+                state.gridThickness = parseFloat(e.target.value) || 1.0;
+                updateRangeVisual(e.target);
+                updateReadouts();
+                scheduleOverlayRender();
+                saveSettings();
+            });
+            $('grid-opacity-slider').addEventListener('input', (e) => {
+                state.gridOpacity = parseInt(e.target.value, 10) || 75;
+                updateRangeVisual(e.target);
+                updateReadouts();
+                scheduleOverlayRender();
+                saveSettings();
+            });
+
+            $('photo-scale-slider').addEventListener('input', (e) => {
+                state.photoScale = (parseFloat(e.target.value) || 100) / 100;
+                updateRangeVisual(e.target);
+                updateReadouts();
+                schedulePhotoRender();
+            });
+            $('photo-rot-slider').addEventListener('input', (e) => {
+                state.photoFineRot = parseFloat(e.target.value) || 0;
+                updateRangeVisual(e.target);
+                updateReadouts();
+                schedulePhotoRender();
+            });
+
+            $('toggle-grayscale').addEventListener('change', (e) => {
+                state.grayscale = e.target.checked;
+                $('qa-bw').classList.toggle('active', state.grayscale);
+                schedulePhotoRender();
+                saveSettings();
+            });
+            $('posterize-select').addEventListener('change', (e) => {
+                state.posterize = parseInt(e.target.value, 10) || 0;
+                schedulePhotoRender();
+                saveSettings();
+            });
+
+            [['tone-opacity-slider', 'photoOpacity'], ['tone-bright-slider', 'brightness'], ['tone-contrast-slider', 'contrast'], ['tone-blur-slider', 'blur']].forEach(([id, key]) => {
+                $(id).addEventListener('input', (e) => {
+                    state[key] = parseFloat(e.target.value) || 0;
+                    updateRangeVisual(e.target);
+                    updateReadouts();
+                    schedulePhotoRender();
+                    saveSettings();
+                });
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+                const k = e.key.toLowerCase();
+                if (k === 'escape') { closeExportModal(); closeMobileDrawer(); return; }
+                if (k === 'v') setTool('pan');
+                else if (k === 'f') setTool('photo');
+                else if (k === 's') setTool('spotlight');
+                else if (k === 'd') setTool('caliper');
+                else if (k === 'g') toggleGridVisibility();
+                else if (k === 'b') toggleGrayscale();
+                else if (k === 'l') toggleViewLock();
+                else if (k === '0') resetViewport(true);
+                else if (k === '+' || k === '=') zoomByFactor(1.18);
+                else if (k === '-') zoomByFactor(0.85);
+                else if (state.spotlightCell && k === 'arrowright') stepSpotlight(1);
+                else if (state.spotlightCell && k === 'arrowleft') stepSpotlight(-1);
+            });
+
+            /* ------------------------------------------------------------------
+               13. PERSISTENCE, APPLE TOUCH ICON & BOOTSTRAP
+               ------------------------------------------------------------------ */
+            function saveSettings() {
+                try {
+                    const keys = [
+                        'paperPreset', 'orientation', 'customWmm', 'customHmm', 'unit', 'paperTheme',
+                        'marginLinked', 'mTop', 'mRight', 'mBottom', 'mLeft', 'showMarginBorder', 'showRulerTicks',
+                        'gridMode', 'boxSizeMm', 'cols', 'rows', 'perfectSquares', 'showLabels', 'showDiagonals',
+                        'showThirds', 'gridColor', 'gridThickness', 'gridOpacity', 'gridLineStyle', 'gridHalo'
+                    ];
+                    const data = {};
+                    keys.forEach(k => { data[k] = state[k]; });
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                } catch (_) {}
+            }
+
+            function loadSettings() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return;
+                    const saved = JSON.parse(raw);
+                    Object.keys(saved).forEach(k => {
+                        if (Object.prototype.hasOwnProperty.call(state, k) && saved[k] !== undefined) {
+                            state[k] = saved[k];
+                        }
+                    });
+                } catch (_) {}
+            }
+
+            function hydrateUI() {
+                document.querySelectorAll('#paper-chips .chip').forEach(b => b.classList.toggle('active', b.dataset.paper === state.paperPreset));
+                $('custom-size-row').classList.toggle('hidden', state.paperPreset !== 'Custom');
+                $('orient-portrait').classList.toggle('active', state.orientation === 'portrait');
+                $('orient-landscape').classList.toggle('active', state.orientation === 'landscape');
+                document.querySelectorAll('[data-unit]').forEach(b => b.classList.toggle('active', b.dataset.unit === state.unit));
+                document.querySelectorAll('[data-theme]').forEach(b => b.classList.toggle('active', b.dataset.theme === state.paperTheme));
+
+                $('margin-linked').checked = state.marginLinked;
+                $('margin-uniform-wrap').classList.toggle('hidden', !state.marginLinked);
+                $('margin-custom-wrap').classList.toggle('hidden', state.marginLinked);
+                $('margin-uniform-slider').value = state.mTop;
+                $('toggle-margin-border').checked = state.showMarginBorder;
+                $('toggle-ruler-ticks').checked = state.showRulerTicks;
+
+                $('mode-boxsize').classList.toggle('active', state.gridMode === 'boxSize');
+                $('mode-columns').classList.toggle('active', state.gridMode === 'columns');
+                $('grid-boxsize-wrap').classList.toggle('hidden', state.gridMode !== 'boxSize');
+                $('grid-columns-wrap').classList.toggle('hidden', state.gridMode !== 'columns');
+                $('box-size-slider').value = state.boxSizeMm;
+                $('grid-cols-slider').value = state.cols;
+                $('grid-rows-slider').value = state.rows;
+                $('toggle-perfect-sq').checked = state.perfectSquares;
+                $('grid-rows-wrap').classList.toggle('hidden', state.perfectSquares);
+                $('toggle-labels').checked = state.showLabels;
+                $('toggle-diagonals').checked = state.showDiagonals;
+                $('toggle-thirds').checked = state.showThirds;
+                $('toggle-halo').checked = state.gridHalo;
+                $('grid-color-picker').value = state.gridColor;
+                document.querySelectorAll('#grid-swatches .swatch').forEach(s => {
+                    s.classList.toggle('active', s.dataset.color.toLowerCase() === state.gridColor.toLowerCase());
+                });
+                $('grid-thick-slider').value = state.gridThickness;
+                $('grid-opacity-slider').value = state.gridOpacity;
+                $('style-solid').classList.toggle('active', state.gridLineStyle === 'solid');
+                $('style-dashed').classList.toggle('active', state.gridLineStyle === 'dashed');
+                syncAllRanges();
+            }
+
+            // Generate crisp 180x180 Apple Touch Icon from SVG favicon
             (function buildTouchIcon() {
                 try {
-                    const fav = document.getElementById('app-favicon');
+                    const fav = $('app-favicon');
                     if (!fav || !fav.href) return;
                     const img = new Image();
                     img.onload = () => {
                         const c = document.createElement('canvas');
-                        c.width = 180;
-                        c.height = 180;
-                        const ctx = c.getContext('2d');
-                        ctx.drawImage(img, 0, 0, 180, 180);
+                        c.width = 180; c.height = 180;
+                        c.getContext('2d').drawImage(img, 0, 0, 180, 180);
                         const link = document.createElement('link');
                         link.rel = 'apple-touch-icon';
                         link.sizes = '180x180';
@@ -638,6 +3567,23 @@
                 } catch (_) {}
             })();
 
-            // Subtle pointer-reactive specular light across glass surfaces (desktop only, battery-safe on mobile)
-/* ... existing code ... -->
+            let resizeTimer = null;
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 1024) closeMobileDrawer();
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => resetViewport(true), 120);
+            });
+
+            try {
+                loadSettings();
+                hydrateUI();
+                rebuildCanvases(true);
+            } catch (err) {
+                console.error(err);
+                rebuildCanvases(true);
+            }
+        })();
+    </script>
+</body>
+</html>
 ```
